@@ -14,7 +14,9 @@ const serverSnapshot = () => false;
 
 /**
  * Optional Google Analytics 4. Renders nothing unless NEXT_PUBLIC_GA_MEASUREMENT_ID
- * is set and the visitor accepted cookies, like ConsentedAdSenseScript. Our own
+ * is set and the visitor allowed analytics cookies, like ConsentedAdSenseScript.
+ * Consent Mode v2 signals are sent too: analytics granted, every ad signal
+ * denied, since GA is used for statistics only. Our own
  * events are mirrored to it by lib/analytics/client.ts; none of them carry names.
  * Automatic page views are off: /s#<token> and /proof?d=... hold draw results,
  * so page views are sent by the mirror with the pathname only. In the GA4
@@ -29,7 +31,7 @@ export function ConsentedGoogleAnalytics({ measurementId }: { measurementId: str
         <>
             <Script id="ga4-src" src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`} strategy="afterInteractive" />
             <Script id="ga4-init" strategy="afterInteractive">
-                {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${measurementId}',{anonymize_ip:true,send_page_view:false,page_location:location.origin+location.pathname});gtag('event','page_view',{page_location:location.origin+location.pathname});`}
+                {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','${measurementId}',{anonymize_ip:true,send_page_view:false,page_location:location.origin+location.pathname});gtag('event','page_view',{page_location:location.origin+location.pathname});`}
             </Script>
         </>
     );

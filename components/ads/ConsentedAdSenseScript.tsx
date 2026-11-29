@@ -2,21 +2,21 @@
 
 import { useSyncExternalStore } from 'react';
 import Script from 'next/script';
-import { CONSENT_EVENT, getConsent } from '@/lib/analytics/client';
+import { CONSENT_EVENT, hasAdsConsent } from '@/lib/analytics/client';
 
 function subscribe(onChange: () => void) {
     window.addEventListener(CONSENT_EVENT, onChange);
     return () => window.removeEventListener(CONSENT_EVENT, onChange);
 }
 
-const isAccepted = () => getConsent() === 'accepted';
+const isAccepted = () => hasAdsConsent();
 // The server never knows the visitor's choice, so it never renders the script.
 const serverSnapshot = () => false;
 
 /**
- * Loads the AdSense script only after the visitor accepts cookies, as the
- * cookie banner and privacy notice promise. Declining, or not answering yet,
- * means Google's script never loads and sets no cookies.
+ * Loads the AdSense script only after the visitor allows advertising cookies,
+ * as the cookie banner and privacy notice promise. Declining, or not answering
+ * yet, means Google's script never loads and sets no cookies.
  *
  * The `google-adsense-account` meta tag in the layout is separate and stays,
  * so site verification for AdSense approval keeps working.
