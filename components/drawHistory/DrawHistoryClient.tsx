@@ -50,8 +50,9 @@ const TOOL_PATHS: Record<HistoryTool, string> = {
     secret_santa: "/secret-santa",
     raffle: "/raffle",
     youtube: "/youtube",
-    tiktok: "/tiktok",
-    tiktok_extension: "/tiktok/extension",
+    // The TikTok giveaway is retired; old saved TikTok draws point to the name picker.
+    tiktok: "/raffle",
+    tiktok_extension: "/raffle",
     wheel: "/tools/wheel-of-fortune",
     team_generator: "/tools/team-generator",
     short_straw: "/tools/short-straw",

@@ -155,7 +155,7 @@ function getJsonLd(locale: string, messages: { meta?: { description?: string } }
         "@id": `${SITE_URL}/#website`,
         "url": SITE_URL,
         "name": "YulaSanta",
-        "description": messages.meta?.description || "Ücretsiz YouTube & TikTok yorum çekilişi, gizli çekiliş ve online araçlar",
+        "description": messages.meta?.description || "Ücretsiz YouTube yorum çekilişi, gizli çekiliş ve online araçlar",
         "publisher": {
             "@id": `${SITE_URL}/#organization`
         },
@@ -201,7 +201,7 @@ function getJsonLd(locale: string, messages: { meta?: { description?: string } }
             }
         ],
         "foundingDate": "2024",
-        "description": messages.meta?.description || "YulaSanta — YouTube & TikTok yorum çekilişi, gizli çekiliş, isim çekilişi ve ücretsiz araçlar"
+        "description": messages.meta?.description || "YulaSanta — YouTube yorum çekilişi, gizli çekiliş, isim çekilişi ve ücretsiz araçlar"
     };
 
     return {

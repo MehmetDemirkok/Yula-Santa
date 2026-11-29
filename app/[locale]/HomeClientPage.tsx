@@ -26,14 +26,6 @@ import { FestiveTree } from "@/components/NewYearTheme/SantaDecor";
 import { localePath } from "@/lib/localePath";
 import DrawStats from "@/components/home/DrawStats";
 
-function TikTokIcon({ className }: { className?: string }) {
-    return (
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" className={className} fill="currentColor" aria-hidden>
-            <path d="M448 209.91a210.06 210.06 0 0 1-122.77-39.25V349.38A162.55 162.55 0 1 1 185 188.31V278.2a74.62 74.62 0 1 0 52.23 71.18V0l88 0a121.18 121.18 0 0 0 1.86 22.17h0A122.18 122.18 0 0 0 381 102.39a121.43 121.43 0 0 0 67 20.14z" />
-        </svg>
-    );
-}
-
 export default function HomeClientPage() {
     const { locale } = useParams();
     const t = useTranslations();
@@ -54,14 +46,6 @@ export default function HomeClientPage() {
             icon: Youtube,
             href: localePath(locale, "/youtube"),
             iconBg: "bg-red-600 text-white",
-            highlight: false,
-        },
-        {
-            title: t("home.tiktokGiveaway"),
-            desc: t("giveaway.tiktokDesc"),
-            icon: TikTokIcon,
-            href: localePath(locale, "/tiktok"),
-            iconBg: "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900",
             highlight: false,
         },
         {
@@ -163,11 +147,11 @@ export default function HomeClientPage() {
                                 {t("home.youtubeGiveaway")}
                             </Link>
                             <Link
-                                href={localePath(locale, "/tiktok")}
+                                href={localePath(locale, "/raffle")}
                                 className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl border-2 border-[var(--card-border)] bg-[var(--card-bg)] px-2 text-center text-sm font-bold leading-tight text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-2)] sm:px-6 lg:text-base"
                             >
-                                <TikTokIcon className="h-5 w-5 shrink-0" />
-                                {t("home.tiktokGiveaway")}
+                                <Trophy className="h-5 w-5 shrink-0" />
+                                {t("footer.namePicker")}
                             </Link>
                         </div>
 

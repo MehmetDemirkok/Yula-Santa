@@ -1,12 +1,10 @@
 {
     "meta": {
-        "title": "YulaSanta — YouTube & TikTok Comment Giveaways, Secret Santa",
-        "description": "Pick fair winners from YouTube and TikTok comments. Free Secret Santa, name picker, dice, coin flip, wheel of fortune and more — no signup, no password.",
+        "title": "YulaSanta — YouTube Comment Giveaways, Secret Santa",
+        "description": "Pick fair winners from YouTube comments. Free Secret Santa, name picker, dice, coin flip, wheel of fortune and more — no signup, no password.",
         "keywords": [
             "youtube giveaway",
             "youtube comment picker",
-            "tiktok giveaway",
-            "tiktok comment picker",
             "secret santa",
             "name picker",
             "online raffle",
@@ -20,28 +18,26 @@
         ],
         "faq": {
             "title": "Frequently Asked Questions | YulaSanta",
-            "description": "FAQ about YouTube, TikTok, Secret Santa and free raffle tools.",
+            "description": "FAQ about YouTube, Secret Santa and free raffle tools.",
             "breadcrumbHome": "Home",
             "q1": "What is YulaSanta?",
-            "a1": "YulaSanta is a free platform for YouTube and TikTok comment giveaways, Secret Santa gift exchanges, name picking, and tools like dice, coin flip, random numbers, short straw, wheel of fortune, and team generator.",
+            "a1": "YulaSanta is a free platform for YouTube comment giveaways, Secret Santa gift exchanges, name picking, and tools like dice, coin flip, random numbers, short straw, wheel of fortune, and team generator.",
             "q2": "Is YulaSanta free?",
             "a2": "네. 모든 기능이 무료이며 가입이나 로그인이 필요 없습니다.",
             "q3": "Which social platforms do you support?",
-            "a3": "You can run comment giveaways from YouTube and TikTok videos.",
+            "a3": "You can run comment giveaways from YouTube videos.",
             "q4": "How does Secret Santa work?",
             "a4": "Add participant names, start the draw. Each person is randomly matched and only sees their own recipient.",
             "q5": "How do I run a YouTube comment giveaway?",
             "a5": "Paste your YouTube video link, fetch or paste comments, set winner and backup counts, then start the draw.",
-            "q6": "How do I run a TikTok comment giveaway?",
-            "a6": "Paste your TikTok video link, collect comments, set winners, and start the raffle.",
-            "q7": "Do I need to log in?",
-            "a7": "No. YulaSanta never asks for your YouTube or TikTok password.",
-            "q8": "Can the same person win twice?",
-            "a8": "No. With “Count each user once”, multiple comments from the same account count as a single entry."
+            "q6": "Do I need to log in?",
+            "a6": "No. YulaSanta never asks for your YouTube password.",
+            "q7": "Can the same person win twice?",
+            "a7": "No. With “Count each user once”, multiple comments from the same account count as a single entry."
         }
     },
     "home": {
-        "title": "YulaSanta — YouTube & TikTok Comment Giveaways, Secret Santa",
+        "title": "YulaSanta — YouTube Comment Giveaways, Secret Santa",
         "subtitle": "친구를 추가하고, 추첨을 시작하세요!",
         "secretDraw": "비밀 추첨 🤫",
         "directMatch": "직접 매칭 🤝",
@@ -79,13 +75,13 @@
         "noPassword": "비밀번호 불필요",
         "noRegistration": "가입 불필요",
         "startNow": "지금 시작",
-        "socialDesc": "Specialized tools for YouTube and TikTok comment raffles.",
+        "socialDesc": "Specialized tools for YouTube comment raffles.",
         "toolsDesc": "Simple free tools for fair picks and everyday decisions.",
         "viewAll": "전체 보기",
         "seo": {
-            "title": "Free YouTube, TikTok & Secret Santa Platform",
+            "title": "Free YouTube & Secret Santa Platform",
             "paragraphs": [
-                "Run YouTube and TikTok comment giveaways in seconds with YulaSanta — no signup, no password. Pick winners and backups fairly.",
+                "Run YouTube comment giveaways in seconds with YulaSanta — no signup, no password. Pick winners and backups fairly.",
                 "Organize Secret Santa draws, name raffles, dice rolls, coin flips, short straw, wheel of fortune, team generator, and gift suggestions in one place."
             ],
             "featuresTitle": "Why YulaSanta?",
@@ -93,16 +89,15 @@
             "features": [
                 "Completely free — no hidden fees",
                 "No registration or password required",
-                "YouTube and TikTok comment giveaways",
+                "YouTube comment giveaways",
                 "Secret Santa and name picker",
                 "Dice, coin flip, wheel and more tools",
                 "12 language support"
             ]
         },
-        "heroTitle": "YouTube & TikTok Comment Giveaways",
+        "heroTitle": "YouTube Comment Giveaways",
         "heroSubtitle": "Pick fair winners from video comments in seconds — free, no signup, no password.",
         "youtubeGiveaway": "YouTube 추첨",
-        "tiktokGiveaway": "TikTok 추첨",
         "namePickerDesc": "Pick fair winners from any list",
         "stats": {
             "live": "실시간 카운터",
@@ -110,7 +105,6 @@
             "since": "{date}부터 집계",
             "today": "오늘 {formatted}회",
             "youtube": "유튜브 추첨",
-            "tiktok": "틱톡 추첨",
             "secretSanta": "시크릿 산타",
             "note": "추첨 횟수만 셉니다. 이름과 결과는 저장하지 않아요."
         }
@@ -146,7 +140,6 @@
         "likes": "좋아요",
         "subscribers": "구독자",
         "replies": "답글",
-        "followers": "팔로워",
         "tags": "태그",
         "fetchComments": "댓글 불러오기",
         "fetching": "불러오는 중...",
@@ -159,8 +152,6 @@
         "backups": "예비 번호",
         "youtubeTitle": "Free YouTube Comment Giveaway Tool | YulaSanta",
         "youtubeDesc": "Pick fair winners and backups from YouTube video comments. Free, password-free YouTube comment picker.",
-        "tiktokTitle": "틱톡 추첨기 | 무료 틱톡 댓글 추출",
-        "tiktokDesc": "틱톡 영상의 댓글에서 간편하게 무료로 당첨자를 뽑으세요!",
         "meta": {
             "youtube": {
                 "title": "유튜브 댓글 추첨 도구 | 무료 추첨기 - YulaSanta",
@@ -172,31 +163,10 @@
                     "무료 유튜브 추첨",
                     "유튜브 이벤트"
                 ]
-            },
-            "tiktok": {
-                "title": "틱톡 추첨기 | 무료 틱톡 댓글 추첨 - YulaSanta",
-                "description": "틱톡 영상 댓글에서 무료로 당첨자를 뽑으세요. 빠르고 공정한 틱톡 추첨 사이트.",
-                "keywords": [
-                    "틱톡 추첨",
-                    "틱톡 추첨기",
-                    "틱톡 댓글 추첨",
-                    "틱톡 이벤트",
-                    "무료 틱톡 추첨"
-                ]
-            },
-            "tiktokExtension": {
-                "title": "틱톡 크롬 확장 프로그램 | 무료 댓글 추첨 - YulaSanta",
-                "description": "무료 크롬 확장 프로그램으로 내 브라우저에서 틱톡 댓글을 수집하고 공정하게 당첨자를 뽑으세요 — 가입 없이.",
-                "keywords": [
-                    "틱톡 크롬 확장 프로그램",
-                    "틱톡 댓글 수집기",
-                    "틱톡 추첨 확장 프로그램"
-                ]
             }
         },
         "requireSubscription": "채널 구독 필수",
         "requireNotification": "알림 설정 필수",
-        "requireFollow": "팔로우 필수",
         "requireLike": "좋아요 필수",
         "countUserOnce": "사용자 중복 제거 (1회 카운트)",
         "inputError": "유효한 링크를 입력해주세요!",
@@ -208,10 +178,6 @@
         "participantLimitDetails": "더 많은 댓글을 확인하려면 수동 입력 모드를 사용하세요.",
         "channelUsername": "사용자 이름 (팔로우 확인용)",
         "channelUsernameHint": "당첨자가 나를 팔로우하고 있는지 확인하려면 아이디를 입력하세요",
-        "following": "팔로우 중",
-        "notFollowing": "미팔로우",
-        "checkingFollow": "확인 중...",
-        "unknownFollow": "결과 없음",
         "shareResults": "공유",
         "shareTitle": "결과 공유",
         "shareDesc": "추첨 결과를 소셜 미디어에 공유하세요",
@@ -219,7 +185,6 @@
         "copyLink": "링크 복사",
         "noParticipantsYet": "아직 참가자가 없습니다",
         "youtubeNoParticipantsHint": "YouTube 동영상 링크를 붙여넣거나 수동으로 사용자를 추가하세요",
-        "tiktokNoParticipantsHint": "TikTok 동영상 링크를 붙여넣거나 수동으로 사용자를 추가하세요",
         "fetchFromVideo": "← 동영상 링크에서 가져오기",
         "fetchFromPost": "← 게시물 링크에서 가져오기",
         "subscribed": "구독중",
@@ -227,38 +192,6 @@
         "subscribedPrivate": "비공개",
         "checkingSubscription": "확인 중...",
         "seo": {
-            "tiktok": {
-                "contentTitle": "틱톡 추첨 도구 — 무료 댓글 추첨",
-                "contentParagraphs": [
-                    "YulaSanta는 무료 틱톡 추첨 사이트입니다. 동영상 댓글에서 몇 초 만에 공정한 당첨자를 뽑으세요 — 가입도 비밀번호도 필요 없습니다.",
-                    "크리에이터와 브랜드를 위해 설계됨: 댓글 추첨, 당첨자와 예비 당첨자, 중복 필터링, 결과 공유까지 모두 무료입니다."
-                ],
-                "howToTitle": "틱톡 댓글 추첨 진행 방법",
-                "howToSteps": [
-                    "Chrome 확장 프로그램으로 댓글을 수집하거나 복사해 YulaSanta에 붙여넣으세요.",
-                    "당첨자 수, 예비 당첨자 수, 참여 규칙을 설정하세요.",
-                    "추첨을 시작하고 결과를 바로 공유하세요."
-                ],
-                "faqTitle": "틱톡 추첨 자주 묻는 질문",
-                "faq": [
-                    {
-                        "q": "틱톡 추첨 도구는 무료인가요?",
-                        "a": "네. YulaSanta는 완전 무료이며 무제한 추첨과 가입 절차가 없습니다."
-                    },
-                    {
-                        "q": "틱톡에 로그인해야 하나요?",
-                        "a": "아니요. 비밀번호가 필요 없습니다. Chrome 확장 프로그램으로 댓글을 수집하거나 붙여넣기만 하면 됩니다."
-                    },
-                    {
-                        "q": "예비 당첨자를 선택할 수 있나요?",
-                        "a": "네. 본선과 예비 당첨자 수를 원하는 만큼 설정할 수 있습니다."
-                    },
-                    {
-                        "q": "같은 사람의 여러 댓글이 중복 집계되나요?",
-                        "a": "아니요. “사용자별 한 번만 집계”를 사용하면 각 사용자는 한 번만 참여로 집계됩니다."
-                    }
-                ]
-            },
             "youtube": {
                 "contentTitle": "유튜브 댓글 추첨 진행 방법",
                 "contentParagraphs": [
@@ -401,101 +334,6 @@
                     "참가자 목록을 작성하는 중...",
                     "데이터를 준비하는 중..."
                 ]
-            },
-            "tiktok": {
-                "heroTitle": "틱톡",
-                "heroHighlight": "댓글 추첨",
-                "heroSubtitle": "댓글을 붙여넣고 당첨자를 선택하세요. 로그인도 비밀번호도 필요 없는 완전 무료 서비스입니다.",
-                "step1Manual": "댓글 붙여넣기",
-                "step3Title": "당첨자 수 설정",
-                "step3Subtitle": "준비 완료",
-                "backToUrl": "← 댓글로 돌아가기",
-                "selecting": "선정 중…",
-                "winner": "당첨자",
-                "backup": "예비 당첨자",
-                "pngDownload": "PNG",
-                "add": "추가",
-                "moreRules": "추가 규칙",
-                "hideRules": "규칙 숨기기",
-                "eligibleCta": "{count}명이 추첨에 참여합니다",
-                "followHint": "추첨 후 배지로 표시되며, 추첨 대상에서 제외되지 않습니다.",
-                "previewImport": "미리보기",
-                "importPeople": "{count}명 가져오기",
-                "featuresTitle": "공정한 틱톡 추첨",
-                "howTitle": "작동 방식",
-                "steps": {
-                    "paste": "붙여넣기",
-                    "load": "댓글",
-                    "rules": "규칙",
-                    "draw": "추첨"
-                },
-                "trustBadges": [
-                    "틱톡 로그인 불필요",
-                    "완전 무료",
-                    "1인 1회 필터",
-                    "예비 당첨자",
-                    "가입 불필요"
-                ],
-                "features": [
-                    {
-                        "title": "확장 프로그램 또는 붙여넣기",
-                        "desc": "Chrome 확장 프로그램으로 댓글을 수집하거나 복사해 붙여넣으세요."
-                    },
-                    {
-                        "title": "1인 1회만 인정",
-                        "desc": "동일 계정의 중복 댓글은 제외됩니다."
-                    },
-                    {
-                        "title": "키워드 / 해시태그",
-                        "desc": "#추첨 이라고 작성한 사람만 추첨에 참여합니다."
-                    },
-                    {
-                        "title": "예비 당첨자",
-                        "desc": "본 당첨자와 연락이 닿지 않을 경우를 대비해 예비 당첨자를 설정하세요."
-                    },
-                    {
-                        "title": "작성자 제외",
-                        "desc": "동영상 작성자를 목록에서 자동으로 제외할 수 있습니다."
-                    },
-                    {
-                        "title": "추첨 증명",
-                        "desc": "시드값과 타임스탬프로 결과를 공유하세요."
-                    },
-                    {
-                        "title": "PNG 카드",
-                        "desc": "당첨자를 이미지로 다운로드하세요."
-                    },
-                    {
-                        "title": "비밀번호 불필요",
-                        "desc": "틱톡 계정이나 앱 권한을 요구하지 않습니다."
-                    }
-                ],
-                "faq": [
-                    {
-                        "q": "댓글은 어떻게 추가하나요?",
-                        "a": "Chrome 확장 프로그램으로 내 브라우저에서 수집하거나, 동영상 댓글을 복사해 붙여넣으세요. 두 방법 모두 무료입니다."
-                    },
-                    {
-                        "q": "당첨자 선정이 정말 무작위인가요?",
-                        "a": "네. 안전한 셔플 방식으로 모든 자격 있는 참가자에게 동일한 확률이 부여됩니다. 증명 패널에서 확인할 수 있습니다."
-                    },
-                    {
-                        "q": "'팔로우 필수' 조건이 추첨 대상에서 제외시키나요?",
-                        "a": "아니요. 팔로우 여부는 추첨 후 배지로만 표시됩니다. 참여 자격은 키워드 규칙과 1인 1회 규칙으로 결정됩니다."
-                    }
-                ],
-                "toasts": {
-                    "added": "@{name} 추가됨",
-                    "participantsAdded": "{count}명의 참가자가 추가됨",
-                    "copied": "결과가 복사됨",
-                    "cardDownloaded": "당첨자 카드가 다운로드됨",
-                    "noNewNames": "추가할 새 이름이 없습니다"
-                },
-                "extensionBannerTitle": "Chrome 확장 프로그램으로 무료로 수집하기",
-                "extensionBannerBadge": "무료",
-                "extensionBannerDesc": "가입도 결제도 필요 없이, 사용 중인 브라우저에서 바로 댓글을 수집하세요.",
-                "pasteDivider": "또는 댓글을 수동으로 붙여넣기",
-                "pastePlaceholderExample": "@사용자이름: 댓글 내용\n사용자이름,댓글 내용"
             }
         },
         "keywordLabel": "Required keyword / hashtag in comment",
@@ -1382,15 +1220,15 @@
     },
     "about": {
         "meta": {
-            "title": "About Us | YulaSanta — YouTube, TikTok & Secret Santa",
-            "description": "YulaSanta: YouTube & TikTok comment giveaways, Secret Santa, name picker and free online tools."
+            "title": "About Us | YulaSanta — YouTube & Secret Santa",
+            "description": "YulaSanta: YouTube comment giveaways, Secret Santa, name picker and free online tools."
         },
         "title": "소개",
-        "subtitle": "YulaSanta is a free platform for YouTube and TikTok comment giveaways, Secret Santa, name picking and fun online tools.",
+        "subtitle": "YulaSanta is a free platform for YouTube comment giveaways, Secret Santa, name picking and fun online tools.",
         "story": {
             "title": "스토리",
             "p1": "YulaSanta는 2024년, '더 쉽고 공정한 추첨은 없을까?'라는 고민에서 시작되었습니다.",
-            "p2": "Our goal is simple: help creators run fair YouTube and TikTok comment giveaways for free — securely and without passwords. We also offer simple tools like a name picker, dice roller, coin flip, and random number generator.",
+            "p2": "Our goal is simple: help creators run fair YouTube comment giveaways for free — securely and without passwords. We also offer simple tools like a name picker, dice roller, coin flip, and random number generator.",
             "p3": "현재 수천 명의 사용자가 YulaSanta와 함께하고 있습니다."
         },
         "whyUs": {

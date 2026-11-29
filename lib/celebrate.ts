@@ -2,7 +2,7 @@
  * ═══════════════════════════════════════════════════════════════════════════
  * celebrate — tek, ortak "kazanan açıklandı" konfeti efekti
  * ═══════════════════════════════════════════════════════════════════════════
- * Tüm çekiliş/kura sayfaları (raffle, YouTube, TikTok, çark, takım, secret
+ * Tüm çekiliş/kura sayfaları (raffle, YouTube, çark, takım, secret
  * santa...) aynı kutlama anını tetikler; efekt burada tek yerden yönetilir.
  *
  * İki katman:

@@ -7,8 +7,6 @@
  * `tr` see the English text with a note saying so.
  */
 
-import { TIKTOK_COMMENT_RETENTION_DAYS } from '@/lib/tiktok/retention';
-
 /** Google Analytics 4 is mentioned only when it is configured (see ConsentedGoogleAnalytics). */
 const GA_ENABLED = Boolean(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID);
 
@@ -30,8 +28,6 @@ export type PrivacyNotice = {
     labels: { name: string; address: string; email: string; website: string; effective: string };
     sections: NoticeSection[];
 };
-
-const DAYS = TIKTOK_COMMENT_RETENTION_DAYS;
 
 const tr: PrivacyNotice = {
     effectiveDate: '29 Kasım 2026',
@@ -55,10 +51,8 @@ const tr: PrivacyNotice = {
                 'Secret Santa kişisel bağlantıları; kişinin adını, kime hediye alacağını, organizatörün o kişi için yazdığı ipucunu ve etkinlik bilgilerini (grup adı, bütçe, tarih, not) bağlantının “#” işaretinden sonraki kısmında taşır. Tarayıcılar bu kısmı sunucumuza göndermez, bu yüzden bu bilgiler sunucumuza ve istatistik kayıtlarımıza ulaşmaz. Bağlantıyı alan veya bağlantıya erişen herkes bu bilgileri görebilir; ipucuna hassas kişisel bilgi yazmamanızı öneririz.',
                 'PDF’den isim aktardığınızda dosya, isimleri çıkarmak için sunucumuzda işlenir ve saklanmaz.',
                 'YouTube çekilişinde video bağlantısı sunucumuz üzerinden YouTube Data API’ye iletilir. Herkese açık yorumlar (kullanıcı adı ve yorum metni) çekiliş için işlenir, sunucumuzda saklanmaz.',
-                'TikTok çekilişinde yapıştırdığınız yorumlar yalnızca tarayıcınızda işlenir.',
                 'Hediye önerileri aracında seçtiğiniz gün, yakınlık, bütçe ve yazdığınız notlar, öneri üretmek için Google’ın Gemini yapay zeka hizmetine gönderilir. Bu bilgiler sunucumuzda saklanmaz; nota başkalarına ait kişisel bilgi yazmamanızı öneririz. Secret Santa sonucunda hediye fikri istediğinizde yalnızca organizatörün yazdığı ipucu ve bütçe metni Gemini’ye gönderilir; isimler gönderilmez.',
-                `TikTok eklentisiyle gönderilen herkese açık yorumlar (kullanıcı adı, görünen ad, yorum metni ve zamanı) çekiliş yapılabilmesi için sunucumuzda saklanır ve çekilişin oluşturulmasından ${DAYS} gün sonra silinir. Çekiliş sonucu (kazanan ve yedek kullanıcı adları), doğrulama bağlantısının çalışmaya devam etmesi için saklanır. Hiç çekilişi yapılmamış kayıtlar da ${DAYS} gün sonra tamamen silinir.`,
-                'İsteğe bağlı takipçi kontrolünde kanal adı ve kazanan kullanıcı adları, kontrolün yapılması için Apify’a iletilir.',
+                'TikTok çekilişi ve TikTok eklentisi Kasım 2026’da kaldırıldı; artık TikTok yorumu toplanmaz. Daha önce eklentiyle yapılmış çekilişlerin sonucu (video bağlantısı, kazanan ve yedek kullanıcı adları) doğrulama bağlantısı çalışmaya devam etsin diye saklanır.',
                 'Paylaşılabilir sonuç/kanıt bağlantıları kazanan adlarını bağlantının içinde taşır; bağlantıyı paylaştığınız herkes bu adları görebilir.',
                 'Plaka Avcısı’nda oyuncu kimliğiniz (misafirler için imzalı bir çerez, Google ile girişte e-posta adresinizden, e-posta ve şifreyle girişte hesap numaranızdan türetilen tek yönlü bir kimlik), verdiğiniz cevaplar, skorlarınız ve isteğe bağlı takma adınız saklanır. Liderlik tablosunda takma adınız (yoksa rastgele bir “Avcı” adı), size atanan araç simgesi ve skorunuz herkese açıktır. Google profil fotoğrafınız gösterilmez. Uygunsuz takma adlar kabul edilmez.',
                 'Google ile giriş yaptığınızda adınız, e-posta adresiniz ve profil fotoğrafınız tarayıcınızdaki şifreli oturum çerezinde tutulur. Üyelerimizi yönetebilmek için, hangi yöntemle giriş yaparsanız yapın, adınız, e-posta adresiniz, giriş yönteminiz, ilk ve son giriş tarihiniz ve giriş sayınız üye listemizde saklanır; oturumunuz açıkken “son görülme” zamanı birkaç saatte bir güncellenir. Profil fotoğrafınız saklanmaz.',
@@ -103,10 +97,9 @@ const tr: PrivacyNotice = {
             ],
             items: [
                 'Vercel Inc. (ABD): sitenin barındırılması ve teknik kayıtlar.',
-                'Neon (ABD, AWS us-east-1): kullanıcı hesapları, kaydedilen çekilişler, Plaka Avcısı, TikTok eklentisi çekilişleri ve kullanım istatistikleri veritabanı.',
+                'Neon (ABD, AWS us-east-1): kullanıcı hesapları, kaydedilen çekilişler, Plaka Avcısı, eski TikTok eklentisi çekilişlerinin sonuçları ve kullanım istatistikleri veritabanı.',
                 `Google LLC (ABD): Google ile giriş, YouTube Data API, hediye önerileri için Gemini API ve (onay verirseniz) Google AdSense${GA_ENABLED ? ' ile Google Analytics' : ''}.`,
                 'Resend (ABD; e-postalar Japonya bölgesinden gönderilir): e-posta doğrulama ve şifre sıfırlama e-postalarının gönderimi. Yalnızca e-posta adresiniz ve bağlantıyı içeren e-posta iletilir.',
-                'Apify Technologies (Çekya): yalnızca takipçi kontrolünü kullandığınızda.',
             ],
         },
         {
@@ -114,7 +107,7 @@ const tr: PrivacyNotice = {
             title: 'Saklama süreleri',
             items: [
                 'Tarayıcınızdaki listeler ve tercihler: siz silene kadar.',
-                `TikTok eklentisiyle gelen yorumlar: ${DAYS} gün. Çekiliş sonucu: doğrulama bağlantısı için, silinmesini isteyene kadar.`,
+                'Eski TikTok eklentisi çekilişlerinin sonucu: doğrulama bağlantısı için, silinmesini isteyene kadar.',
                 'Kullanım istatistikleri: en fazla 90 gün.',
                 'Araç başına günlük toplam çekiliş sayıları (ana sayfadaki istatistik): süresiz. Bu sayılar kişi, cihaz veya isim bilgisi içermez.',
                 'Plaka Avcısı skorları ve takma adlar: siz oynadıkça; giriş yaptıysanız Hesabım sayfasından kendiniz silebilir, misafirseniz bize yazarak sildirebilirsiniz. Yarım bırakılan oyunlar 1 gün sonra silinir.',
@@ -150,7 +143,7 @@ const tr: PrivacyNotice = {
             id: 'third-party',
             title: 'Üçüncü taraf hizmetlerin koşulları',
             paragraphs: [
-                'YouTube çekilişi YouTube API Hizmetleri’ni kullanır; bu özelliği kullanarak YouTube Hizmet Şartları’nı kabul etmiş olursunuz. Google’ın verileri nasıl işlediği Google Gizlilik Politikası’nda açıklanır. YulaSanta, YouTube, Google veya TikTok ile bağlantılı değildir ve bu şirketler tarafından desteklenmez.',
+                'YouTube çekilişi YouTube API Hizmetleri’ni kullanır; bu özelliği kullanarak YouTube Hizmet Şartları’nı kabul etmiş olursunuz. Google’ın verileri nasıl işlediği Google Gizlilik Politikası’nda açıklanır. YulaSanta, YouTube veya Google ile bağlantılı değildir ve bu şirketler tarafından desteklenmez.',
             ],
             links: [
                 { label: 'YouTube Hizmet Şartları', href: 'https://www.youtube.com/t/terms' },
@@ -182,10 +175,8 @@ const en: PrivacyNotice = {
                 'Personal Secret Santa links carry the person’s name, who they buy for, the organizer’s hint about that person and the event details (group name, budget, date, note) in the part of the link after “#”. Browsers never send that part to our server, so this information does not reach our server or our usage statistics. Anyone who receives or can open the link can see it; please keep sensitive personal details out of hints.',
                 'When you import names from a PDF, the file is processed on our server to extract the names and is not stored.',
                 'For a YouTube giveaway, the video link is passed through our server to the YouTube Data API. Public comments (username and comment text) are processed for the draw and are not stored on our server.',
-                'Comments you paste into the TikTok giveaway are processed only in your browser.',
                 'In the gift suggestions tool, the occasion, relationship, budget and any notes you write are sent to Google’s Gemini AI service to generate ideas. We do not store them; please don’t put other people’s personal details in the notes. When you ask for gift ideas on a Secret Santa result, only the organizer’s hint and the budget text are sent to Gemini, never names.',
-                `Public comments sent by the TikTok extension (username, display name, comment text and time) are stored on our server so the draw can run, and are deleted ${DAYS} days after the giveaway is created. The result (winner and backup usernames) is kept so the verification link keeps working. Giveaways that were never drawn are deleted entirely after ${DAYS} days.`,
-                'For the optional follower check, the channel name and winner usernames are sent to Apify to run the check.',
+                'The TikTok giveaway and the TikTok extension were retired in November 2026, and no TikTok comments are collected any more. The results of draws made earlier with the extension (video link, winner and backup usernames) are kept so their verification links keep working.',
                 'Shareable result and proof links carry the winners’ names inside the link, so anyone you share it with can see them.',
                 'In Plaka Avcısı we store your player ID (a signed cookie for guests, or a one-way ID derived from your email if you sign in with Google, or from your account number if you use email and password), your answers, scores and optional nickname. The leaderboard publicly shows your nickname (or a random “Avcı” name), the vehicle icon assigned to you and your score. Your Google profile picture is never shown. Offensive nicknames are rejected.',
                 'When you sign in with Google, your name, email address and profile picture are kept in an encrypted session cookie in your browser. To manage our members, whichever way you sign in, we keep your name, email address, sign-in method, first and last sign-in dates and number of sign-ins in our member list; while your session is open, “last seen” is refreshed every few hours. Your profile picture is not stored.',
@@ -230,10 +221,9 @@ const en: PrivacyNotice = {
             ],
             items: [
                 'Vercel Inc. (USA): hosting and technical logs.',
-                'Neon (USA, AWS us-east-1): the database for user accounts, saved draws, Plaka Avcısı, TikTok extension giveaways and usage statistics.',
+                'Neon (USA, AWS us-east-1): the database for user accounts, saved draws, Plaka Avcısı, results of past TikTok extension draws and usage statistics.',
                 `Google LLC (USA): Google sign-in, the YouTube Data API, the Gemini API for gift suggestions and, with your consent, Google AdSense${GA_ENABLED ? ' and Google Analytics' : ''}.`,
                 'Resend (USA; emails are sent from its Japan region): sending email confirmation and password reset emails. Only your email address and the email with the link are passed on.',
-                'Apify Technologies (Czech Republic): only when you use the follower check.',
             ],
         },
         {
@@ -241,7 +231,7 @@ const en: PrivacyNotice = {
             title: 'How long we keep data',
             items: [
                 'Lists and preferences in your browser: until you delete them.',
-                `Comments from the TikTok extension: ${DAYS} days. Draw results: kept for the verification link until you ask us to delete them.`,
+                'Results of past TikTok extension draws: kept for the verification link until you ask us to delete them.',
                 'Usage statistics: at most 90 days.',
                 'Daily draw totals per tool (the homepage statistics): kept indefinitely. These numbers contain no person, device or name data.',
                 'Plaka Avcısı scores and nicknames: while you play. Signed-in players can delete them on My account; guests can ask us to delete them. Unfinished games are deleted after 1 day.',
@@ -277,7 +267,7 @@ const en: PrivacyNotice = {
             id: 'third-party',
             title: 'Third-party terms',
             paragraphs: [
-                'The YouTube giveaway uses the YouTube API Services; by using it you agree to the YouTube Terms of Service. How Google handles data is described in the Google Privacy Policy. YulaSanta is not affiliated with or endorsed by YouTube, Google or TikTok.',
+                'The YouTube giveaway uses the YouTube API Services; by using it you agree to the YouTube Terms of Service. How Google handles data is described in the Google Privacy Policy. YulaSanta is not affiliated with or endorsed by YouTube or Google.',
             ],
             links: [
                 { label: 'YouTube Terms of Service', href: 'https://www.youtube.com/t/terms' },

@@ -24,7 +24,6 @@ const RAFFLE = '/raffle';
 const GIFTS = '/tools/gift-suggestions';
 const WHEEL = '/tools/wheel-of-fortune';
 const YOUTUBE = '/youtube';
-const TIKTOK = '/tiktok';
 const CLASSROOM = '/secret-santa/classroom';
 
 export const SECRET_SANTA_SEO_COPY: Record<string, SecretSantaSeoCopy> = {
@@ -78,7 +77,6 @@ export const SECRET_SANTA_SEO_COPY: Record<string, SecretSantaSeoCopy> = {
             { path: RAFFLE, label: 'İsim çekilişi yap' },
             { path: WHEEL, label: 'Çarkıfelek çevir' },
             { path: YOUTUBE, label: 'YouTube çekilişi' },
-            { path: TIKTOK, label: 'TikTok çekilişi' },
         ],
     },
     en: {
@@ -123,7 +121,6 @@ export const SECRET_SANTA_SEO_COPY: Record<string, SecretSantaSeoCopy> = {
             { path: RAFFLE, label: 'Use the name picker' },
             { path: WHEEL, label: 'Spin the wheel' },
             { path: YOUTUBE, label: 'YouTube giveaway' },
-            { path: TIKTOK, label: 'TikTok giveaway' },
         ],
     },
     de: {

@@ -1,12 +1,10 @@
 {
     "meta": {
-        "title": "YulaSanta — YouTube & TikTok Comment Giveaways, Secret Santa",
-        "description": "Pick fair winners from YouTube and TikTok comments. Free Secret Santa, name picker, dice, coin flip, wheel of fortune and more — no signup, no password.",
+        "title": "YulaSanta — YouTube Comment Giveaways, Secret Santa",
+        "description": "Pick fair winners from YouTube comments. Free Secret Santa, name picker, dice, coin flip, wheel of fortune and more — no signup, no password.",
         "keywords": [
             "youtube giveaway",
             "youtube comment picker",
-            "tiktok giveaway",
-            "tiktok comment picker",
             "secret santa",
             "name picker",
             "online raffle",
@@ -20,28 +18,26 @@
         ],
         "faq": {
             "title": "Frequently Asked Questions | YulaSanta",
-            "description": "FAQ about YouTube, TikTok, Secret Santa and free raffle tools.",
+            "description": "FAQ about YouTube, Secret Santa and free raffle tools.",
             "breadcrumbHome": "Home",
             "q1": "What is YulaSanta?",
-            "a1": "YulaSanta is a free platform for YouTube and TikTok comment giveaways, Secret Santa gift exchanges, name picking, and tools like dice, coin flip, random numbers, short straw, wheel of fortune, and team generator.",
+            "a1": "YulaSanta is a free platform for YouTube comment giveaways, Secret Santa gift exchanges, name picking, and tools like dice, coin flip, random numbers, short straw, wheel of fortune, and team generator.",
             "q2": "Is YulaSanta free?",
             "a2": "نعم. جميع الميزات مجانية، بدون تسجيل أو تسجيل دخول.",
             "q3": "Which social platforms do you support?",
-            "a3": "You can run comment giveaways from YouTube and TikTok videos.",
+            "a3": "You can run comment giveaways from YouTube videos.",
             "q4": "How does Secret Santa work?",
             "a4": "Add participant names, start the draw. Each person is randomly matched and only sees their own recipient.",
             "q5": "How do I run a YouTube comment giveaway?",
             "a5": "Paste your YouTube video link, fetch or paste comments, set winner and backup counts, then start the draw.",
-            "q6": "How do I run a TikTok comment giveaway?",
-            "a6": "Paste your TikTok video link, collect comments, set winners, and start the raffle.",
-            "q7": "Do I need to log in?",
-            "a7": "No. YulaSanta never asks for your YouTube or TikTok password.",
-            "q8": "Can the same person win twice?",
-            "a8": "No. With “Count each user once”, multiple comments from the same account count as a single entry."
+            "q6": "Do I need to log in?",
+            "a6": "No. YulaSanta never asks for your YouTube password.",
+            "q7": "Can the same person win twice?",
+            "a7": "No. With “Count each user once”, multiple comments from the same account count as a single entry."
         }
     },
     "home": {
-        "title": "YulaSanta — YouTube & TikTok Comment Giveaways, Secret Santa",
+        "title": "YulaSanta — YouTube Comment Giveaways, Secret Santa",
         "subtitle": "أضف أصدقاءك، ابدأ القرعة!",
         "secretDraw": "قرعة سرية 🤫",
         "directMatch": "مطابقة مباشرة 🤝",
@@ -79,13 +75,13 @@
         "noPassword": "بدون كلمة مرور",
         "noRegistration": "بدون تسجيل",
         "startNow": "ابدأ الآن",
-        "socialDesc": "Specialized tools for YouTube and TikTok comment raffles.",
+        "socialDesc": "Specialized tools for YouTube comment raffles.",
         "toolsDesc": "Simple free tools for fair picks and everyday decisions.",
         "viewAll": "عرض الكل",
         "seo": {
-            "title": "Free YouTube, TikTok & Secret Santa Platform",
+            "title": "Free YouTube & Secret Santa Platform",
             "paragraphs": [
-                "Run YouTube and TikTok comment giveaways in seconds with YulaSanta — no signup, no password. Pick winners and backups fairly.",
+                "Run YouTube comment giveaways in seconds with YulaSanta — no signup, no password. Pick winners and backups fairly.",
                 "Organize Secret Santa draws, name raffles, dice rolls, coin flips, short straw, wheel of fortune, team generator, and gift suggestions in one place."
             ],
             "featuresTitle": "Why YulaSanta?",
@@ -93,16 +89,15 @@
             "features": [
                 "Completely free — no hidden fees",
                 "No registration or password required",
-                "YouTube and TikTok comment giveaways",
+                "YouTube comment giveaways",
                 "Secret Santa and name picker",
                 "Dice, coin flip, wheel and more tools",
                 "12 language support"
             ]
         },
-        "heroTitle": "YouTube & TikTok Comment Giveaways",
+        "heroTitle": "YouTube Comment Giveaways",
         "heroSubtitle": "Pick fair winners from video comments in seconds — free, no signup, no password.",
         "youtubeGiveaway": "سحب يوتيوب",
-        "tiktokGiveaway": "سحب تيك توك",
         "namePickerDesc": "Pick fair winners from any list",
         "stats": {
             "live": "عدّاد مباشر",
@@ -110,7 +105,6 @@
             "since": "نعدّ منذ {date}",
             "today": "{formatted} سحب اليوم",
             "youtube": "سحوبات يوتيوب",
-            "tiktok": "سحوبات تيك توك",
             "secretSanta": "سحوبات سانتا السري",
             "note": "نحسب عدد السحوبات فقط، ولا نحفظ الأسماء أو النتائج."
         }
@@ -146,7 +140,6 @@
         "likes": "الإعجابات",
         "subscribers": "المشتركون",
         "replies": "الردود",
-        "followers": "المتابعون",
         "tags": "الوسوم",
         "fetchComments": "جلب التعليقات",
         "fetching": "جارٍ الجلب...",
@@ -159,8 +152,6 @@
         "backups": "الاحتياطيون",
         "youtubeTitle": "Free YouTube Comment Giveaway Tool | YulaSanta",
         "youtubeDesc": "Pick fair winners and backups from YouTube video comments. Free, password-free YouTube comment picker.",
-        "tiktokTitle": "أداة سحب تيك توك | سحب تعليقات تيك توك مجاني",
-        "tiktokDesc": "قم بإجراء سحوبات من التعليقات على تيك توك بسهولة. اسحب الفائزين مجاناً!",
         "meta": {
             "youtube": {
                 "title": "أداة سحب يوتيوب | مسابقة تعليقات يوتيوب مجانية - YulaSanta",
@@ -172,30 +163,10 @@
                     "أداة سحب يوتيوب",
                     "سحب يوتيوب مجاني"
                 ]
-            },
-            "tiktok": {
-                "title": "أداة سحب تيك توك | مسابقة تعليقات تيك توك مجانية - YulaSanta",
-                "description": "اسحب فائزين من تعليقات فيديوهات تيك توك بسرعة وعدالة. موقع سحب تيك توك مجاني.",
-                "keywords": [
-                    "سحب تيك توك",
-                    "مسابقة تيك توك",
-                    "سحب تعليقات تيك توك",
-                    "أداة سحب تيك توك"
-                ]
-            },
-            "tiktokExtension": {
-                "title": "إضافة تيك توك على كروم | سحب تعليقات تيك توك مجاني - YulaSanta",
-                "description": "اجمع تعليقات فيديو تيك توك من متصفحك عبر إضافة كروم المجانية، ثم اسحب فائزًا عادلًا — بدون تسجيل دخول.",
-                "keywords": [
-                    "إضافة تيك توك كروم",
-                    "سحب تيك توك",
-                    "إضافة سحب تعليقات تيك توك"
-                ]
             }
         },
         "requireSubscription": "يتطلب الاشتراك",
         "requireNotification": "يتطلب الإشعارات",
-        "requireFollow": "يتطلب المتابعة",
         "requireLike": "يتطلب الإعجاب",
         "countUserOnce": "احسب المستخدم مرة واحدة",
         "inputError": "الرجاء إدخال رابط صالح!",
@@ -207,10 +178,6 @@
         "participantLimitDetails": "لمشاهدة المزيد من التعليقات، استخدم وضع الإدخال اليدوي.",
         "channelUsername": "اسم المستخدم (التحقق من المتابعين)",
         "channelUsernameHint": "أدخل اسم المستخدم الخاص بك للتحقق مما إذا كان الفائزون يتابعونك",
-        "following": "يتابع",
-        "notFollowing": "لا يتابع",
-        "checkingFollow": "جاري التحقق...",
-        "unknownFollow": "غير معروف",
         "shareResults": "مشاركة",
         "shareTitle": "مشاركة النتائج",
         "shareDesc": "شارك نتائج السحب على وسائل التواصل الاجتماعي",
@@ -218,7 +185,6 @@
         "copyLink": "نسخ الرابط",
         "noParticipantsYet": "لا يوجد مشاركون بعد",
         "youtubeNoParticipantsHint": "الصق رابط فيديو يوتيوب أو أضف مستخدمين يدوياً",
-        "tiktokNoParticipantsHint": "الصق رابط فيديو تيك توك أو أضف مستخدمين يدوياً",
         "fetchFromVideo": "← جلب من رابط الفيديو",
         "fetchFromPost": "← جلب من رابط المنشور",
         "subscribed": "مشترك",
@@ -226,38 +192,6 @@
         "subscribedPrivate": "خاص",
         "checkingSubscription": "جاري التحقق...",
         "seo": {
-            "tiktok": {
-                "contentTitle": "أداة سحب تيك توك — مسابقة تعليقات مجانية",
-                "contentParagraphs": [
-                    "YulaSanta موقع سحب تيك توك مجاني. اختر فائزين عادلين من تعليقات الفيديو في ثوانٍ — بدون تسجيل وبدون كلمة مرور.",
-                    "مصمم لصناع المحتوى والعلامات التجارية: سحب التعليقات، فائزون واحتياط، تصفية التكرار، ومشاركة النتائج — كل ذلك مجانًا."
-                ],
-                "howToTitle": "كيفية إجراء سحب تعليقات تيك توك",
-                "howToSteps": [
-                    "اجمع التعليقات باستخدام إضافة Chrome، أو انسخها والصقها في YulaSanta.",
-                    "حدد عدد الفائزين والاحتياط وقواعد المشاركة.",
-                    "ابدأ السحب — شارك النتائج فورًا."
-                ],
-                "faqTitle": "أسئلة شائعة حول سحب تيك توك",
-                "faq": [
-                    {
-                        "q": "هل أداة سحب تيك توك مجانية؟",
-                        "a": "نعم. YulaSanta مجاني بالكامل مع سحوبات غير محدودة وبدون تسجيل."
-                    },
-                    {
-                        "q": "هل أحتاج لتسجيل الدخول إلى تيك توك؟",
-                        "a": "لا. لا حاجة إلى كلمة مرور: يكفي جمع التعليقات باستخدام إضافة Chrome أو لصقها."
-                    },
-                    {
-                        "q": "هل يمكنني اختيار فائزين احتياطيين؟",
-                        "a": "نعم. حدد أي عدد من الفائزين الأساسيين والاحتياطيين."
-                    },
-                    {
-                        "q": "هل تُحتسب تعليقات الشخص نفسه المتعددة؟",
-                        "a": "لا. مع خيار «احتساب كل مستخدم مرة واحدة»، يشارك كل شخص مرة واحدة فقط."
-                    }
-                ]
-            },
             "youtube": {
                 "contentTitle": "كيفية إجراء سحب تعليقات يوتيوب",
                 "contentParagraphs": [
@@ -400,101 +334,6 @@
                     "جاري إدراج المشاركين...",
                     "جاري إعداد البيانات..."
                 ]
-            },
-            "tiktok": {
-                "heroTitle": "تيك توك",
-                "heroHighlight": "سحب التعليقات",
-                "heroSubtitle": "الصق التعليقات واختر الفائزين. بدون تسجيل دخول، بدون كلمة مرور، مجانًا بالكامل.",
-                "step1Manual": "لصق التعليقات",
-                "step3Title": "حدد عدد الفائزين",
-                "step3Subtitle": "جاهز",
-                "backToUrl": "← الرجوع إلى التعليقات",
-                "selecting": "جارٍ الاختيار…",
-                "winner": "الفائز",
-                "backup": "احتياطي",
-                "pngDownload": "PNG",
-                "add": "إضافة",
-                "moreRules": "قواعد إضافية",
-                "hideRules": "إخفاء القواعد",
-                "eligibleCta": "سيشارك {count} شخص في السحب",
-                "followHint": "يظهر كشارة بعد السحب؛ لا يستبعد أحدًا من السحب.",
-                "previewImport": "معاينة",
-                "importPeople": "استيراد {count} شخص",
-                "featuresTitle": "سحب تيك توك عادل",
-                "howTitle": "كيف يعمل",
-                "steps": {
-                    "paste": "لصق",
-                    "load": "التعليقات",
-                    "rules": "القواعد",
-                    "draw": "السحب"
-                },
-                "trustBadges": [
-                    "بدون تسجيل دخول لتيك توك",
-                    "مجاني بالكامل",
-                    "فلتر مستخدم واحد",
-                    "فائز احتياطي",
-                    "بدون اشتراك"
-                ],
-                "features": [
-                    {
-                        "title": "إضافة أو لصق",
-                        "desc": "اجمع التعليقات باستخدام إضافة Chrome، أو انسخها والصقها."
-                    },
-                    {
-                        "title": "شخص واحد مرة واحدة",
-                        "desc": "تُستبعد التعليقات المكررة من نفس الحساب."
-                    },
-                    {
-                        "title": "كلمة / هاشتاغ",
-                        "desc": "فقط من كتب #سحب يدخل السحب."
-                    },
-                    {
-                        "title": "فائز احتياطي",
-                        "desc": "اختر احتياطيًا في حال تعذر الوصول للفائز الأساسي."
-                    },
-                    {
-                        "title": "استبعاد صاحب الفيديو",
-                        "desc": "يمكن استبعاد صاحب الفيديو تلقائيًا من القائمة."
-                    },
-                    {
-                        "title": "إثبات السحب",
-                        "desc": "شارك النتيجة مع Seed وطابع زمني."
-                    },
-                    {
-                        "title": "بطاقة PNG",
-                        "desc": "نزّل الفائزين كصورة."
-                    },
-                    {
-                        "title": "بدون كلمة مرور",
-                        "desc": "لا نطلب حساب تيك توك أو أي إذن للتطبيق."
-                    }
-                ],
-                "faq": [
-                    {
-                        "q": "كيف أضيف التعليقات؟",
-                        "a": "اجمعها في متصفحك باستخدام إضافة Chrome، أو انسخ تعليقات الفيديو والصقها. كلا الخيارين مجاني."
-                    },
-                    {
-                        "q": "هل الفائز عشوائي فعلاً؟",
-                        "a": "نعم. يُستخدم خلط آمن يمنح كل شخص مؤهل فرصة متساوية. يمكنك التحقق من لوحة الإثبات."
-                    },
-                    {
-                        "q": "هل شرط المتابعة يستبعد أحدًا من السحب؟",
-                        "a": "لا. حالة المتابعة تظهر كشارة بعد السحب. قواعد الكلمة المفتاحية والدخول مرة واحدة هي التي تحدد المؤهلين."
-                    }
-                ],
-                "toasts": {
-                    "added": "تمت إضافة @{name}",
-                    "participantsAdded": "تمت إضافة {count} مشارك",
-                    "copied": "تم نسخ النتائج",
-                    "cardDownloaded": "تم تنزيل بطاقة الفائز",
-                    "noNewNames": "لا توجد أسماء جديدة لإضافتها"
-                },
-                "extensionBannerTitle": "اجمع التعليقات مجانًا عبر إضافة Chrome",
-                "extensionBannerBadge": "مجاني",
-                "extensionBannerDesc": "بدون تسجيل، بدون دفع — اجمع التعليقات مباشرة من متصفحك.",
-                "pasteDivider": "أو الصق التعليقات يدويًا",
-                "pastePlaceholderExample": "@اسم_المستخدم: نص التعليق\nاسم_المستخدم,نص التعليق"
             }
         },
         "keywordLabel": "Required keyword / hashtag in comment",
@@ -1381,15 +1220,15 @@
     },
     "about": {
         "meta": {
-            "title": "About Us | YulaSanta — YouTube, TikTok & Secret Santa",
-            "description": "YulaSanta: YouTube & TikTok comment giveaways, Secret Santa, name picker and free online tools."
+            "title": "About Us | YulaSanta — YouTube & Secret Santa",
+            "description": "YulaSanta: YouTube comment giveaways, Secret Santa, name picker and free online tools."
         },
         "title": "من نحن",
-        "subtitle": "YulaSanta is a free platform for YouTube and TikTok comment giveaways, Secret Santa, name picking and fun online tools.",
+        "subtitle": "YulaSanta is a free platform for YouTube comment giveaways, Secret Santa, name picking and fun online tools.",
         "story": {
             "title": "قصتنا",
             "p1": "ولدت YulaSanta في عام 2024 لتسهيل عملية سحب القرعة للجميع.",
-            "p2": "Our goal is simple: help creators run fair YouTube and TikTok comment giveaways for free — securely and without passwords. We also offer simple tools like a name picker, dice roller, coin flip, and random number generator.",
+            "p2": "Our goal is simple: help creators run fair YouTube comment giveaways for free — securely and without passwords. We also offer simple tools like a name picker, dice roller, coin flip, and random number generator.",
             "p3": "اليوم، يختار آلاف المستخدمين YulaSanta لإجراء سحوباتهم."
         },
         "whyUs": {

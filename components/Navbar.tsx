@@ -26,14 +26,6 @@ import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { localePath } from "@/lib/localePath";
 
-function TikTokIcon({ className }: { className?: string }) {
-    return (
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" className={className} fill="currentColor" aria-hidden>
-            <path d="M448 209.91a210.06 210.06 0 0 1-122.77-39.25V349.38A162.55 162.55 0 1 1 185 188.31V278.2a74.62 74.62 0 1 0 52.23 71.18V0l88 0a121.18 121.18 0 0 0 1.86 22.17h0A122.18 122.18 0 0 0 381 102.39a121.43 121.43 0 0 0 67 20.14z" />
-        </svg>
-    );
-}
-
 /**
  * How the desktop (lg+) navigation is shown. Label lengths differ a lot between
  * locales (Russian and German are about twice as wide as Korean), so a fixed
@@ -179,12 +171,6 @@ export function Navbar() {
             href: localePath(locale, "/youtube"),
             icon: Youtube,
             active: pathname?.includes("/youtube"),
-        },
-        {
-            name: t("home.tiktokGiveaway"),
-            href: localePath(locale, "/tiktok"),
-            icon: TikTokIcon,
-            active: pathname?.includes("/tiktok"),
         },
         {
             name: stripEmoji(t("home.secretDraw")),

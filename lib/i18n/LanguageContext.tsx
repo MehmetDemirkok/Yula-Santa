@@ -129,7 +129,6 @@ export interface Translation {
         subscribers: string;
         retweets: string;
         replies: string;
-        followers: string;
         tags: string;
         fetchComments: string;
         fetching: string;
@@ -142,11 +141,8 @@ export interface Translation {
         backups: string;
         youtubeTitle: string;
         youtubeDesc: string;
-        tiktokTitle: string;
-        tiktokDesc: string;
         requireSubscription: string;
         requireNotification: string;
-        requireFollow: string;
         requireLike: string;
         countUserOnce: string;
         inputError: string;
@@ -159,10 +155,6 @@ export interface Translation {
         notEnoughEligible: string;
         channelUsername: string;
         channelUsernameHint: string;
-        following: string;
-        notFollowing: string;
-        checkingFollow: string;
-        unknownFollow: string;
         shareResults: string;
         shareTitle: string;
         shareDesc: string;
@@ -170,7 +162,6 @@ export interface Translation {
         copyLink: string;
         noParticipantsYet: string;
         youtubeNoParticipantsHint: string;
-        tiktokNoParticipantsHint: string;
         fetchFromVideo: string;
         fetchFromPost: string;
         subscribed: string;

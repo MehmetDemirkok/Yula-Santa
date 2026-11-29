@@ -1,12 +1,10 @@
 {
     "meta": {
         "title": "YulaSanta — Ücretsiz Çekiliş Sitesi",
-        "description": "YouTube ve TikTok yorum çekilişi, isim çekilişi, Secret Santa, çarkıfelek ve daha fazlası. Kayıtsız, şifresiz, ücretsiz.",
+        "description": "YouTube yorum çekilişi, isim çekilişi, Secret Santa, çarkıfelek ve daha fazlası. Kayıtsız, şifresiz, ücretsiz.",
         "keywords": [
             "youtube çekiliş",
             "youtube yorum çekilişi",
-            "tiktok çekiliş",
-            "tiktok yorum çekilişi",
             "gizli çekiliş",
             "secret santa",
             "isim çekilişi",
@@ -21,24 +19,22 @@
         ],
         "faq": {
             "title": "Sıkça Sorulan Sorular | YulaSanta",
-            "description": "YouTube, TikTok, gizli çekiliş ve ücretsiz araçlar hakkında SSS.",
+            "description": "YouTube, gizli çekiliş ve ücretsiz araçlar hakkında SSS.",
             "breadcrumbHome": "Ana Sayfa",
             "q1": "YulaSanta nedir?",
-            "a1": "YulaSanta; YouTube ve TikTok yorum çekilişi, gizli çekiliş (Secret Santa), isim çekilişi ve zar, yazı tura, rastgele sayı, kısa çöp, çarkıfelek, takım oluşturucu gibi ücretsiz araçlar sunan bir platformdur.",
+            "a1": "YulaSanta; YouTube yorum çekilişi, gizli çekiliş (Secret Santa), isim çekilişi ve zar, yazı tura, rastgele sayı, kısa çöp, çarkıfelek, takım oluşturucu gibi ücretsiz araçlar sunan bir platformdur.",
             "q2": "YulaSanta ücretsiz mi?",
             "a2": "Evet. Tüm özellikler ücretsizdir; kayıt veya giriş gerekmez.",
             "q3": "Hangi sosyal medya çekilişlerini destekliyorsunuz?",
-            "a3": "YouTube ve TikTok videolarından yorum çekilişi yapabilirsiniz.",
+            "a3": "YouTube videolarından yorum çekilişi yapabilirsiniz.",
             "q4": "Gizli çekiliş (Secret Santa) nasıl çalışır?",
             "a4": "Katılımcı isimlerini ekleyin, çekilişi başlatın. Her kişi rastgele birini çeker ve yalnızca kendi eşleşmesini görür.",
             "q5": "YouTube yorum çekilişi nasıl yapılır?",
             "a5": "YouTube video linkini yapıştırın, yorumları çekin veya yapıştırın, kazanan ve yedek sayısını belirleyip çekilişi başlatın.",
-            "q6": "TikTok yorum çekilişi nasıl yapılır?",
-            "a6": "TikTok video linkini yapıştırın, yorumları toplayın, kazanan sayısını seçin ve çekilişi başlatın.",
-            "q7": "Giriş yapmam gerekir mi?",
-            "a7": "Hayır. YulaSanta YouTube veya TikTok şifrenizi asla istemez.",
-            "q8": "Aynı kişi iki kez kazanabilir mi?",
-            "a8": "Hayır. “Her kullanıcıyı bir kez say” seçeneği ile aynı hesap tek giriş sayılır."
+            "q6": "Giriş yapmam gerekir mi?",
+            "a6": "Hayır. YulaSanta YouTube şifrenizi asla istemez.",
+            "q7": "Aynı kişi iki kez kazanabilir mi?",
+            "a7": "Hayır. “Her kullanıcıyı bir kez say” seçeneği ile aynı hesap tek giriş sayılır."
         }
     },
     "home": {
@@ -80,13 +76,13 @@
         "noPassword": "Şifresiz",
         "noRegistration": "Kayıtsız",
         "startNow": "Hemen Başla",
-        "socialDesc": "YouTube ve TikTok yorum çekilişleri için özel araçlar.",
+        "socialDesc": "YouTube yorum çekilişleri için özel araçlar.",
         "toolsDesc": "Adil seçimler ve günlük kararlar için basit ücretsiz araçlar.",
         "viewAll": "Tümünü Gör",
         "seo": {
-            "title": "Ücretsiz YouTube, TikTok ve isim çekilişi",
+            "title": "Ücretsiz YouTube, Secret Santa ve isim çekilişi",
             "paragraphs": [
-                "YulaSanta ile YouTube ve TikTok yorum çekilişlerinizi kayıtsız yapın. Video linkini yapıştırın veya yorumları elle ekleyin; kazanan ve yedek seçimi tarayıcıda adil rastgelelikle yapılır.",
+                "YulaSanta ile YouTube yorum çekilişlerinizi kayıtsız yapın. Video linkini yapıştırın veya yorumları elle ekleyin; kazanan ve yedek seçimi tarayıcıda adil rastgelelikle yapılır.",
                 "İsim çekilişi, Secret Santa, çarkıfelek, rastgele sayı, yazı tura ve takım oluşturucu aynı yerde. Instagram yorumlarını otomatik çekmeyiz; isimleri kopyalayıp isim çekilişine yapıştırabilirsiniz."
             ],
             "featuresTitle": "Neden YulaSanta?",
@@ -94,16 +90,15 @@
             "features": [
                 "Tamamen ücretsiz — gizli ücret yok",
                 "Kayıtsız ve şifresiz kullanım",
-                "YouTube ve TikTok yorum çekilişi",
+                "YouTube yorum çekilişi",
                 "Yılbaşı çekilişi (gizli çekiliş) ve isim çekilişi",
                 "Zar, yazı tura, çarkıfelek ve daha fazla araç",
                 "12 dil desteği"
             ]
         },
-        "heroTitle": "YouTube ve TikTok Yorum Çekilişi",
+        "heroTitle": "YouTube Yorum Çekilişi",
         "heroSubtitle": "Video yorumlarından saniyeler içinde adil kazanan seçin — ücretsiz, kayıtsız, şifresiz.",
         "youtubeGiveaway": "YouTube Çekilişi",
-        "tiktokGiveaway": "TikTok Çekilişi",
         "namePickerDesc": "Listeden adil kazanan seçin",
         "stats": {
             "live": "Canlı sayaç",
@@ -111,7 +106,6 @@
             "since": "Sayaç {date} tarihinde başladı",
             "today": "Bugün {formatted} çekiliş",
             "youtube": "YouTube çekilişi",
-            "tiktok": "TikTok çekilişi",
             "secretSanta": "Yılbaşı çekilişi",
             "note": "Yalnızca kaç çekiliş yapıldığını sayıyoruz. İsimleri ve sonuçları saklamıyoruz."
         }
@@ -147,7 +141,6 @@
         "likes": "Beğeniler",
         "subscribers": "Aboneler",
         "replies": "Yanıtlar",
-        "followers": "Takipçiler",
         "tags": "Etiketler",
         "fetchComments": "Yorumları Getir",
         "fetching": "Çekiliyor...",
@@ -160,8 +153,6 @@
         "backups": "Yedekler",
         "youtubeTitle": "Ücretsiz YouTube Yorum Çekiliş Aracı | YulaSanta",
         "youtubeDesc": "YouTube videolarınızdaki yorumlar arasından adil kazanan ve yedek seçin. Ücretsiz, şifresiz YouTube yorum çekiliş aracı.",
-        "tiktokTitle": "TikTok Çekiliş Aracı | Ücretsiz TikTok Yorum Çekilişi",
-        "tiktokDesc": "TikTok çekiliş aracı ile videolarınızdaki yorumlar arasından kolayca çekiliş yapın. Ücretsiz ve şifresiz TikTok kura çek!",
         "meta": {
             "youtube": {
                 "title": "YouTube Yorum Çekilişi — Ücretsiz Yorum Seçici | YulaSanta",
@@ -172,27 +163,6 @@
                     "youtube çekiliş aracı",
                     "youtube giveaway",
                     "ücretsiz çekiliş"
-                ]
-            },
-            "tiktok": {
-                "title": "TikTok Yorum Çekilişi — Ücretsiz Çekiliş Aracı | YulaSanta",
-                "description": "TikTok videosundaki yorumlardan ücretsiz kazanan seçin. Yorumları yapıştırın veya Chrome eklentisiyle toplayın — kayıt yok.",
-                "keywords": [
-                    "tiktok çekiliş",
-                    "tiktok kura çek",
-                    "tiktok yorum çekilişi",
-                    "tiktok giveaway",
-                    "tiktok çekiliş sitesi"
-                ]
-            },
-            "tiktokExtension": {
-                "title": "TikTok Chrome Eklentisi | Ücretsiz Yorum Çekilişi - YulaSanta",
-                "description": "YulaSanta Chrome Eklentisi ile TikTok videonuzdaki yorumları kendi tarayıcınızda toplayın, ücretsiz ve adil kripto-güvenli kazanan seçin.",
-                "keywords": [
-                    "tiktok chrome eklentisi",
-                    "tiktok yorum toplama eklentisi",
-                    "tiktok yorum çekme eklentisi",
-                    "tiktok çekiliş eklentisi"
                 ]
             }
         },
@@ -224,43 +194,10 @@
                         "a": "Evet. Her yorum eşit şansa sahiptir ve kazanan tamamen rastgele, tarafsız bir şekilde seçilir."
                     }
                 ]
-            },
-            "tiktok": {
-                "contentTitle": "TikTok yorum çekilişi nasıl yapılır?",
-                "contentParagraphs": [
-                    "YulaSanta ücretsiz TikTok çekiliş sitesi ile videolarınızdaki yorumlar arasından adil kazanan seçimi yapın. Kayıt ve şifre olmadan saniyeler içinde kura çekin.",
-                    "İçerik üreticileri ve markalar için tasarlandı: yorum çekilişi, asil/yedek kazanan, tekrarlayan kullanıcı filtresi ve sonuç paylaşımı tamamen ücretsizdir."
-                ],
-                "howToTitle": "TikTok Yorum Çekilişi Nasıl Yapılır?",
-                "howToSteps": [
-                    "Yorumları Chrome eklentisiyle toplayın ya da kopyalayıp YulaSanta'ya yapıştırın.",
-                    "Kazanan ve yedek sayısını belirleyin, katılım kurallarını ayarlayın.",
-                    "Çekilişi başlatın — sonuçları anında paylaşabilirsiniz."
-                ],
-                "faqTitle": "TikTok Çekiliş SSS",
-                "faq": [
-                    {
-                        "q": "TikTok çekiliş aracı ücretsiz mi?",
-                        "a": "Evet. YulaSanta tamamen ücretsizdir; kayıt olmadan sınırsız çekiliş yapabilirsiniz."
-                    },
-                    {
-                        "q": "TikTok hesabıma giriş gerekir mi?",
-                        "a": "Hayır. Şifresiz çalışır; yorumları Chrome eklentisiyle toplamanız veya yapıştırmanız yeterlidir."
-                    },
-                    {
-                        "q": "Yedek kazanan seçebilir miyim?",
-                        "a": "Evet. İstediğiniz sayıda asil ve yedek kazanan belirleyebilirsiniz."
-                    },
-                    {
-                        "q": "Aynı kişinin birden fazla yorumu sayılır mı?",
-                        "a": "Hayır. 'Her kullanıcıyı bir kez say' ile her kişi yalnızca bir kez katılır."
-                    }
-                ]
             }
         },
         "requireSubscription": "Abone Olma Şartı",
         "requireNotification": "Bildirim Şartı",
-        "requireFollow": "Takip Şartı",
         "requireLike": "Beğeni Şartı",
         "countUserOnce": "Her Kullanıcıyı 1 Kere Say",
         "inputError": "Lütfen geçerli bir link giriniz!",
@@ -272,10 +209,6 @@
         "participantLimitDetails": "Daha fazla yorum için lütfen manuel giriş modunu kullanın.",
         "channelUsername": "Kullanıcı Adı (Takip Kontrolü)",
         "channelUsernameHint": "Kazananların sizi takip edip etmediğini kontrol etmek için kullanıcı adınızı girin",
-        "following": "Takip Ediyor",
-        "notFollowing": "Takip Etmiyor",
-        "checkingFollow": "Kontrol ediliyor...",
-        "unknownFollow": "Bilinmiyor",
         "shareResults": "Paylaş",
         "shareTitle": "Sonuçları Paylaş",
         "shareDesc": "Çekiliş sonuçlarını sosyal medyada paylaşın",
@@ -283,7 +216,6 @@
         "copyLink": "Linki Kopyala",
         "noParticipantsYet": "Henüz katılımcı yok",
         "youtubeNoParticipantsHint": "YouTube video linkini yapıştırın veya manuel olarak kullanıcı ekleyin",
-        "tiktokNoParticipantsHint": "TikTok video linkini yapıştırın veya manuel olarak kullanıcı ekleyin",
         "fetchFromVideo": "← Video Linkinden Çek",
         "fetchFromPost": "← Post Linkinden Çek",
         "subscribed": "Abone",
@@ -403,101 +335,6 @@
                     "Katılımcılar listeleniyor...",
                     "Veriler hazırlanıyor..."
                 ]
-            },
-            "tiktok": {
-                "heroTitle": "TikTok",
-                "heroHighlight": "Yorum çekilişi",
-                "heroSubtitle": "Yorumları yapıştırın, kazananı seçin. Giriş yok, şifre yok, tamamen ücretsiz.",
-                "step1Manual": "Yorumları yapıştır",
-                "step3Title": "Kazanan sayısını ayarla",
-                "step3Subtitle": "Hazır",
-                "backToUrl": "← Yorumlara dön",
-                "selecting": "Seçiliyor…",
-                "winner": "Kazanan",
-                "backup": "Yedek",
-                "pngDownload": "PNG",
-                "add": "Ekle",
-                "moreRules": "Daha fazla kural",
-                "hideRules": "Kuralları gizle",
-                "eligibleCta": "{count} kişi çekilişe girecek",
-                "followHint": "Çekiliş sonrası rozet olarak görünür; kazananı otomatik elemez.",
-                "previewImport": "Önizle",
-                "importPeople": "{count} kişiyi içe aktar",
-                "featuresTitle": "Adil bir TikTok çekilişi",
-                "howTitle": "Nasıl çalışır?",
-                "steps": {
-                    "paste": "Yapıştır",
-                    "load": "Yorumlar",
-                    "rules": "Kurallar",
-                    "draw": "Kura"
-                },
-                "trustBadges": [
-                    "TikTok girişi yok",
-                    "Tamamen ücretsiz",
-                    "Tek kullanıcı filtresi",
-                    "Yedek kazanan",
-                    "Üyelik yok"
-                ],
-                "features": [
-                    {
-                        "title": "Eklenti veya yapıştır",
-                        "desc": "Yorumları Chrome eklentisiyle toplayın ya da kopyalayıp yapıştırın."
-                    },
-                    {
-                        "title": "Tek kişi bir kez",
-                        "desc": "Aynı hesabın tekrar yorumları elenir."
-                    },
-                    {
-                        "title": "Kelime / hashtag",
-                        "desc": "Sadece #çekiliş yazanlar kura’ya girsin."
-                    },
-                    {
-                        "title": "Yedek kazanan",
-                        "desc": "Ulaşılamayan asil için yedek seçin."
-                    },
-                    {
-                        "title": "Sahibi hariç tut",
-                        "desc": "Video sahibi otomatik listeden çıkarılabilir."
-                    },
-                    {
-                        "title": "Çekiliş kanıtı",
-                        "desc": "Seed ve zaman damgası ile sonucu paylaşın."
-                    },
-                    {
-                        "title": "PNG kart",
-                        "desc": "Kazananları görsel olarak indirin."
-                    },
-                    {
-                        "title": "Şifresiz",
-                        "desc": "TikTok hesabı veya uygulama izni istemeyiz."
-                    }
-                ],
-                "faq": [
-                    {
-                        "q": "Yorumları nasıl eklerim?",
-                        "a": "Chrome eklentisiyle kendi tarayıcınızda toplayın ya da videodaki yorumları kopyalayıp yapıştırın. İkisi de ücretsizdir."
-                    },
-                    {
-                        "q": "Kazanan gerçekten rastgele mi?",
-                        "a": "Evet. Güvenli karıştırma kullanılır; her uygun kişinin şansı eşittir. Kanıt panelinden kontrol edebilirsiniz."
-                    },
-                    {
-                        "q": "Takip zorunluluğu kazananı eleyici mi?",
-                        "a": "Hayır. Takip durumu çekiliş sonrası rozet olarak görünür. Kura’ya kimlerin girdiğini kelime ve tek-kullanıcı kuralları belirler."
-                    }
-                ],
-                "toasts": {
-                    "added": "@{name} eklendi",
-                    "participantsAdded": "{count} katılımcı eklendi",
-                    "copied": "Sonuçlar kopyalandı",
-                    "cardDownloaded": "Kazanan kartı indirildi",
-                    "noNewNames": "Eklenecek yeni isim yok"
-                },
-                "extensionBannerTitle": "Chrome Eklentisiyle ücretsiz toplayın",
-                "extensionBannerBadge": "Ücretsiz",
-                "extensionBannerDesc": "Kayıt yok, ödeme yok — yorumları kendi tarayıcınızda toplayın.",
-                "pasteDivider": "veya yorumları elle yapıştırın",
-                "pastePlaceholderExample": "@kullanici_adi: yorum metni\nkullanici_adi,yorum metni"
             }
         },
         "keywordLabel": "Yorumda zorunlu kelime / hashtag",
@@ -1385,15 +1222,15 @@
     },
     "about": {
         "meta": {
-            "title": "Hakkımızda | YulaSanta — YouTube, TikTok ve Gizli Çekiliş",
-            "description": "YulaSanta: YouTube & TikTok yorum çekilişi, gizli çekiliş, isim çekilişi ve ücretsiz online araçlar."
+            "title": "Hakkımızda | YulaSanta — YouTube ve Gizli Çekiliş",
+            "description": "YulaSanta: YouTube yorum çekilişi, gizli çekiliş, isim çekilişi ve ücretsiz online araçlar."
         },
         "title": "Hakkımızda",
-        "subtitle": "YulaSanta; YouTube ve TikTok yorum çekilişi, gizli çekiliş, isim çekilişi ve eğlenceli online araçlar sunan ücretsiz bir platformdur.",
+        "subtitle": "YulaSanta; YouTube yorum çekilişi, gizli çekiliş, isim çekilişi ve eğlenceli online araçlar sunan ücretsiz bir platformdur.",
         "story": {
             "title": "Hikayemiz",
             "p1": "YulaSanta, 2024 yılında bir grup yazılım geliştiricisinin 'çekiliş yapmak neden bu kadar zor?' sorusuna yanıt aramasıyla doğdu. Mevcut çekiliş araçlarının ya çok karmaşık, ya ücretli, ya da güvenilir olmadığını fark ettik.",
-            "p2": "Amacımız basit: İçerik üreticilerinin YouTube ve TikTok yorum çekilişlerini ücretsiz, güvenli ve şifresiz yapabilmesini sağlamak. Ayrıca isim çekilişi, zar, yazı tura ve rastgele sayı gibi basit araçlar da sunuyoruz.",
+            "p2": "Amacımız basit: İçerik üreticilerinin YouTube yorum çekilişlerini ücretsiz, güvenli ve şifresiz yapabilmesini sağlamak. Ayrıca isim çekilişi, zar, yazı tura ve rastgele sayı gibi basit araçlar da sunuyoruz.",
             "p3": "Bugün binlerce kullanıcı YulaSanta'yı tercih ediyor. Yılbaşı çekilişlerinden marka kampanyalarına, arkadaş gruplarından büyük topluluklara kadar herkes YulaSanta ile çekiliş yapıyor."
         },
         "whyUs": {
@@ -1406,7 +1243,7 @@
             },
             "secure": {
                 "title": "Güvenli & Gizli",
-                "desc": "İsim listeleri ve Secret Santa eşleşmeleri tarayıcınızda kalır. YouTube/TikTok yorum çekme için video linki API’ye gönderilir; şifre istemeyiz."
+                "desc": "İsim listeleri ve Secret Santa eşleşmeleri tarayıcınızda kalır. YouTube yorum çekme için video linki API’ye gönderilir; şifre istemeyiz."
             },
             "fast": {
                 "title": "Süper Hızlı",

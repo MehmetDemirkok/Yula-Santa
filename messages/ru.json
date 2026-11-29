@@ -1,12 +1,10 @@
 {
     "meta": {
-        "title": "YulaSanta — YouTube & TikTok Comment Giveaways, Secret Santa",
-        "description": "Pick fair winners from YouTube and TikTok comments. Free Secret Santa, name picker, dice, coin flip, wheel of fortune and more — no signup, no password.",
+        "title": "YulaSanta — YouTube Comment Giveaways, Secret Santa",
+        "description": "Pick fair winners from YouTube comments. Free Secret Santa, name picker, dice, coin flip, wheel of fortune and more — no signup, no password.",
         "keywords": [
             "youtube giveaway",
             "youtube comment picker",
-            "tiktok giveaway",
-            "tiktok comment picker",
             "secret santa",
             "name picker",
             "online raffle",
@@ -20,28 +18,26 @@
         ],
         "faq": {
             "title": "Frequently Asked Questions | YulaSanta",
-            "description": "FAQ about YouTube, TikTok, Secret Santa and free raffle tools.",
+            "description": "FAQ about YouTube, Secret Santa and free raffle tools.",
             "breadcrumbHome": "Home",
             "q1": "What is YulaSanta?",
-            "a1": "YulaSanta is a free platform for YouTube and TikTok comment giveaways, Secret Santa gift exchanges, name picking, and tools like dice, coin flip, random numbers, short straw, wheel of fortune, and team generator.",
+            "a1": "YulaSanta is a free platform for YouTube comment giveaways, Secret Santa gift exchanges, name picking, and tools like dice, coin flip, random numbers, short straw, wheel of fortune, and team generator.",
             "q2": "Is YulaSanta free?",
             "a2": "Да. Все функции бесплатны, регистрация и вход не требуются.",
             "q3": "Which social platforms do you support?",
-            "a3": "You can run comment giveaways from YouTube and TikTok videos.",
+            "a3": "You can run comment giveaways from YouTube videos.",
             "q4": "How does Secret Santa work?",
             "a4": "Add participant names, start the draw. Each person is randomly matched and only sees their own recipient.",
             "q5": "How do I run a YouTube comment giveaway?",
             "a5": "Paste your YouTube video link, fetch or paste comments, set winner and backup counts, then start the draw.",
-            "q6": "How do I run a TikTok comment giveaway?",
-            "a6": "Paste your TikTok video link, collect comments, set winners, and start the raffle.",
-            "q7": "Do I need to log in?",
-            "a7": "No. YulaSanta never asks for your YouTube or TikTok password.",
-            "q8": "Can the same person win twice?",
-            "a8": "No. With “Count each user once”, multiple comments from the same account count as a single entry."
+            "q6": "Do I need to log in?",
+            "a6": "No. YulaSanta never asks for your YouTube password.",
+            "q7": "Can the same person win twice?",
+            "a7": "No. With “Count each user once”, multiple comments from the same account count as a single entry."
         }
     },
     "home": {
-        "title": "YulaSanta — YouTube & TikTok Comment Giveaways, Secret Santa",
+        "title": "YulaSanta — YouTube Comment Giveaways, Secret Santa",
         "subtitle": "Добавьте друзей, начните розыгрыш!",
         "secretDraw": "Тайный розыгрыш 🤫",
         "directMatch": "Прямое соответствие 🤝",
@@ -79,18 +75,17 @@
         "noPassword": "Без пароля",
         "noRegistration": "Без регистрации",
         "startNow": "Начать сейчас",
-        "socialDesc": "Specialized tools for YouTube and TikTok comment raffles.",
+        "socialDesc": "Specialized tools for YouTube comment raffles.",
         "toolsDesc": "Simple free tools for fair picks and everyday decisions.",
         "viewAll": "Посмотреть все",
-        "heroTitle": "YouTube & TikTok Comment Giveaways",
+        "heroTitle": "YouTube Comment Giveaways",
         "heroSubtitle": "Pick fair winners from video comments in seconds — free, no signup, no password.",
         "youtubeGiveaway": "Розыгрыш YouTube",
-        "tiktokGiveaway": "Розыгрыш TikTok",
         "namePickerDesc": "Pick fair winners from any list",
         "seo": {
-            "title": "Free YouTube, TikTok & Secret Santa Platform",
+            "title": "Free YouTube & Secret Santa Platform",
             "paragraphs": [
-                "Run YouTube and TikTok comment giveaways in seconds with YulaSanta — no signup, no password. Pick winners and backups fairly.",
+                "Run YouTube comment giveaways in seconds with YulaSanta — no signup, no password. Pick winners and backups fairly.",
                 "Organize Secret Santa draws, name raffles, dice rolls, coin flips, short straw, wheel of fortune, team generator, and gift suggestions in one place."
             ],
             "featuresTitle": "Why YulaSanta?",
@@ -98,7 +93,7 @@
             "features": [
                 "Completely free — no hidden fees",
                 "No registration or password required",
-                "YouTube and TikTok comment giveaways",
+                "YouTube comment giveaways",
                 "Secret Santa and name picker",
                 "Dice, coin flip, wheel and more tools",
                 "12 language support"
@@ -110,7 +105,6 @@
             "since": "Считаем с {date}",
             "today": "Сегодня {formatted} {count, plural, one {розыгрыш} few {розыгрыша} many {розыгрышей} other {розыгрыша}}",
             "youtube": "Розыгрыши на YouTube",
-            "tiktok": "Розыгрыши в TikTok",
             "secretSanta": "Тайный Санта",
             "note": "Мы считаем только количество розыгрышей. Имена и результаты не сохраняются."
         }
@@ -146,7 +140,6 @@
         "likes": "Лайки",
         "subscribers": "Подписчики",
         "replies": "Ответы",
-        "followers": "Подписчики",
         "tags": "Теги",
         "fetchComments": "Загрузить комментарии",
         "fetching": "Загрузка...",
@@ -159,8 +152,6 @@
         "backups": "Резервные",
         "youtubeTitle": "Free YouTube Comment Giveaway Tool | YulaSanta",
         "youtubeDesc": "Pick fair winners and backups from YouTube video comments. Free, password-free YouTube comment picker.",
-        "tiktokTitle": "Розыгрыш в TikTok | Бесплатный выбор комментариев TikTok",
-        "tiktokDesc": "Проводите розыгрыши по комментариям под видео в TikTok бесплатно.",
         "meta": {
             "youtube": {
                 "title": "Розыгрыш по комментариям YouTube | Бесплатный отбор - YulaSanta",
@@ -172,30 +163,10 @@
                     "инструмент розыгрыша ютуб",
                     "бесплатный розыгрыш ютуб"
                 ]
-            },
-            "tiktok": {
-                "title": "Розыгрыш TikTok | Бесплатный выбор из комментариев - YulaSanta",
-                "description": "Проводите розыгрыши среди комментариев к видео TikTok. Быстрые и честные результаты.",
-                "keywords": [
-                    "розыгрыш тикток",
-                    "тикток розыгрыш",
-                    "комментарии тикток",
-                    "конкурс тикток"
-                ]
-            },
-            "tiktokExtension": {
-                "title": "Расширение Chrome для TikTok | Бесплатный розыгрыш - YulaSanta",
-                "description": "Собирайте комментарии из видео TikTok прямо в браузере с помощью бесплатного расширения Chrome и выбирайте честного победителя — без регистрации.",
-                "keywords": [
-                    "расширение chrome tiktok",
-                    "сбор комментариев тикток",
-                    "тикток розыгрыш расширение"
-                ]
             }
         },
         "requireSubscription": "Нужна подписка",
         "requireNotification": "Нужны уведомления",
-        "requireFollow": "Нужна подписка",
         "requireLike": "Нужен лайк",
         "countUserOnce": "Считать пользователя один раз",
         "inputError": "Пожалуйста, введите корректную ссылку!",
@@ -207,10 +178,6 @@
         "participantLimitDetails": "Для обработки большего числа комментариев используйте ручной режим.",
         "channelUsername": "Имя пользователя (Проверка подписки)",
         "channelUsernameHint": "Введите ваше имя пользователя, чтобы проверить подписку победителей",
-        "following": "Подписан",
-        "notFollowing": "Не подписан",
-        "checkingFollow": "Проверка...",
-        "unknownFollow": "Неизвестно",
         "shareResults": "Поделиться",
         "shareTitle": "Поделиться результатами",
         "shareDesc": "Поделитесь результатами розыгрыша в социальных сетях",
@@ -218,7 +185,6 @@
         "copyLink": "Копировать ссылку",
         "noParticipantsYet": "Пока нет участников",
         "youtubeNoParticipantsHint": "Вставьте ссылку на видео YouTube или добавьте пользователей вручную",
-        "tiktokNoParticipantsHint": "Вставьте ссылку на видео TikTok или добавьте пользователей вручную",
         "fetchFromVideo": "← Загрузить из ссылки на видео",
         "fetchFromPost": "← Загрузить из ссылки на пост",
         "subscribed": "Подписан",
@@ -251,38 +217,6 @@
                     {
                         "q": "Честен ли выбор победителя?",
                         "a": "Да. У каждого комментария равные шансы, и победитель выбирается полностью случайным и беспристрастным образом."
-                    }
-                ]
-            },
-            "tiktok": {
-                "contentTitle": "Инструмент розыгрыша TikTok — Бесплатный розыгрыш комментариев",
-                "contentParagraphs": [
-                    "YulaSanta — бесплатный сайт для розыгрышей TikTok. Выбирайте честных победителей среди комментариев к видео за секунды — без регистрации и пароля.",
-                    "Создан для авторов и брендов: розыгрыши по комментариям, победители и запасные, фильтрация дубликатов и публикация результатов — и всё это бесплатно."
-                ],
-                "howToTitle": "Как провести розыгрыш по комментариям TikTok",
-                "howToSteps": [
-                    "Соберите комментарии с помощью расширения Chrome или скопируйте и вставьте их в YulaSanta.",
-                    "Укажите количество победителей, запасных и правила участия.",
-                    "Запустите розыгрыш — мгновенно поделитесь результатами."
-                ],
-                "faqTitle": "Частые вопросы о розыгрыше TikTok",
-                "faq": [
-                    {
-                        "q": "Инструмент розыгрыша TikTok бесплатный?",
-                        "a": "Да. YulaSanta полностью бесплатен, с неограниченным числом розыгрышей и без регистрации."
-                    },
-                    {
-                        "q": "Нужно ли входить в аккаунт TikTok?",
-                        "a": "Нет. Пароль не нужен: просто соберите комментарии с помощью расширения Chrome или вставьте их."
-                    },
-                    {
-                        "q": "Можно ли выбрать запасных победителей?",
-                        "a": "Да. Укажите любое количество основных и запасных победителей."
-                    },
-                    {
-                        "q": "Учитываются ли несколько комментариев одного человека?",
-                        "a": "Нет. При включении опции «учитывать каждого пользователя один раз» каждый человек участвует только один раз."
                     }
                 ]
             }
@@ -400,101 +334,6 @@
                     "Формирование списка участников...",
                     "Подготовка данных..."
                 ]
-            },
-            "tiktok": {
-                "heroTitle": "TikTok",
-                "heroHighlight": "Розыгрыш по комментариям",
-                "heroSubtitle": "Вставьте комментарии и выберите победителей. Без входа, без пароля, полностью бесплатно.",
-                "step1Manual": "Вставить комментарии",
-                "step3Title": "Укажите количество победителей",
-                "step3Subtitle": "Готово",
-                "backToUrl": "← Вернуться к комментариям",
-                "selecting": "Выбор…",
-                "winner": "Победитель",
-                "backup": "Запасной",
-                "pngDownload": "PNG",
-                "add": "Добавить",
-                "moreRules": "Больше правил",
-                "hideRules": "Скрыть правила",
-                "eligibleCta": "{count} участников примут участие в розыгрыше",
-                "followHint": "Отображается как значок после розыгрыша; никого не исключает из розыгрыша.",
-                "previewImport": "Просмотр",
-                "importPeople": "Импортировать {count} участников",
-                "featuresTitle": "Честный розыгрыш TikTok",
-                "howTitle": "Как это работает",
-                "steps": {
-                    "paste": "Вставка",
-                    "load": "Комментарии",
-                    "rules": "Правила",
-                    "draw": "Розыгрыш"
-                },
-                "trustBadges": [
-                    "Вход в TikTok не требуется",
-                    "Полностью бесплатно",
-                    "Фильтр «один пользователь»",
-                    "Запасной победитель",
-                    "Без подписки"
-                ],
-                "features": [
-                    {
-                        "title": "Расширение или вставка",
-                        "desc": "Соберите комментарии с помощью расширения Chrome или скопируйте и вставьте их."
-                    },
-                    {
-                        "title": "Один человек — один раз",
-                        "desc": "Повторные комментарии с одного аккаунта удаляются."
-                    },
-                    {
-                        "title": "Слово / хэштег",
-                        "desc": "В розыгрыше участвуют только те, кто написал #розыгрыш."
-                    },
-                    {
-                        "title": "Запасной победитель",
-                        "desc": "Назначьте запасного на случай, если с основным победителем не удастся связаться."
-                    },
-                    {
-                        "title": "Исключить владельца",
-                        "desc": "Владелец видео может быть автоматически исключён из списка."
-                    },
-                    {
-                        "title": "Доказательство розыгрыша",
-                        "desc": "Поделитесь результатом вместе с seed и меткой времени."
-                    },
-                    {
-                        "title": "PNG-карточка",
-                        "desc": "Скачайте победителей в виде изображения."
-                    },
-                    {
-                        "title": "Без пароля",
-                        "desc": "Мы никогда не запрашиваем ваш аккаунт TikTok или разрешения приложения."
-                    }
-                ],
-                "faq": [
-                    {
-                        "q": "Как добавить комментарии?",
-                        "a": "Соберите их в своём браузере с помощью расширения Chrome или скопируйте комментарии из видео и вставьте их. Оба способа бесплатны."
-                    },
-                    {
-                        "q": "Победитель выбирается действительно случайно?",
-                        "a": "Да. Безопасное перемешивание даёт каждому подходящему участнику равный шанс. Вы можете проверить это в панели доказательства."
-                    },
-                    {
-                        "q": "Исключает ли требование подписки участников из розыгрыша?",
-                        "a": "Нет. Статус подписки отображается только как значок после розыгрыша. Право на участие определяют правила ключевого слова и «один раз на человека»."
-                    }
-                ],
-                "toasts": {
-                    "added": "@{name} добавлен",
-                    "participantsAdded": "Добавлено участников: {count}",
-                    "copied": "Результаты скопированы",
-                    "cardDownloaded": "Карточка победителя скачана",
-                    "noNewNames": "Нет новых имён для добавления"
-                },
-                "extensionBannerTitle": "Собирайте бесплатно с расширением Chrome",
-                "extensionBannerBadge": "Бесплатно",
-                "extensionBannerDesc": "Без регистрации, без оплаты — собирайте комментарии прямо в своём браузере.",
-                "pasteDivider": "или вставьте комментарии вручную",
-                "pastePlaceholderExample": "@имя_пользователя: текст комментария\nимя_пользователя,текст комментария"
             }
         },
         "keywordLabel": "Required keyword / hashtag in comment",
@@ -1381,15 +1220,15 @@
     },
     "about": {
         "meta": {
-            "title": "About Us | YulaSanta — YouTube, TikTok & Secret Santa",
-            "description": "YulaSanta: YouTube & TikTok comment giveaways, Secret Santa, name picker and free online tools."
+            "title": "About Us | YulaSanta — YouTube & Secret Santa",
+            "description": "YulaSanta: YouTube comment giveaways, Secret Santa, name picker and free online tools."
         },
         "title": "О нас",
-        "subtitle": "YulaSanta is a free platform for YouTube and TikTok comment giveaways, Secret Santa, name picking and fun online tools.",
+        "subtitle": "YulaSanta is a free platform for YouTube comment giveaways, Secret Santa, name picking and fun online tools.",
         "story": {
             "title": "Наша история",
             "p1": "YulaSanta родилась в 2024 году, чтобы упростить проведение розыгрышей.",
-            "p2": "Our goal is simple: help creators run fair YouTube and TikTok comment giveaways for free — securely and without passwords. We also offer simple tools like a name picker, dice roller, coin flip, and random number generator.",
+            "p2": "Our goal is simple: help creators run fair YouTube comment giveaways for free — securely and without passwords. We also offer simple tools like a name picker, dice roller, coin flip, and random number generator.",
             "p3": "Сегодня тысячи пользователей выбирают YulaSanta."
         },
         "whyUs": {

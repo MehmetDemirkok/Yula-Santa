@@ -11,7 +11,6 @@ Live site: [www.yulasanta.com.tr](https://www.yulasanta.com.tr)
 - **Secret Santa**: random gift assignment, with participant import from Excel or PDF
 - **Raffle**: name draw with a shareable result
 - **YouTube giveaway**: pick winners from video comments
-- **TikTok giveaway**: pick winners from comments that you paste or collect with the browser extension
 
 **Small tools**: coin flip, dice, wheel of fortune, team generator, short straw, random number, gift suggestions
 
@@ -47,9 +46,7 @@ Open [http://localhost:3000](http://localhost:3000). Pages that only use client-
 | `npm run indexnow` | Submit sitemap URLs to IndexNow after a deploy (`-- --dry-run` to preview) |
 | `npm run theme:on` / `npm run theme:off` | Force the seasonal theme on or off |
 
-Run one test file with `npx tsx --test tests/tiktok/tiktok-module.test.ts`.
-
-Two tests in `tests/tiktok/tiktok-module.test.ts` currently fail because they still expect a cap of 500.
+Run one test file with `npx tsx --test tests/secret-santa/secret-santa.test.ts`.
 
 ## Environment variables
 
@@ -61,7 +58,6 @@ Create a `.env.local` file for local development. It is gitignored. Everything e
 | Database (Neon Postgres) | `DATABASE_URL` |
 | YouTube giveaway | `YOUTUBE_API_KEY` |
 | Admin panel (`/admin`) | `ADMIN_EMAILS`, plus `DATABASE_URL` for analytics |
-| TikTok follower check | `APIFY_API_TOKEN` |
 | Plaka Avcısı guest cookie (optional) | `PLAKA_SECRET` |
 | AI gift suggestions (optional) | `GEMINI_API_KEY` |
 | Translation script | `OPENAI_API_KEY` |
@@ -72,13 +68,12 @@ Create a `.env.local` file for local development. It is gitignored. Everything e
 ```text
 ├── app/
 │   ├── [locale]/        # Localized pages (Turkish has no URL prefix)
-│   ├── api/             # plaka, tiktok, youtube, auth, parse-pdf, suggest-gifts
+│   ├── api/             # plaka, youtube, auth, draws, analytics, parse-pdf, suggest-gifts
 │   ├── robots.ts
 │   └── sitemap.ts
-├── components/          # Shared UI, plus ads/, seo/, plaka/, tiktok/, wheel/
-├── extensions/          # TikTok browser extension (not part of the Next.js build)
+├── components/          # Shared UI, plus ads/, seo/, plaka/, wheel/
 ├── i18n/                # Supported locales and next-intl setup
-├── lib/                 # Tool logic, plus plaka/, tiktok/, wheel/, ads/
+├── lib/                 # Tool logic, plus plaka/, wheel/, ads/
 ├── messages/            # One file per locale; tr.json is the source of truth
 ├── public/              # Icons, images, ads.txt, IndexNow key
 ├── scripts/             # Translation, IndexNow, and theme scripts
@@ -145,7 +140,7 @@ import { AD_SLOTS } from '@/lib/ads/config';
 ## Privacy
 
 - Client-only tools such as Secret Santa, raffle, and the small tools keep participant data in the browser.
-- Features that need a server use the Neon database or third-party APIs: extension-collected TikTok giveaways, the TikTok follower check, and Plaka Avcısı scores.
+- Features that need a server use the Neon database or third-party APIs: the YouTube giveaway, accounts and saved draws, and Plaka Avcısı scores. The TikTok giveaway was retired in November 2026; results of past extension draws stay readable at `/verify/<id>`.
 - The site includes a cookie consent banner in all 12 languages and a privacy policy at `/privacy`.
 
 ## Tech stack
@@ -155,14 +150,14 @@ import { AD_SLOTS } from '@/lib/ads/config';
 - **Localization**: next-intl
 - **Auth**: Auth.js (NextAuth v5) with Google, using JWT sessions and no users table
 - **Database**: Neon Postgres
-- **Integrations**: Apify, YouTube Data API
+- **Integrations**: YouTube Data API, Resend, Google Gemini
 - **3D**: Three.js and cannon-es (coin flip and dice)
 - **Analytics and ads**: Vercel Analytics, Google AdSense
 - **Deployment**: Vercel
 
 ## Deployment
 
-The site deploys on Vercel. Set the variables above in the project settings. `.vercelignore` keeps env files and the `extensions/` folder out of uploads. After a production deploy, run `npm run indexnow`.
+The site deploys on Vercel. Set the variables above in the project settings. `.vercelignore` keeps env files out of uploads. After a production deploy, run `npm run indexnow`.
 
 ## License
 

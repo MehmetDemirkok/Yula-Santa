@@ -1,12 +1,10 @@
 {
     "meta": {
-        "title": "YulaSanta — YouTube & TikTok Comment Giveaways, Secret Santa",
-        "description": "Pick fair winners from YouTube and TikTok comments. Free Secret Santa, name picker, dice, coin flip, wheel of fortune and more — no signup, no password.",
+        "title": "YulaSanta — YouTube Comment Giveaways, Secret Santa",
+        "description": "Pick fair winners from YouTube comments. Free Secret Santa, name picker, dice, coin flip, wheel of fortune and more — no signup, no password.",
         "keywords": [
             "youtube giveaway",
             "youtube comment picker",
-            "tiktok giveaway",
-            "tiktok comment picker",
             "secret santa",
             "name picker",
             "online raffle",
@@ -20,28 +18,26 @@
         ],
         "faq": {
             "title": "Frequently Asked Questions | YulaSanta",
-            "description": "FAQ about YouTube, TikTok, Secret Santa and free raffle tools.",
+            "description": "FAQ about YouTube, Secret Santa and free raffle tools.",
             "breadcrumbHome": "Home",
             "q1": "What is YulaSanta?",
-            "a1": "YulaSanta is a free platform for YouTube and TikTok comment giveaways, Secret Santa gift exchanges, name picking, and tools like dice, coin flip, random numbers, short straw, wheel of fortune, and team generator.",
+            "a1": "YulaSanta is a free platform for YouTube comment giveaways, Secret Santa gift exchanges, name picking, and tools like dice, coin flip, random numbers, short straw, wheel of fortune, and team generator.",
             "q2": "Is YulaSanta free?",
             "a2": "是的。所有功能均免费，无需注册或登录。",
             "q3": "Which social platforms do you support?",
-            "a3": "You can run comment giveaways from YouTube and TikTok videos.",
+            "a3": "You can run comment giveaways from YouTube videos.",
             "q4": "How does Secret Santa work?",
             "a4": "Add participant names, start the draw. Each person is randomly matched and only sees their own recipient.",
             "q5": "How do I run a YouTube comment giveaway?",
             "a5": "Paste your YouTube video link, fetch or paste comments, set winner and backup counts, then start the draw.",
-            "q6": "How do I run a TikTok comment giveaway?",
-            "a6": "Paste your TikTok video link, collect comments, set winners, and start the raffle.",
-            "q7": "Do I need to log in?",
-            "a7": "No. YulaSanta never asks for your YouTube or TikTok password.",
-            "q8": "Can the same person win twice?",
-            "a8": "No. With “Count each user once”, multiple comments from the same account count as a single entry."
+            "q6": "Do I need to log in?",
+            "a6": "No. YulaSanta never asks for your YouTube password.",
+            "q7": "Can the same person win twice?",
+            "a7": "No. With “Count each user once”, multiple comments from the same account count as a single entry."
         }
     },
     "home": {
-        "title": "YulaSanta — YouTube & TikTok Comment Giveaways, Secret Santa",
+        "title": "YulaSanta — YouTube Comment Giveaways, Secret Santa",
         "subtitle": "添加好友，开始抽奖！",
         "secretDraw": "秘密抽奖 🤫",
         "directMatch": "直接配对 🤝",
@@ -79,18 +75,17 @@
         "noPassword": "无需密码",
         "noRegistration": "无需注册",
         "startNow": "立即开始",
-        "socialDesc": "Specialized tools for YouTube and TikTok comment raffles.",
+        "socialDesc": "Specialized tools for YouTube comment raffles.",
         "toolsDesc": "Simple free tools for fair picks and everyday decisions.",
         "viewAll": "查看全部",
-        "heroTitle": "YouTube & TikTok Comment Giveaways",
+        "heroTitle": "YouTube Comment Giveaways",
         "heroSubtitle": "Pick fair winners from video comments in seconds — free, no signup, no password.",
         "youtubeGiveaway": "YouTube 抽奖",
-        "tiktokGiveaway": "TikTok 抽奖",
         "namePickerDesc": "Pick fair winners from any list",
         "seo": {
-            "title": "Free YouTube, TikTok & Secret Santa Platform",
+            "title": "Free YouTube & Secret Santa Platform",
             "paragraphs": [
-                "Run YouTube and TikTok comment giveaways in seconds with YulaSanta — no signup, no password. Pick winners and backups fairly.",
+                "Run YouTube comment giveaways in seconds with YulaSanta — no signup, no password. Pick winners and backups fairly.",
                 "Organize Secret Santa draws, name raffles, dice rolls, coin flips, short straw, wheel of fortune, team generator, and gift suggestions in one place."
             ],
             "featuresTitle": "Why YulaSanta?",
@@ -98,7 +93,7 @@
             "features": [
                 "Completely free — no hidden fees",
                 "No registration or password required",
-                "YouTube and TikTok comment giveaways",
+                "YouTube comment giveaways",
                 "Secret Santa and name picker",
                 "Dice, coin flip, wheel and more tools",
                 "12 language support"
@@ -110,7 +105,6 @@
             "since": "自 {date} 起统计",
             "today": "今天 {formatted} 次",
             "youtube": "YouTube 抽奖",
-            "tiktok": "TikTok 抽奖",
             "secretSanta": "神秘圣诞老人",
             "note": "我们只统计抽奖次数，不保存姓名和结果。"
         }
@@ -146,7 +140,6 @@
         "likes": "点赞",
         "subscribers": "订阅者",
         "replies": "回复",
-        "followers": "粉丝",
         "tags": "标签",
         "fetchComments": "获取评论",
         "fetching": "获取中...",
@@ -159,8 +152,6 @@
         "backups": "候补中奖者",
         "youtubeTitle": "Free YouTube Comment Giveaway Tool | YulaSanta",
         "youtubeDesc": "Pick fair winners and backups from YouTube video comments. Free, password-free YouTube comment picker.",
-        "tiktokTitle": "TikTok 抽奖工具 | 免费 TikTok 评论筛选",
-        "tiktokDesc": "轻松从 TikTok 视频评论中进行抽奖。免费筛选中奖者！",
         "meta": {
             "youtube": {
                 "title": "YouTube评论抽奖工具 | 免费抽奖 - YulaSanta",
@@ -172,30 +163,10 @@
                     "免费YouTube抽奖",
                     "YouTube 抽奖活动"
                 ]
-            },
-            "tiktok": {
-                "title": "TikTok抽奖工具 | 免费评论抽奖 - YulaSanta",
-                "description": "从TikTok视频评论中公平抽取获奖者。快速公正的免费TikTok抽奖网站。",
-                "keywords": [
-                    "tiktok抽奖",
-                    "抖音抽奖",
-                    "tiktok评论抽奖",
-                    "免费tiktok抽奖"
-                ]
-            },
-            "tiktokExtension": {
-                "title": "TikTok Chrome扩展程序 | 免费评论抽奖 - YulaSanta",
-                "description": "使用我们的免费Chrome扩展程序，在您自己的浏览器中收集TikTok视频评论，公平抽取获奖者——无需注册。",
-                "keywords": [
-                    "tiktok chrome扩展",
-                    "tiktok评论收集",
-                    "tiktok抽奖插件"
-                ]
             }
         },
         "requireSubscription": "需要订阅",
         "requireNotification": "需要通知",
-        "requireFollow": "需要关注",
         "requireLike": "需要点赞",
         "countUserOnce": "每位用户仅计算一次",
         "inputError": "请输入有效的链接！",
@@ -207,10 +178,6 @@
         "participantLimitDetails": "要分析更多评论，请使用手动输入模式。",
         "channelUsername": "用户名 (粉丝检查)",
         "channelUsernameHint": "输入您的用户名以检查中奖者是否关注了您",
-        "following": "已关注",
-        "notFollowing": "未关注",
-        "checkingFollow": "检查中...",
-        "unknownFollow": "未知",
         "shareResults": "分享",
         "shareTitle": "分享结果",
         "shareDesc": "在社交媒体上分享抽奖结果",
@@ -218,7 +185,6 @@
         "copyLink": "复制链接",
         "noParticipantsYet": "暂无参与者",
         "youtubeNoParticipantsHint": "粘贴YouTube视频链接或手动添加用户",
-        "tiktokNoParticipantsHint": "粘贴TikTok视频链接或手动添加用户",
         "fetchFromVideo": "← 从视频链接获取",
         "fetchFromPost": "← 从帖子链接获取",
         "subscribed": "已订阅",
@@ -251,38 +217,6 @@
                     {
                         "q": "获奖者的选择公平吗?",
                         "a": "是的。每条评论的中奖机会相同，获奖者的选择完全随机且公正。"
-                    }
-                ]
-            },
-            "tiktok": {
-                "contentTitle": "TikTok抽奖工具 — 免费评论抽奖",
-                "contentParagraphs": [
-                    "YulaSanta是一个免费的TikTok抽奖网站，几秒钟内即可从视频评论中公平抽取获奖者——无需注册，无需密码。",
-                    "专为创作者和品牌设计：评论抽奖、获奖者与候补、重复评论过滤、结果分享，全部免费。"
-                ],
-                "howToTitle": "如何进行TikTok评论抽奖",
-                "howToSteps": [
-                    "使用 Chrome 扩展程序收集评论，或复制后粘贴到 YulaSanta。",
-                    "设置获奖人数、候补人数和参与规则。",
-                    "开始抽奖——立即分享结果。"
-                ],
-                "faqTitle": "TikTok抽奖常见问题",
-                "faq": [
-                    {
-                        "q": "TikTok抽奖工具免费吗?",
-                        "a": "是的，YulaSanta完全免费，抽奖次数不限，无需注册。"
-                    },
-                    {
-                        "q": "需要登录TikTok账号吗?",
-                        "a": "不需要。无需密码，只需使用 Chrome 扩展程序收集评论或直接粘贴即可。"
-                    },
-                    {
-                        "q": "可以设置候补获奖者吗?",
-                        "a": "可以，您可以设置任意数量的正式获奖者和候补获奖者。"
-                    },
-                    {
-                        "q": "同一人的多条评论会重复计入吗?",
-                        "a": "不会。启用「每位用户仅计算一次」后，每人只会计入一次。"
                     }
                 ]
             }
@@ -400,101 +334,6 @@
                     "正在列出参与者...",
                     "正在准备数据..."
                 ]
-            },
-            "tiktok": {
-                "heroTitle": "TikTok",
-                "heroHighlight": "评论抽奖",
-                "heroSubtitle": "粘贴评论，选出获奖者。无需登录，无需密码，完全免费。",
-                "step1Manual": "粘贴评论",
-                "step3Title": "设置获奖人数",
-                "step3Subtitle": "准备就绪",
-                "backToUrl": "← 返回评论",
-                "selecting": "抽取中…",
-                "winner": "获奖者",
-                "backup": "候补",
-                "pngDownload": "PNG",
-                "add": "添加",
-                "moreRules": "更多规则",
-                "hideRules": "隐藏规则",
-                "eligibleCta": "将有{count}人参与抽奖",
-                "followHint": "抽奖后以徽章形式显示；不会将任何人排除在抽奖之外。",
-                "previewImport": "预览",
-                "importPeople": "导入{count}人",
-                "featuresTitle": "公平的TikTok抽奖",
-                "howTitle": "使用方法",
-                "steps": {
-                    "paste": "粘贴",
-                    "load": "评论",
-                    "rules": "规则",
-                    "draw": "抽奖"
-                },
-                "trustBadges": [
-                    "无需登录TikTok",
-                    "完全免费",
-                    "单用户过滤",
-                    "候补获奖者",
-                    "无需订阅"
-                ],
-                "features": [
-                    {
-                        "title": "扩展程序或粘贴",
-                        "desc": "使用 Chrome 扩展程序收集评论，或复制后粘贴。"
-                    },
-                    {
-                        "title": "每人限一次",
-                        "desc": "来自同一账号的重复评论会被排除。"
-                    },
-                    {
-                        "title": "关键词 / 话题标签",
-                        "desc": "只有写了#抽奖的人才能参与抽奖。"
-                    },
-                    {
-                        "title": "候补获奖者",
-                        "desc": "以防正选获奖者无法联系，可设置候补获奖者。"
-                    },
-                    {
-                        "title": "排除视频作者",
-                        "desc": "可自动将视频作者从名单中排除。"
-                    },
-                    {
-                        "title": "抽奖证明",
-                        "desc": "通过随机种子和时间戳分享结果。"
-                    },
-                    {
-                        "title": "PNG卡片",
-                        "desc": "将获奖者下载为图片。"
-                    },
-                    {
-                        "title": "无需密码",
-                        "desc": "我们绝不要求您的TikTok账号或应用授权。"
-                    }
-                ],
-                "faq": [
-                    {
-                        "q": "如何添加评论?",
-                        "a": "使用 Chrome 扩展程序在您自己的浏览器中收集，或复制视频评论后粘贴。两种方式都免费。"
-                    },
-                    {
-                        "q": "获奖者真的是随机选出的吗?",
-                        "a": "是的。系统使用安全的随机算法，让每位符合条件的参与者机会均等，您可以在证明面板中查看验证信息。"
-                    },
-                    {
-                        "q": "「必须关注」的要求会将人排除在抽奖之外吗?",
-                        "a": "不会。关注状态仅在抽奖后以徽章形式显示，参与资格由关键词规则和单次参与规则决定。"
-                    }
-                ],
-                "toasts": {
-                    "added": "已添加 @{name}",
-                    "participantsAdded": "已添加{count}位参与者",
-                    "copied": "结果已复制",
-                    "cardDownloaded": "获奖卡片已下载",
-                    "noNewNames": "没有可添加的新名字"
-                },
-                "extensionBannerTitle": "使用Chrome扩展程序免费收集",
-                "extensionBannerBadge": "免费",
-                "extensionBannerDesc": "无需注册，无需付费 — 直接在您自己的浏览器中收集评论。",
-                "pasteDivider": "或手动粘贴评论",
-                "pastePlaceholderExample": "@用户名: 评论内容\n用户名,评论内容"
             }
         },
         "keywordLabel": "Required keyword / hashtag in comment",
@@ -1381,15 +1220,15 @@
     },
     "about": {
         "meta": {
-            "title": "About Us | YulaSanta — YouTube, TikTok & Secret Santa",
-            "description": "YulaSanta: YouTube & TikTok comment giveaways, Secret Santa, name picker and free online tools."
+            "title": "About Us | YulaSanta — YouTube & Secret Santa",
+            "description": "YulaSanta: YouTube comment giveaways, Secret Santa, name picker and free online tools."
         },
         "title": "关于我们",
-        "subtitle": "YulaSanta is a free platform for YouTube and TikTok comment giveaways, Secret Santa, name picking and fun online tools.",
+        "subtitle": "YulaSanta is a free platform for YouTube comment giveaways, Secret Santa, name picking and fun online tools.",
         "story": {
             "title": "我们的故事",
             "p1": "YulaSanta 成立于 2024 年，旨在解决抽奖过程繁琐的问题。",
-            "p2": "Our goal is simple: help creators run fair YouTube and TikTok comment giveaways for free — securely and without passwords. We also offer simple tools like a name picker, dice roller, coin flip, and random number generator.",
+            "p2": "Our goal is simple: help creators run fair YouTube comment giveaways for free — securely and without passwords. We also offer simple tools like a name picker, dice roller, coin flip, and random number generator.",
             "p3": "今天，成千上万的用户选择使用 YulaSanta。"
         },
         "whyUs": {
