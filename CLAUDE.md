@@ -80,6 +80,19 @@ The TikTok giveaway, its Chrome extension and the Apify follower check were remo
 - `app/[locale]/tools/wheel-of-fortune/WheelClient.tsx` owns list, history and result state (saved to `localStorage` under `yulasanta_wheel_v1`). `components/wheel/WheelStage.tsx` is a 2D canvas engine with no WebGL, and `lib/wheel/wheelMath.ts` holds the pure, tested logic.
 - The winner comes only from `secureRandomInt` in `WheelClient`. Flick strength and landing jitter change how the spin looks, never who wins.
 
+### Dice table
+
+- `/tools/dice`: `DiceClient.tsx` owns state and picks every value with `secureRandomInt` before the throw. `components/dice/DiceStage.tsx` loads `DiceEngine.ts` (three.js + cannon-es) with a dynamic import, so three.js is not in the first chunk.
+- The engine simulates the throw headlessly, rejects cocked or stacked landings, keeps the most central of a few valid throws, then plays it back. Before playback it turns each die's faces (one of the cube's 24 rotations, `lib/dice/diceMath.ts`, tested in `tests/dice/`) so the chosen value lands on top; the motion is real physics and the label always matches. The values shown are read back from the meshes.
+- Rendering is on demand (no idle loop). Sounds are synthesised in `components/dice/diceAudio.ts`, off by default (`yulasanta_dice_sound_v1`). Styles are scoped in `components/dice/dice.module.css`; reduced motion skips straight to the landing.
+
+### Coin flip
+
+- `/tools/coin-flip`: `CoinFlipClient.tsx` owns state and picks the face with `secureRandomInt(2)` before the toss; there is no "landed on its edge" result. `components/coin/CoinStage.tsx` loads `CoinEngine.ts` (three.js, no physics engine) with a dynamic import.
+- The toss is analytic, not simulated: press, ballistic flight with constant spin and a little precession, rim strike and hop, then an Euler's-disk rattle. `planEndAngle` in `lib/coin/coinMath.ts` (tested in `tests/coin/`) picks the end angle so the chosen face lands up; the face shown is read back from the mesh.
+- Faces are drawn as height maps in `components/coin/coinFaces.ts` and turned into tint, normal and roughness maps; the face names are the localized `heads`/`tails` strings, so they change with the locale. Gold and silver ("classic") share the maps and differ only in material colour.
+- Rendering is on demand. Sounds are synthesised in `components/coin/coinAudio.ts`, off by default (`yulasanta_coin_sound_v1`); the coin style is kept under `yulasanta_coin_style_v1`. History and stats live only in component state. Styles are scoped in `components/coin/coin.module.css`; reduced motion skips straight to the result.
+
 ### Mobile CSS gotchas
 
 `app/globals.css` sets `html { font-size: 14px }` at 640px and below, so rem-based Tailwind sizes shrink 12.5% on phones (`h-11` renders at 38.5px). It also applies an unlayered `min-height: 44px` to buttons, which beats every `min-h-*` utility. Use pixel sizes such as `h-[56px]` for touch targets. The fixed navbar is 72px tall on phones, but `main` only reserves `pt-14` (49px), so a page must add its own top padding.
