@@ -15,6 +15,7 @@ import { ReactNode } from "react";
 import { SessionProvider } from "next-auth/react";
 import { Analytics } from "@vercel/analytics/next";
 import { SiteTracker } from "@/components/analytics/SiteTracker";
+import { stripUrlToPath } from "@/lib/analytics/stripUrl";
 import { NewYearTheme } from "@/components/NewYearTheme";
 import { CookieConsent } from "@/components/CookieConsent";
 import { SupportButton } from "@/components/SupportButton";
@@ -91,7 +92,8 @@ export function ClientLayout({ children }: ClientLayoutProps) {
             <SupportButton />
 
             {/* Analytics */}
-            <Analytics />
+            {/* Query strings and fragments can hold draw results (/proof?d=..., /s#...), so only the path is sent. */}
+            <Analytics beforeSend={stripUrlToPath} />
             <SiteTracker />
 
             {/* Toast Notifications */}

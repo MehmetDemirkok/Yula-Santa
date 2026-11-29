@@ -34,7 +34,7 @@ export type PrivacyNotice = {
 const DAYS = TIKTOK_COMMENT_RETENTION_DAYS;
 
 const tr: PrivacyNotice = {
-    effectiveDate: '7 Kasım 2026',
+    effectiveDate: '29 Kasım 2026',
     intro:
         'Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu’nun (KVKK) 10. maddesi uyarınca, YulaSanta’yı kullanırken hangi kişisel verilerin, hangi amaçla ve nasıl işlendiğini açıklar.',
     governingNote: '',
@@ -64,7 +64,7 @@ const tr: PrivacyNotice = {
                 'Google ile giriş yaptığınızda adınız, e-posta adresiniz ve profil fotoğrafınız tarayıcınızdaki şifreli oturum çerezinde tutulur. Üyelerimizi yönetebilmek için, hangi yöntemle giriş yaparsanız yapın, adınız, e-posta adresiniz, giriş yönteminiz, ilk ve son giriş tarihiniz ve giriş sayınız üye listemizde saklanır; oturumunuz açıkken “son görülme” zamanı birkaç saatte bir güncellenir. Profil fotoğrafınız saklanmaz.',
                 'E-posta ve şifreyle hesap oluşturduğunuzda adınız, e-posta adresiniz, şifrenizin geri çevrilemeyen özeti (scrypt; şifrenin kendisi saklanmaz), hesabın oluşturulma ve son giriş zamanı veritabanımızda saklanır. Giriş denemeleri kötüye kullanımı önlemek için IP adresine ve e-postaya göre kısa süreli olarak sayılır; bu sayaçlar kaydedilmez. E-posta adresinizi doğrulamak ve şifre sıfırlamak için size tek kullanımlık bir bağlantı göndeririz; bağlantının yalnızca özeti saklanır, doğrulama bağlantısı 24 saat, sıfırlama bağlantısı 30 dakika geçerlidir ve süresi dolan kayıtlar silinir.',
                 'Giriş yaptıysanız ve bir sonucu “Geçmişime kaydet” ile kaydederseniz, o çekilişin başlığı, aracı, tarihi, katılımcı sayısı ve sonucu (kazanan ve yedek isimleri, takımlar ya da Secret Santa eşleşmeleri, ipuçları ve etkinlik bilgileri; isim çekilişi, çark, takım ve kısa çöp araçlarında katılımcı listesi; YouTube/TikTok’ta kazanan yorumları ve video bağlantısı) hesabınıza bağlı olarak veritabanımızda saklanır. Kayıt, hesabınızdan türetilen tek yönlü bir kimlikle tutulur; e-posta adresiniz bu tabloda yer almaz. Bu kayıtları yalnızca siz görürsünüz. Giriş yapmadan yaptığınız çekilişler ve kaydetmediğiniz sonuçlar sunucumuza gönderilmez. Kaydettiğiniz listelerde başka kişilerin isimleri bulunabileceğinden, yalnızca paylaşmaya yetkili olduğunuz bilgileri kaydedin.',
-                'Kullanım istatistikleri için görüntülenen sayfa, kullanılan araç, katılımcı ve sonuç sayısı, tıklanan adımlar (ör. kişisel bağlantının açılıp açılamadığı), ülke, dil, cihaz ve tarayıcı türü kaydedilir. IP adresiniz ham olarak saklanmaz; girdiğiniz isimler, kazananlar ve Secret Santa eşleşmeleri bu kayıtlara dahil edilmez. Çerezleri kabul ederseniz anonim bir ziyaretçi kimliği tutulur ve Google ile giriş yaptıysanız e-posta adresiniz bu kayıtlarla ilişkilendirilir. E-posta ve şifreyle açılan hesapların e-postası doğrulanmadığı için bu kayıtlarla ilişkilendirilmez. E-postanızla ilişkilendirilmiş kayıtlardan, sitede yaklaşık ne kadar süre geçirdiğiniz, kaç ziyaret ve çekiliş yaptığınız hesaplanır ve yalnızca site yöneticisine gösterilir.',
+                'Kullanım istatistikleri için görüntülenen sayfa, kullanılan araç, katılımcı ve sonuç sayısı, tıklanan adımlar (ör. kişisel bağlantının açılıp açılamadığı), ülke, dil, cihaz ve tarayıcı türü kaydedilir. IP adresiniz ham olarak saklanmaz; girdiğiniz isimler, kazananlar ve Secret Santa eşleşmeleri bu kayıtlara dahil edilmez. İstatistik çerezlerine izin verirseniz rastgele üretilmiş kalıcı bir ziyaretçi kimliği (takma adlı bir kimlik; adınızı içermez) tutulur ve Google ile giriş yaptıysanız e-posta adresiniz bu kayıtlarla ilişkilendirilir. E-posta ve şifreyle açılan hesapların e-postası doğrulanmadığı için bu kayıtlarla ilişkilendirilmez. E-postanızla ilişkilendirilmiş kayıtlardan, sitede yaklaşık ne kadar süre geçirdiğiniz, kaç ziyaret ve çekiliş yaptığınız hesaplanır ve yalnızca site yöneticisine gösterilir.',
                 'İletişim için bize yazdığınız e-postalar ve içerdiği bilgiler.',
                 'Barındırma sağlayıcımız, güvenlik ve hata ayıklama amacıyla teknik kayıtlarda IP adresi ve tarayıcı bilgisini tutar.',
             ],
@@ -79,19 +79,19 @@ const tr: PrivacyNotice = {
                 'Kaydettiğiniz çekilişleri saklamak ve size göstermek: sizin talebinizle sunulan üyelik hizmetinin ifası için zorunlu olması (md. 5/2-c).',
                 'Herkese açık sosyal medya yorumlarını çekiliş için işlemek: ilgili kişi tarafından alenileştirilmiş olması (md. 5/2-d).',
                 'Güvenlik, kötüye kullanımın önlenmesi, hız sınırlama ve anonim kullanım istatistikleri: meşru menfaatimiz (md. 5/2-f).',
-                'Kalıcı ziyaretçi kimliği ve reklam çerezleri: açık rızanız (md. 5/1). Rızanızı çerez bandından verebilir, tarayıcı verilerinizi silerek geri alabilirsiniz.',
+                'Kalıcı ziyaretçi kimliği ve reklam çerezleri: açık rızanız (md. 5/1). İstatistik ve reklam için ayrı ayrı rıza verebilir, rızanızı sayfanın altındaki “Çerez ayarları” bağlantısından istediğiniz zaman geri alabilirsiniz. Seçiminiz 12 ay sonra yeniden sorulur.',
             ],
         },
         {
             id: 'cookies',
             title: 'Çerezler ve tarayıcı depolama',
             items: [
-                'Zorunlu: tema tercihi, çerez tercihiniz, oturum çerezi (Google veya e-posta ile giriş), Plaka Avcısı oyuncu çerezi (plaka_player, 1 yıl) ile tarayıcıda tutulan takma adınız ve yarım kalan oyununuzun kimliği. Bunlar onay olmadan da kullanılır, çünkü site bunlar olmadan çalışmaz.',
-                'Tercihe bağlı: anonim ziyaretçi kimliği (yulasanta_vid). Yalnızca çerezleri kabul ederseniz oluşturulur; reddederseniz silinir.',
-                'Reklam: Google AdSense betiği yalnızca çerezleri kabul ederseniz yüklenir. Kabul ederseniz Google ve reklam ortakları ilgi alanlarınıza göre reklam göstermek için çerez kullanabilir.',
-                'Vercel Web Analytics çerez kullanmaz; yalnızca toplu sayfa görüntüleme sayıları üretir.',
+                'Zorunlu: dil tercihi çerezi (NEXT_LOCALE, 1 yıl), tema tercihi, çerez tercihiniz (yulasanta_cookie_consent_v3, 12 ay), oturum çerezi (Google veya e-posta ile giriş), Plaka Avcısı oyuncu çerezi (plaka_player, 1 yıl) ile tarayıcıda tutulan takma adınız ve yarım kalan oyununuzun kimliği; araçlara girdiğiniz listeler ve sonuçlar (ör. çark için yulasanta_wheel_v1, Secret Santa çekilişi) ve giriş yapmadan kaydetmek istediğiniz sonuç (yulasanta_pending_draw_v1, 2 saat). Bunlar onay olmadan da kullanılır, çünkü site ve istediğiniz özellik bunlar olmadan çalışmaz; tarayıcınızda kalır ve listeler sunucumuza gönderilmez.',
+                'İstatistik (izne bağlı): kalıcı ziyaretçi kimliği (yulasanta_vid). Yalnızca istatistik çerezlerine izin verirseniz oluşturulur; izni geri alırsanız silinir. İzin yokken kullanım istatistikleri her gün değişen ve sizi günler arasında izlemeye yaramayan bir anahtarla tutulur.',
+                'Reklam (izne bağlı): Google AdSense betiği yalnızca reklam çerezlerine izin verirseniz yüklenir. Bu durumda Google ve reklam ortakları ilgi alanlarınıza göre reklam göstermek için çerez kullanabilir. İzni geri aldığınızda Google’ın sitemizin alan adında bıraktığı çerezler silinir ve sayfa yenilenir; Google’ın kendi alan adlarındaki çerezleri tarayıcı ayarlarınızdan veya Google reklam ayarlarından silebilirsiniz.',
+                'Vercel Web Analytics çerez kullanmaz; yalnızca toplu sayfa görüntüleme sayıları üretir. Ona yalnızca sayfa yolu gönderilir; adresteki sorgu ve # kısmı (ör. sonuç doğrulama bağlantılarındaki kazanan isimleri) gönderilmez.',
                 ...(GA_ENABLED
-                    ? ['Google Analytics 4 yalnızca çerezleri kabul ederseniz yüklenir; ziyaret istatistikleri için çerez kullanır ve IP adresi kısaltılarak işlenir. Katılımcı isimleri veya eşleşmeler Google Analytics\'e gönderilmez.']
+                    ? ['Google Analytics 4 yalnızca istatistik çerezlerine izin verirseniz yüklenir; reklam amaçlı kullanılmaz; ziyaret istatistikleri için çerez kullanır ve IP adresi kısaltılarak işlenir. Katılımcı isimleri veya eşleşmeler Google Analytics\'e gönderilmez.']
                     : []),
             ],
         },
@@ -162,7 +162,7 @@ const tr: PrivacyNotice = {
 };
 
 const en: PrivacyNotice = {
-    effectiveDate: '7 November 2026',
+    effectiveDate: '29 November 2026',
     intro:
         'This notice explains which personal data is processed when you use YulaSanta, why, and how, as required by Article 10 of the Turkish Personal Data Protection Law No. 6698 (KVKK).',
     governingNote:
@@ -191,7 +191,7 @@ const en: PrivacyNotice = {
                 'When you sign in with Google, your name, email address and profile picture are kept in an encrypted session cookie in your browser. To manage our members, whichever way you sign in, we keep your name, email address, sign-in method, first and last sign-in dates and number of sign-ins in our member list; while your session is open, “last seen” is refreshed every few hours. Your profile picture is not stored.',
                 'When you create an account with email and password, we store your name, email address, a one-way hash of your password (scrypt; the password itself is never stored), and when the account was created and last used. Sign-in attempts are counted briefly per IP address and email to stop abuse; these counters are not saved. To confirm your email address or reset your password we email you a one-time link; we keep only a hash of it, confirmation links work for 24 hours and reset links for 30 minutes, and expired entries are deleted.',
                 'If you are signed in and save a result with “Save to my history”, we store that draw’s title, tool, date, participant count and result (winner and backup names, teams or Secret Santa matches, hints and event details; the participant list for the name draw, wheel, team and short-straw tools; winning comments and the video link for YouTube/TikTok) in our database, linked to your account. It is keyed by a one-way ID derived from your account; your email address is not in that table. Only you can see these records. Draws made without signing in, and results you do not save, are never sent to our server. Saved lists may contain other people’s names, so only save information you are entitled to share.',
-                'For usage statistics we record the page viewed, the tool used, participant and result counts, steps taken (such as whether a personal link opened), country, language, device and browser type. Your IP address is not stored in raw form, and names, winners and Secret Santa matches are never included. If you accept cookies, an anonymous visitor ID is kept, and if you are signed in with Google your email address is linked to these records. Email addresses of email-and-password accounts are not verified, so they are never linked. From the records linked to your email we estimate how long you spent on the site and how many visits and draws you made; this is shown only to the site administrator.',
+                'For usage statistics we record the page viewed, the tool used, participant and result counts, steps taken (such as whether a personal link opened), country, language, device and browser type. Your IP address is not stored in raw form, and names, winners and Secret Santa matches are never included. If you allow statistics cookies, a randomly generated persistent visitor ID is kept (a pseudonymous ID that does not contain your name), and if you are signed in with Google your email address is linked to these records. Email addresses of email-and-password accounts are not verified, so they are never linked. From the records linked to your email we estimate how long you spent on the site and how many visits and draws you made; this is shown only to the site administrator.',
                 'Emails you send us and the information they contain.',
                 'Our hosting provider keeps your IP address and browser details in technical logs for security and debugging.',
             ],
@@ -206,19 +206,19 @@ const en: PrivacyNotice = {
                 'Keeping and showing the draws you save: necessary to provide the membership service you asked for (Art. 5/2-c).',
                 'Processing public social media comments for a draw: data made public by the person concerned (Art. 5/2-d).',
                 'Security, abuse prevention, rate limiting and anonymous usage statistics: our legitimate interest (Art. 5/2-f).',
-                'Persistent visitor ID and advertising cookies: your explicit consent (Art. 5/1). You can give consent in the cookie banner and withdraw it by clearing your browser data.',
+                'Persistent visitor ID and advertising cookies: your explicit consent (Art. 5/1). You can consent to statistics and advertising separately and withdraw at any time from the “Cookie settings” link at the bottom of every page. We ask again after 12 months.',
             ],
         },
         {
             id: 'cookies',
             title: 'Cookies and browser storage',
             items: [
-                'Essential: theme preference, your cookie choice, the session cookie (Google or email sign-in), the Plaka Avcısı player cookie (plaka_player, 1 year), and your nickname and unfinished game ID kept in the browser. These are used without consent because the site cannot work without them.',
-                'Optional: an anonymous visitor ID (yulasanta_vid), created only if you accept cookies and deleted if you decline.',
-                'Advertising: the Google AdSense script loads only if you accept cookies. If you do, Google and its partners may use cookies to show ads based on your interests.',
-                'Vercel Web Analytics uses no cookies and only produces aggregate page view counts.',
+                'Essential: the language preference cookie (NEXT_LOCALE, 1 year), theme preference, your cookie choice (yulasanta_cookie_consent_v3, 12 months), the session cookie (Google or email sign-in), the Plaka Avcısı player cookie (plaka_player, 1 year), and your nickname and unfinished game ID kept in the browser; the lists and results you enter in the tools (such as yulasanta_wheel_v1 for the wheel, and your Secret Santa draw) and a result you chose to save before signing in (yulasanta_pending_draw_v1, 2 hours). These are used without consent because the site and the feature you asked for cannot work without them; they stay in your browser and the lists are never sent to our server.',
+                'Statistics (with consent): a persistent visitor ID (yulasanta_vid), created only if you allow statistics cookies and deleted if you withdraw. Without consent, usage statistics use a key that changes every day and cannot follow you across days.',
+                'Advertising (with consent): the Google AdSense script loads only if you allow advertising cookies. Google and its partners may then use cookies to show ads based on your interests. When you withdraw, the cookies Google left on our domain are deleted and the page reloads; cookies on Google’s own domains can be removed in your browser settings or Google’s ad settings.',
+                'Vercel Web Analytics uses no cookies and only produces aggregate page view counts. Only the page path is sent to it, never the query or # part of the address (which can hold winner names in proof links).',
                 ...(GA_ENABLED
-                    ? ['Google Analytics 4 loads only if you accept cookies; it uses cookies for visit statistics and processes IP addresses in shortened form. Participant names and matches are never sent to Google Analytics.']
+                    ? ['Google Analytics 4 loads only if you allow statistics cookies; it is not used for advertising; it uses cookies for visit statistics and processes IP addresses in shortened form. Participant names and matches are never sent to Google Analytics.']
                     : []),
             ],
         },

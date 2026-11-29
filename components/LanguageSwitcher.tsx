@@ -15,6 +15,7 @@
 
 "use client";
 
+import { setLocaleCookie } from '@/lib/localeCookie';
 import { useState, useRef, useEffect, useTransition } from 'react';
 import { useLocale } from 'next-intl';
 import { useRouter, usePathname } from '@/i18n/navigation';
@@ -36,7 +37,7 @@ export function LanguageSwitcher() {
         }
         setIsOpen(false);
         // Set cookie BEFORE navigation to ensure middleware reads the correct value
-        document.cookie = `NEXT_LOCALE=${newLocale}; path=/; max-age=31536000; SameSite=Lax`;
+        setLocaleCookie(newLocale);
         startTransition(() => {
             router.replace(pathname, { locale: newLocale });
         });

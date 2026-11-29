@@ -7,6 +7,7 @@ import { useParams } from "next/navigation";
 import { localePath } from "@/lib/localePath";
 import { isNewYearThemeActive } from "@/components/NewYearTheme/config";
 import { usePathname } from "@/i18n/navigation";
+import { openConsentSettings } from "@/lib/analytics/client";
 
 export function Footer() {
     const t = useTranslations("footer");
@@ -96,6 +97,12 @@ export function Footer() {
                                     </Link>
                                 </li>
                             ))}
+                            <li>
+                                {/* Changing or withdrawing consent must be as easy as giving it. */}
+                                <button type="button" onClick={openConsentSettings} className={columnLink}>
+                                    {t("cookieSettings")}
+                                </button>
+                            </li>
                         </ul>
                     </nav>
                 </div>
