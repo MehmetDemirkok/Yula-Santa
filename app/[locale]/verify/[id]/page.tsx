@@ -2,8 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { getSEOMetadata, viewport } from '@/lib/seo';
 export { viewport };
 import { ShieldAlert, ShieldCheck, Trophy, Users } from 'lucide-react';
-import { getGiveaway, isGiveawayStoreConfigured } from '@/lib/tiktok/giveawayStore';
-import { isValidGiveawayId } from '@/lib/tiktok/giveawayId';
+import { getArchivedGiveaway } from '@/lib/verify/archive';
 import { SITE_NAME } from '@/lib/constants';
 
 type PageParams = { locale: string; id: string };
@@ -14,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<PageParams>
         locale,
         path: `/verify/${id}`,
         titleOverride: `Çekiliş Doğrulama · ${id} | YulaSanta`,
-        descriptionOverride: 'YulaSanta TikTok çekiliş sonucunu buradan doğrulayabilirsiniz.',
+        descriptionOverride: 'YulaSanta çekiliş sonucunu buradan doğrulayabilirsiniz.',
         noIndex: true,
     });
 }
@@ -23,9 +22,9 @@ export default async function VerifyPage({ params }: { params: Promise<PageParam
     const { locale, id } = await params;
     const t = await getTranslations({ locale, namespace: 'giveaway' });
 
-    const giveaway =
-        isGiveawayStoreConfigured() && isValidGiveawayId(id) ? await getGiveaway(id).catch(() => null) : null;
-    const result = giveaway && giveaway.status === 'drawn' ? giveaway.result : null;
+    // Only results of the retired TikTok extension giveaways live here; new draws use /proof.
+    const giveaway = await getArchivedGiveaway(id);
+    const result = giveaway?.result ?? null;
 
     if (!giveaway || !result) {
         return (
@@ -75,8 +74,8 @@ export default async function VerifyPage({ params }: { params: Promise<PageParam
                     <div className="rounded-xl bg-[var(--surface-2)] p-3 sm:col-span-2">
                         <dt className="text-xs text-[var(--text-muted)]">{t('proofAlgorithm')}</dt>
                         <dd>
-                            crypto Fisher–Yates · {giveaway.settings.countUserOnce ? t('proofDedupeOn') : t('proofDedupeOff')}
-                            {giveaway.settings.keyword ? ` · ${t('proofKeyword')}: “${giveaway.settings.keyword}”` : ''}
+                            crypto Fisher–Yates · {giveaway.countUserOnce ? t('proofDedupeOn') : t('proofDedupeOff')}
+                            {giveaway.keyword ? ` · ${t('proofKeyword')}: “${giveaway.keyword}”` : ''}
                         </dd>
                     </div>
                 </dl>

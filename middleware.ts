@@ -12,7 +12,7 @@
  * 4. Default locale (tr)
  * 
  * SEO BENEFITS:
- * - Clean URL-based routing (/en/youtube, /tr/tiktok)
+ * - Clean URL-based routing (/youtube, /en/youtube)
  * - No query parameters
  * - Proper redirects (301 for SEO)
  * - No duplicate content issues

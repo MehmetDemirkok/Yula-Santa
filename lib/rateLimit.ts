@@ -9,9 +9,6 @@ const WINDOW_MS = 60_000; // 1 dakika
 const MAX_REQUESTS: Record<string, number> = {
     default: 10,
     youtube: 8,
-    tiktok: 5,
-    'tiktok-giveaway-create': 5,
-    'tiktok-giveaway-import': 30,
     'plaka-session': 10,
     'plaka-resume': 20,
     'suggest-gifts': 8,

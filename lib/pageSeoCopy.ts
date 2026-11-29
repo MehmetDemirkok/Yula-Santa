@@ -110,12 +110,12 @@ const home: Record<string, Copy> = {
     tr: {
         title: 'YulaSanta — Ücretsiz Çekiliş Sitesi',
         description:
-            'YouTube ve TikTok yorum çekilişi, yılbaşı çekilişi (Secret Santa), isim çekilişi, çarkıfelek ve daha fazlası. Kayıtsız, şifresiz, ücretsiz.',
+            'YouTube yorum çekilişi, yılbaşı çekilişi (Secret Santa), isim çekilişi, çarkıfelek ve daha fazlası. Kayıtsız, şifresiz, ücretsiz.',
     },
     en: {
         title: 'YulaSanta — Free Online Giveaway Tools',
         description:
-            'YouTube and TikTok comment giveaways, name picker, Secret Santa, spin the wheel and more. Free, no signup, no password.',
+            'YouTube comment giveaways, name picker, Secret Santa, spin the wheel and more. Free, no signup, no password.',
     },
 };
 

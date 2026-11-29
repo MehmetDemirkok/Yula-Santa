@@ -1,7 +1,7 @@
 /**
  * Plaka Avcısı — Neon Postgres persistence (server-only).
  *
- * Same Neon instance as the TikTok flows, isolated `plaka_*` tables.
+ * Same Neon instance as the analytics and accounts, isolated `plaka_*` tables.
  * The answer key never leaves this module: questions are generated and stored
  * here, the browser receives labels only, and every point is awarded by SQL.
  */

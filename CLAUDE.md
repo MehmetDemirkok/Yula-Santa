@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project overview
 
-YulaSanta is a Next.js 16 (App Router) app offering a family of free draw/giveaway tools: Secret Santa, raffle, YouTube giveaway picker, TikTok comment-picker giveaway, a set of small standalone tools (coin flip, dice, wheel of fortune, team generator, short straw, random number, gift suggestions), and the Plaka Avcısı quiz game. The UI is localized into 12 languages. Every tool is free. The TikTok giveaway takes pasted comments or comments from a companion browser extension. The canonical site URL is `SITE_URL` in `lib/constants.ts` (`https://www.yulasanta.com.tr`).
+YulaSanta is a Next.js 16 (App Router) app offering a family of free draw/giveaway tools: Secret Santa, raffle, YouTube giveaway picker, a set of small standalone tools (coin flip, dice, wheel of fortune, team generator, short straw, random number, gift suggestions), and the Plaka Avcısı quiz game. The UI is localized into 12 languages. Every tool is free. The canonical site URL is `SITE_URL` in `lib/constants.ts` (`https://www.yulasanta.com.tr`).
 
 `README.md` is the short public overview: features, commands, env variables, and AdSense setup. `AGENTS.md` is a condensed version of this file for other agents, so keep the two consistent.
 
@@ -26,11 +26,11 @@ npm run theme:off          # force it off (sets THEME_OVERRIDE = "off")
 
 `npm run i18n:sync` on its own exits with an error because it passes no locale argument; use the `npx` form above. `i18n:check --fix` only reports and never exits 1.
 
-Run a single test file directly: `npx tsx --test tests/tiktok/tiktok-module.test.ts`. Tests use Node's built-in `node:test`/`node:assert`, not Jest/Vitest.
+Run a single test file directly: `npx tsx --test tests/secret-santa/secret-santa.test.ts`. Tests use Node's built-in `node:test`/`node:assert`, not Jest/Vitest.
 
 There is no standalone typecheck script; `npm run build` type-checks.
 
-There is no test/build step that touches the real Neon DB or Apify; those are exercised only through live API routes.
+There is no test/build step that touches the real Neon DB or the YouTube API; those are exercised only through live API routes.
 
 ## Architecture
 
@@ -52,15 +52,17 @@ There is no test/build step that touches the real Neon DB or Apify; those are ex
 - `lib/giveawayFilters.ts` contains shared filter logic (keyword requirement, exclude lists, one-entry-per-user) used across the giveaway pickers. Its `requiredPool()` sets how many eligible people a draw needs: every winner and backup, and never fewer than two.
 - `components/tools/RelatedTools.tsx`, rendered by `app/[locale]/tools/layout.tsx`, links every tool page to the others and, in the New Year season, leads with a Secret Santa card.
 
-### TikTok giveaway (free)
+### Retired TikTok giveaway
 
-Read `lib/tiktok/` before touching it. The earlier paid flow (PayTR checkout, credit ledger, Apify comment fetch) has been removed, so don't reintroduce pricing copy or payment assumptions:
+The TikTok giveaway, its Chrome extension and the Apify follower check were removed in November 2026: almost nobody drew with it, and TikTok offers no public comments API. Don't reintroduce them, or pricing copy, without a decision from the owner. What remains on purpose:
 
-- Comments arrive in two ways: pasted into `app/[locale]/tiktok/ClientPage.tsx` (browser only, no server), or collected by the extension through `app/api/tiktok/giveaway/*` and `lib/tiktok/giveawayStore.ts` (Neon).
-- `lib/tiktok/index.ts` is the **client-safe** barrel export (types, normalization, URL parsing, manual import). It deliberately excludes anything that imports Node or Neon so it can be imported from client components; `giveawayStore.ts` is server-only.
-- `app/api/tiktok/followers` is the only remaining Apify use: an optional follower check on winners, which needs `APIFY_API_TOKEN`.
-- `lib/rateLimit.ts` is an in-memory (per-instance) rate limiter keyed by IP + route name; route-specific limits are defined in its `MAX_REQUESTS` map (e.g. `tiktok`, `tiktok-giveaway-create`, `tiktok-giveaway-import`, `youtube`). Apply it in new API routes the same way existing `app/api/tiktok/*` and `app/api/youtube/*` routes do.
-- `extensions/yulasanta-tiktok-extension-v1.0.1/` is a separate, non-Next.js browser extension (manifest + vanilla JS) that feeds comments into the extension-collected giveaway flow via `giveawayStore.ts`'s API; it is not built/bundled by the Next.js app.
+- `next.config.ts` redirects `/tiktok/*` and `/tiktok-cekilis` to `/raffle`, and `/extension-privacy` to `/privacy`.
+- `/verify/[id]` still shows the results of past extension draws, read-only, through `lib/verify/archive.ts` (server-only; reads drawn rows of `tiktok_giveaways`, never the owner token or comments). Nothing writes to `tiktok_giveaways` or `tiktok_giveaway_comments` any more.
+- `tiktok` and `tiktok_extension` stay in analytics `TOOLS`, `HISTORY_TOOLS` and `PUBLIC_DRAW_TOOLS` so old events, saved draws and the public total still work; old saved draws link to `/raffle`. `giveawayProof.ts` still decodes `platform: "tiktok"` proof links.
+
+### API routes
+
+- `lib/rateLimit.ts` is an in-memory (per-instance) rate limiter keyed by IP + route name; route-specific limits are defined in its `MAX_REQUESTS` map (e.g. `youtube`, `plaka-*`, `draws-*`). Apply it in new API routes the same way existing `app/api/youtube/*` routes do.
 
 ### Secret Santa
 
@@ -124,7 +126,7 @@ Read `lib/tiktok/` before touching it. The earlier paid flow (PayTR checkout, cr
 
 ### Saved draw history
 
-- Signed-in users can save a result to their account; guests draw exactly as before and nothing of theirs is stored. `components/drawHistory/SaveDrawButton.tsx` sits under the result of the raffle (`RaffleBoard`), YouTube, TikTok (paste and extension), wheel (`WinnerSheet` `footer`), team generator, short straw and Secret Santa (`/result`). It takes a `drawKey` (resets the button per draw) and a `getRecord()` read on press, so late updates such as follower checks are included.
+- Signed-in users can save a result to their account; guests draw exactly as before and nothing of theirs is stored. `components/drawHistory/SaveDrawButton.tsx` sits under the result of the raffle (`RaffleBoard`), YouTube, wheel (`WinnerSheet` `footer`), team generator, short straw and Secret Santa (`/result`). It takes a `drawKey` (resets the button per draw) and a `getRecord()` read on press, so late updates such as follower checks are included.
 - Guests see "sign in and save": the record is parked in localStorage (`yulasanta_pending_draw_v1`, 2-hour expiry, `lib/drawHistory/client.ts`), the login link returns to `/account/draws`, and that page saves it after sign-in.
 - `lib/drawHistory/types.ts` is client-safe: `HISTORY_TOOLS`, `LIMITS` and `cleanDrawRecord`, which trims and caps every string and list, keeps only same-site `/proof?d=` or `/verify/` links and https YouTube/TikTok URLs. Comment pickers store winners and comments, not the whole comment list.
 - `lib/drawHistory/store.ts` is server-only: table `user_draws` (owner, tool, title, participant_count, winner_preview, record JSONB). `owner` is a SHA-256 of `accountKey(session)`, so unproven password accounts never share a Google user's history and the table holds no e-mail. The newest 200 rows per owner are kept. `DELETE /api/auth/account` calls `deleteAllDraws`.
@@ -135,7 +137,7 @@ Read `lib/tiktok/` before touching it. The earlier paid flow (PayTR checkout, cr
 
 ### Env / secrets
 
-`.env.local` (not committed) holds: Google OAuth (`AUTH_SECRET`, `GOOGLE_CLIENT_ID/SECRET`), Neon/Postgres (`DATABASE_URL*`, `PG*`, `POSTGRES_*`), `APIFY_API_TOKEN`, and `YOUTUBE_API_KEY`. Treat any route touching these as server-only and never expose them to client components. Any `PAYTR_*` values still in the file are no longer read.
+`.env.local` (not committed) holds: Google OAuth (`AUTH_SECRET`, `GOOGLE_CLIENT_ID/SECRET`), Neon/Postgres (`DATABASE_URL*`, `PG*`, `POSTGRES_*`), and `YOUTUBE_API_KEY`. Treat any route touching these as server-only and never expose them to client components. Any `PAYTR_*` or `APIFY_API_TOKEN` values still in the file are no longer read.
 
 The code also reads these optional variables; `PLAKA_SECRET` and `OPENAI_API_KEY` are not currently in `.env.local`:
 
@@ -155,7 +157,7 @@ The code also reads these optional variables; `PLAKA_SECRET` and `OPENAI_API_KEY
 - `/privacy` renders `lib/legal/privacyNotice.ts` (KVKK aydınlatma metni, Turkish governing plus English for every other locale), not `messages/*.json`. Its claims must match the code: update it whenever storage, retention, third parties or public display change.
 - `lib/legal/operator.ts` holds the operator's identity for `/privacy` and `/legal`; empty fields are hidden.
 - AdSense loads only after advertising consent (`components/ads/ConsentedAdSenseScript.tsx`, listening for `CONSENT_EVENT`). There is no IAB TCF CMP, so Google may limit ads for EEA/UK visitors. The `google-adsense-account` meta tag stays for site verification.
-- Extension-collected TikTok comments are purged after `TIKTOK_COMMENT_RETENTION_DAYS` (`lib/tiktok/retention.ts`) on each giveaway create; drawn results are kept for `/verify`.
+- Results of past TikTok extension draws are kept for `/verify`; no TikTok comments are collected any more.
 
 ### Ads / SEO
 

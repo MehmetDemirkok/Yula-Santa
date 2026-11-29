@@ -7,6 +7,7 @@ import { SITE_HOST } from "@/lib/constants";
 
 export type DrawProof = {
     v: 1;
+    /** "tiktok" only appears in proof links made before the TikTok giveaway was retired. */
     platform: "youtube" | "tiktok" | "raffle";
     title: string;
     at: string; // ISO

@@ -1,12 +1,10 @@
 {
     "meta": {
-        "title": "YulaSanta — YouTube & TikTok Comment Giveaways, Secret Santa",
-        "description": "Pick fair winners from YouTube and TikTok comments. Free Secret Santa, name picker, dice, coin flip, wheel of fortune and more — no signup, no password.",
+        "title": "YulaSanta — YouTube Comment Giveaways, Secret Santa",
+        "description": "Pick fair winners from YouTube comments. Free Secret Santa, name picker, dice, coin flip, wheel of fortune and more — no signup, no password.",
         "keywords": [
             "youtube giveaway",
             "youtube comment picker",
-            "tiktok giveaway",
-            "tiktok comment picker",
             "secret santa",
             "name picker",
             "online raffle",
@@ -20,28 +18,26 @@
         ],
         "faq": {
             "title": "Frequently Asked Questions | YulaSanta",
-            "description": "FAQ about YouTube, TikTok, Secret Santa and free raffle tools.",
+            "description": "FAQ about YouTube, Secret Santa and free raffle tools.",
             "breadcrumbHome": "Home",
             "q1": "What is YulaSanta?",
-            "a1": "YulaSanta is a free platform for YouTube and TikTok comment giveaways, Secret Santa gift exchanges, name picking, and tools like dice, coin flip, random numbers, short straw, wheel of fortune, and team generator.",
+            "a1": "YulaSanta is a free platform for YouTube comment giveaways, Secret Santa gift exchanges, name picking, and tools like dice, coin flip, random numbers, short straw, wheel of fortune, and team generator.",
             "q2": "Is YulaSanta free?",
             "a2": "Oui. Toutes les fonctionnalités sont gratuites, sans inscription ni connexion.",
             "q3": "Which social platforms do you support?",
-            "a3": "You can run comment giveaways from YouTube and TikTok videos.",
+            "a3": "You can run comment giveaways from YouTube videos.",
             "q4": "How does Secret Santa work?",
             "a4": "Add participant names, start the draw. Each person is randomly matched and only sees their own recipient.",
             "q5": "How do I run a YouTube comment giveaway?",
             "a5": "Paste your YouTube video link, fetch or paste comments, set winner and backup counts, then start the draw.",
-            "q6": "How do I run a TikTok comment giveaway?",
-            "a6": "Paste your TikTok video link, collect comments, set winners, and start the raffle.",
-            "q7": "Do I need to log in?",
-            "a7": "No. YulaSanta never asks for your YouTube or TikTok password.",
-            "q8": "Can the same person win twice?",
-            "a8": "No. With “Count each user once”, multiple comments from the same account count as a single entry."
+            "q6": "Do I need to log in?",
+            "a6": "No. YulaSanta never asks for your YouTube password.",
+            "q7": "Can the same person win twice?",
+            "a7": "No. With “Count each user once”, multiple comments from the same account count as a single entry."
         }
     },
     "home": {
-        "title": "YulaSanta — YouTube & TikTok Comment Giveaways, Secret Santa",
+        "title": "YulaSanta — YouTube Comment Giveaways, Secret Santa",
         "subtitle": "Ajoutez vos amis, lancez le tirage !",
         "secretDraw": "Tirage Secret 🤫",
         "directMatch": "Match Direct 🤝",
@@ -79,18 +75,17 @@
         "noPassword": "Sans Mot de Passe",
         "noRegistration": "Sans Inscription",
         "startNow": "Commencer",
-        "socialDesc": "Outils spécialisés pour les tirages YouTube et TikTok.",
+        "socialDesc": "Outils spécialisés pour les tirages YouTube.",
         "toolsDesc": "Outils gratuits simples pour des tirages équitables et le quotidien.",
         "viewAll": "Voir tout",
-        "heroTitle": "Tirages au sort de commentaires YouTube & TikTok",
+        "heroTitle": "Tirages au sort de commentaires YouTube",
         "heroSubtitle": "Sélectionnez des gagnants équitables parmi les commentaires en quelques secondes — gratuit, sans inscription, sans mot de passe.",
         "youtubeGiveaway": "Tirage YouTube",
-        "tiktokGiveaway": "Tirage TikTok",
         "namePickerDesc": "Choisissez des gagnants équitables dans une liste",
         "seo": {
-            "title": "Free YouTube, TikTok & Secret Santa Platform",
+            "title": "Free YouTube & Secret Santa Platform",
             "paragraphs": [
-                "Run YouTube and TikTok comment giveaways in seconds with YulaSanta — no signup, no password. Pick winners and backups fairly.",
+                "Run YouTube comment giveaways in seconds with YulaSanta — no signup, no password. Pick winners and backups fairly.",
                 "Organize Secret Santa draws, name raffles, dice rolls, coin flips, short straw, wheel of fortune, team generator, and gift suggestions in one place."
             ],
             "featuresTitle": "Why YulaSanta?",
@@ -98,20 +93,19 @@
             "features": [
                 "Completely free — no hidden fees",
                 "No registration or password required",
-                "YouTube and TikTok comment giveaways",
+                "YouTube comment giveaways",
                 "Secret Santa and name picker",
                 "Dice, coin flip, wheel and more tools",
                 "12 language support"
             ]
         },
-        "description": "Sélectionnez des gagnants équitables parmi les commentaires YouTube et TikTok en quelques secondes. Outils gratuits — sans inscription, sans mot de passe.",
+        "description": "Sélectionnez des gagnants équitables parmi les commentaires YouTube en quelques secondes. Outils gratuits — sans inscription, sans mot de passe.",
         "stats": {
             "live": "Compteur en direct",
             "title": "<strong>{formatted}</strong> {count, plural, one {tirage réalisé} other {tirages réalisés}} à ce jour",
             "since": "Depuis le {date}",
             "today": "{formatted} {count, plural, one {tirage} other {tirages}} aujourd’hui",
             "youtube": "Tirages YouTube",
-            "tiktok": "Tirages TikTok",
             "secretSanta": "Tirages Secret Santa",
             "note": "Nous comptons seulement le nombre de tirages. Les noms et les résultats ne sont pas enregistrés."
         }
@@ -147,7 +141,6 @@
         "likes": "J'aime",
         "subscribers": "Abonnés",
         "replies": "Réponses",
-        "followers": "Abonnés",
         "tags": "Tags",
         "fetchComments": "Récupérer Commentaires",
         "fetching": "Récupération...",
@@ -160,8 +153,6 @@
         "backups": "Remplaçants",
         "youtubeTitle": "Free YouTube Comment Giveaway Tool | YulaSanta",
         "youtubeDesc": "Pick fair winners and backups from YouTube video comments. Free, password-free YouTube comment picker.",
-        "tiktokTitle": "Concours TikTok | Tirage au sort TikTok gratuit",
-        "tiktokDesc": "Tirez au sort parmi les commentaires de vos vidéos TikTok facilement.",
         "meta": {
             "youtube": {
                 "title": "Tirage au sort commentaires YouTube | Outil gratuit - YulaSanta",
@@ -173,30 +164,10 @@
                     "outil tirage youtube",
                     "tirage youtube gratuit"
                 ]
-            },
-            "tiktok": {
-                "title": "Outil de tirage TikTok | Tirage commentaires TikTok gratuit - YulaSanta",
-                "description": "Tirez au sort parmi les commentaires de vos vidéos TikTok. Résultats rapides et équitables.",
-                "keywords": [
-                    "tirage tiktok",
-                    "concours tiktok",
-                    "tirage commentaires tiktok",
-                    "giveaway tiktok"
-                ]
-            },
-            "tiktokExtension": {
-                "title": "Extension Chrome TikTok | Tirage commentaires gratuit - YulaSanta",
-                "description": "Collectez les commentaires de votre vidéo TikTok directement dans votre navigateur avec notre extension Chrome gratuite, puis tirez un gagnant équitable — sans inscription.",
-                "keywords": [
-                    "extension chrome tiktok",
-                    "extension tirage tiktok",
-                    "collecte commentaires tiktok"
-                ]
             }
         },
         "requireSubscription": "Abonnement requis",
         "requireNotification": "Notification requise",
-        "requireFollow": "Suivi requis",
         "requireLike": "J'aime requis",
         "countUserOnce": "Compter chaque utilisateur une fois",
         "inputError": "Veuillez entrer un lien valide !",
@@ -208,10 +179,6 @@
         "participantLimitDetails": "Pour voir plus de commentaires, utilisez le mode manuel.",
         "channelUsername": "Nom d'utilisateur (Vérification suivi)",
         "channelUsernameHint": "Entrez votre nom d'utilisateur pour vérifier si les gagnants vous suivent",
-        "following": "Suit",
-        "notFollowing": "Ne suit pas",
-        "checkingFollow": "Vérification...",
-        "unknownFollow": "Inconnu",
         "shareResults": "Partager",
         "shareTitle": "Partager les résultats",
         "shareDesc": "Partagez les résultats du tirage sur les réseaux sociaux",
@@ -219,7 +186,6 @@
         "copyLink": "Copier le lien",
         "noParticipantsYet": "Pas encore de participants",
         "youtubeNoParticipantsHint": "Collez un lien vidéo YouTube ou ajoutez des utilisateurs manuellement",
-        "tiktokNoParticipantsHint": "Collez un lien vidéo TikTok ou ajoutez des utilisateurs manuellement",
         "fetchFromVideo": "← Extraire du lien vidéo",
         "fetchFromPost": "← Extraire du lien du post",
         "subscribed": "Abonné",
@@ -252,38 +218,6 @@
                     {
                         "q": "La sélection du gagnant est-elle équitable ?",
                         "a": "Oui. Chaque commentaire a une chance égale, et le gagnant est choisi de façon totalement aléatoire et impartiale."
-                    }
-                ]
-            },
-            "tiktok": {
-                "contentTitle": "Outil de tirage au sort TikTok — Tirage de commentaires gratuit",
-                "contentParagraphs": [
-                    "YulaSanta est un site de tirage au sort TikTok gratuit. Choisissez des gagnants équitables parmi les commentaires en quelques secondes, sans inscription ni mot de passe.",
-                    "Conçu pour les créateurs et les marques : tirages de commentaires, gagnants et suppléants, filtrage des doublons et partage des résultats — le tout gratuitement."
-                ],
-                "howToTitle": "Comment faire un tirage au sort de commentaires TikTok",
-                "howToSteps": [
-                    "Collectez les commentaires avec l'extension Chrome, ou copiez-les et collez-les dans YulaSanta.",
-                    "Définissez le nombre de gagnants, de suppléants et les règles de participation.",
-                    "Lancez le tirage — partagez les résultats instantanément."
-                ],
-                "faqTitle": "FAQ du tirage au sort TikTok",
-                "faq": [
-                    {
-                        "q": "L'outil de tirage au sort TikTok est-il gratuit ?",
-                        "a": "Oui. YulaSanta est entièrement gratuit, avec des tirages illimités et sans inscription."
-                    },
-                    {
-                        "q": "Dois-je me connecter à TikTok ?",
-                        "a": "Non. Aucun mot de passe requis : collectez simplement les commentaires avec l'extension Chrome ou collez-les."
-                    },
-                    {
-                        "q": "Puis-je choisir des gagnants suppléants ?",
-                        "a": "Oui. Définissez le nombre de gagnants principaux et suppléants que vous souhaitez."
-                    },
-                    {
-                        "q": "Les commentaires multiples d'une même personne comptent-ils ?",
-                        "a": "Non. Avec l'option « compter chaque utilisateur une fois », chaque personne ne participe qu'une seule fois."
                     }
                 ]
             }
@@ -401,101 +335,6 @@
                     "Listing des participants...",
                     "Préparation des données..."
                 ]
-            },
-            "tiktok": {
-                "heroTitle": "TikTok",
-                "heroHighlight": "Tirage au sort commentaires",
-                "heroSubtitle": "Collez les commentaires et choisissez les gagnants. Sans connexion, sans mot de passe, entièrement gratuit.",
-                "step1Manual": "Coller les commentaires",
-                "step3Title": "Définir le nombre de gagnants",
-                "step3Subtitle": "Prêt",
-                "backToUrl": "← Retour aux commentaires",
-                "selecting": "Sélection…",
-                "winner": "Gagnant",
-                "backup": "Suppléant",
-                "pngDownload": "PNG",
-                "add": "Ajouter",
-                "moreRules": "Plus de règles",
-                "hideRules": "Masquer les règles",
-                "eligibleCta": "{count} personnes participeront au tirage",
-                "followHint": "Affiché comme badge après le tirage ; cela n'exclut personne du tirage.",
-                "previewImport": "Aperçu",
-                "importPeople": "Importer {count} personnes",
-                "featuresTitle": "Un tirage au sort TikTok équitable",
-                "howTitle": "Comment ça marche",
-                "steps": {
-                    "paste": "Coller",
-                    "load": "Commentaires",
-                    "rules": "Règles",
-                    "draw": "Tirage"
-                },
-                "trustBadges": [
-                    "Aucune connexion TikTok requise",
-                    "Entièrement gratuit",
-                    "Filtre un utilisateur",
-                    "Gagnant suppléant",
-                    "Sans abonnement"
-                ],
-                "features": [
-                    {
-                        "title": "Extension ou coller",
-                        "desc": "Collectez les commentaires avec l'extension Chrome, ou copiez-les et collez-les."
-                    },
-                    {
-                        "title": "Une personne, une fois",
-                        "desc": "Les commentaires en double d'un même compte sont supprimés."
-                    },
-                    {
-                        "title": "Mot / hashtag",
-                        "desc": "Seules les personnes ayant écrit #tirage participent au tirage."
-                    },
-                    {
-                        "title": "Gagnant suppléant",
-                        "desc": "Définissez un suppléant au cas où le gagnant principal serait injoignable."
-                    },
-                    {
-                        "title": "Exclure le propriétaire",
-                        "desc": "Le propriétaire de la vidéo peut être automatiquement exclu de la liste."
-                    },
-                    {
-                        "title": "Preuve du tirage",
-                        "desc": "Partagez le résultat avec la graine (seed) et l'horodatage."
-                    },
-                    {
-                        "title": "Carte PNG",
-                        "desc": "Téléchargez les gagnants sous forme d'image."
-                    },
-                    {
-                        "title": "Sans mot de passe",
-                        "desc": "Nous ne demandons jamais votre compte TikTok ni d'autorisation d'application."
-                    }
-                ],
-                "faq": [
-                    {
-                        "q": "Comment ajouter des commentaires ?",
-                        "a": "Collectez-les dans votre propre navigateur avec l'extension Chrome, ou copiez les commentaires de la vidéo et collez-les. Les deux sont gratuits."
-                    },
-                    {
-                        "q": "Le gagnant est-il vraiment aléatoire ?",
-                        "a": "Oui. Un mélange sécurisé donne à chaque personne éligible une chance égale. Vous pouvez le vérifier dans le panneau de preuve."
-                    },
-                    {
-                        "q": "L'obligation de suivre exclut-elle des personnes du tirage ?",
-                        "a": "Non. Le statut d'abonnement s'affiche comme un badge après le tirage. Les règles de mot-clé et de participation unique déterminent qui est éligible."
-                    }
-                ],
-                "toasts": {
-                    "added": "@{name} ajouté",
-                    "participantsAdded": "{count} participants ajoutés",
-                    "copied": "Résultats copiés",
-                    "cardDownloaded": "Carte du gagnant téléchargée",
-                    "noNewNames": "Aucun nouveau nom à ajouter"
-                },
-                "extensionBannerTitle": "Collectez gratuitement avec l'extension Chrome",
-                "extensionBannerBadge": "Gratuit",
-                "extensionBannerDesc": "Sans inscription, sans paiement — collectez les commentaires directement dans votre propre navigateur.",
-                "pasteDivider": "ou collez les commentaires manuellement",
-                "pastePlaceholderExample": "@nom_utilisateur : texte du commentaire\nnom_utilisateur,texte du commentaire"
             }
         },
         "keywordLabel": "Required keyword / hashtag in comment",
@@ -1382,15 +1221,15 @@
     },
     "about": {
         "meta": {
-            "title": "About Us | YulaSanta — YouTube, TikTok & Secret Santa",
-            "description": "YulaSanta: YouTube & TikTok comment giveaways, Secret Santa, name picker and free online tools."
+            "title": "About Us | YulaSanta — YouTube & Secret Santa",
+            "description": "YulaSanta: YouTube comment giveaways, Secret Santa, name picker and free online tools."
         },
         "title": "À propos",
-        "subtitle": "YulaSanta is a free platform for YouTube and TikTok comment giveaways, Secret Santa, name picking and fun online tools.",
+        "subtitle": "YulaSanta is a free platform for YouTube comment giveaways, Secret Santa, name picking and fun online tools.",
         "story": {
             "title": "Notre Histoire",
             "p1": "YulaSanta est née en 2024 pour simplifier l'organisation de concours.",
-            "p2": "Notre objectif est simple : aider les créateurs à organiser des tirages de commentaires YouTube et TikTok gratuits, sécurisés et sans mot de passe. Nous proposons aussi des outils simples comme le tirage de noms, les dés, pile ou face et un générateur de nombres.",
+            "p2": "Notre objectif est simple : aider les créateurs à organiser des tirages de commentaires YouTube gratuits, sécurisés et sans mot de passe. Nous proposons aussi des outils simples comme le tirage de noms, les dés, pile ou face et un générateur de nombres.",
             "p3": "Aujourd'hui, des milliers d'utilisateurs choisissent YulaSanta."
         },
         "whyUs": {

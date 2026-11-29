@@ -13,6 +13,7 @@ export const HISTORY_TOOLS = [
     "secret_santa",
     "raffle",
     "youtube",
+    // Retired tool: kept so draws saved before the removal still list and open.
     "tiktok",
     "tiktok_extension",
     "wheel",

@@ -32,7 +32,6 @@ export default async function HomeSeoSection({ locale }: Props) {
         description: t('title'),
         featureList: [
             'YouTube comment giveaway',
-            'TikTok comment giveaway',
             'Secret Santa',
             'Name picker',
             'Wheel of fortune',

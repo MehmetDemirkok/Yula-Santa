@@ -7,8 +7,8 @@ Full architecture notes live in `CLAUDE.md`; design tokens in `design.md` — re
 
 - `npm run dev` (localhost only; `-H 127.0.0.1` makes the locale rewrite loop with a 307) / `npm run dev:lan` (all interfaces; unset `ADMIN_DEV_BYPASS` first) / `npm run build` / `npm start`
 - `npm run lint` — eslint flat config. No standalone typecheck; `next build` type-checks.
-- `npm test` — `tsx --test tests/**/*.test.ts`, using Node's built-in `node:test` + `node:assert` (not Jest/Vitest). Only `lib/tiktok` is tested; the free tools have no tests.
-- Single file: `npx tsx --test tests/tiktok/tiktok-module.test.ts`
+- `npm test` — `tsx --test tests/**/*.test.ts`, using Node's built-in `node:test` + `node:assert` (not Jest/Vitest).
+- Single file: `npx tsx --test tests/secret-santa/secret-santa.test.ts`
 - `npm run i18n:check` — verifies every `messages/*.json` matches `tr.json`; exits 1 on mismatch. `--fix` is report-only (logs, never exits 1).
 - `npm run i18n:sync` alone **fails** (no locale arg). Use `npx tsx scripts/generate-translations.ts <locale|all> --sync` (needs `OPENAI_API_KEY`).
 - `npm run indexnow` — posts URLs to IndexNow (Bing/Yandex/Seznam/Naver). No arg = all sitemap URLs; `-- --secret-santa` or `-- --url <path>` to scope it; `-- --dry-run` prints the payload. Run **after** deploy: key file `public/<key>.txt` must be live. Does not affect Google (use sitemap + GSC there).
@@ -16,7 +16,6 @@ Full architecture notes live in `CLAUDE.md`; design tokens in `design.md` — re
 
 ## Gotchas
 
-- **Pre-existing test failures**: `tests/tiktok/tiktok-module.test.ts` has 2 failing tests about the participant cap (expected 500, actual 1000/501), so `npm test` exits non-zero on a clean checkout. Don't assume you broke it.
 - Locale routing: pages live under `app/[locale]/`. `tr` (default) has **no** URL prefix (`localePrefix: 'as-needed'`), others are `/en/...`. `middleware.ts` disables Accept-Language redirects. Build links with `lib/localePath.ts`, never hand-roll `/tr/...`.
 - i18n source of truth is `messages/tr.json`. Add keys there first, then run `i18n:check`.
 - Two i18n APIs coexist: new pages use next-intl `useTranslations()` directly; `lib/i18n/LanguageContext.tsx` is a legacy `useLanguage()` wrapper still used by `LanguageSelector`, `CookieConsent`, `RaffleBoard`, and the `result`/`raffle`/`youtube`/`tiktok` client pages. `lib/i18n/translations.ts` holds only locale constants/types, not strings.
@@ -26,11 +25,11 @@ Full architecture notes live in `CLAUDE.md`; design tokens in `design.md` — re
 - Turkish-slug → English path redirects are hardcoded in `next.config.ts`.
 - `components/Navbar.tsx` measures hidden copies of its desktop links and switches between full, compact (no icons) and hamburger layouts, because label widths vary by locale. Update the hidden copies when adding a link.
 
-## TikTok subsystem (free)
+## Retired TikTok giveaway
 
-- Client-safe barrel `lib/tiktok/index.ts` must stay free of Node/Neon imports; server-only code lives in `giveawayStore.ts`.
-- Comments arrive by manual paste (browser only) or the Chrome extension (`giveawayStore.ts`, Neon). The paid PayTR/credit flow was removed; do not reintroduce pricing copy.
-- Apply `lib/rateLimit.ts` (in-memory, per-instance; limits in its `MAX_REQUESTS` map) in new API routes, like existing `app/api/tiktok/*`.
+- The TikTok giveaway, its Chrome extension and the Apify follower check were removed in November 2026; don't bring them back without the owner's decision. `/tiktok/*` and `/tiktok-cekilis` redirect to `/raffle` (`next.config.ts`).
+- `/verify/[id]` still reads past extension results, read-only, via `lib/verify/archive.ts` (server-only). `tiktok`/`tiktok_extension` stay in analytics `TOOLS`, `HISTORY_TOOLS` and `PUBLIC_DRAW_TOOLS` for old data.
+- Apply `lib/rateLimit.ts` (in-memory, per-instance; limits in its `MAX_REQUESTS` map) in new API routes, like existing `app/api/youtube/*`.
 
 ## Secret Santa
 
@@ -48,9 +47,8 @@ Full architecture notes live in `CLAUDE.md`; design tokens in `design.md` — re
 
 - Auth (`auth.ts`): Auth.js v5, JWT sessions, Google plus e-mail + password. Password accounts are in `auth_users` (`lib/auth/userStore.ts`); their e-mails are unverified, so admin, analytics and Plaka identity key them by `accountId` (`lib/auth/accountKey.ts`) unless a Google user set the password at `/account` (`emailProven`). E-mail verification and password reset go through Resend (`lib/email/`, `lib/auth/accountEmails.ts`, `RESEND_API_KEY`); a proven address sets `emailProven` but never admin. `/account` (`components/auth/AccountClient.tsx`) has profile, password, saved draw history, Plaka report card, this-device draws, admin link and self-serve deletion (`DELETE /api/auth/account`). The session is read client-side (`SessionProvider` in `ClientLayout`); the navbar's `components/auth/AccountMenu.tsx` shows log in / avatar, `/login` and `/register` use `components/auth/AuthPanel.tsx`, and return paths pass through `safeRedirect` (`lib/auth/redirect.ts`).
 - Saved draw history (`lib/drawHistory/`): signed-in users press `SaveDrawButton` (`components/drawHistory/`) under a result to store it in `user_draws` (owner = SHA-256 of `accountKey`, no e-mail); `/account/draws` lists, opens, deletes them and can reopen a Secret Santa draw on the device. Guests are never saved: their button parks the result in localStorage (`yulasanta_pending_draw_v1`, 2 h) and `/account/draws` saves it after sign-in. API: `app/api/draws` (+ `[id]`), rate limits `draws-list`/`draws-save`/`draws-delete`; `cleanDrawRecord` in `lib/drawHistory/types.ts` validates every save; 200 draws per account; account deletion clears them. A new tool that should be saveable needs a `HISTORY_TOOLS` entry, a `tools.*` label in `drawHistory` and a `SaveDrawButton`.
-- Secrets live in `.env.local` (gitignored): Neon, Apify (follower check only), YouTube, Google OAuth. Never expose to client components.
+- Secrets live in `.env.local` (gitignored): Neon, YouTube, Google OAuth. Never expose to client components.
 - AdSense is gated behind `NEXT_PUBLIC_ADSENSE_CLIENT_ID` / `NEXT_PUBLIC_AD_SLOT_*` env vars (`components/ads/`, `lib/ads/config.ts`); sitemap/robots via `app/sitemap.ts` / `app/robots.ts`.
-- `extensions/yulasanta-tiktok-extension-*/` is a standalone vanilla-JS browser extension, not built by the Next app.
 
 ### Admin panel and analytics
 

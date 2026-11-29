@@ -2,16 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Gift, Youtube } from "lucide-react";
+import { Gift, Trophy, Youtube } from "lucide-react";
 import { shouldShowDrawStats, type PublicDrawStats } from "@/lib/analytics/publicStats";
-
-function TikTokIcon({ className }: { className?: string }) {
-    return (
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" className={className} fill="currentColor" aria-hidden>
-            <path d="M448 209.91a210.06 210.06 0 0 1-122.77-39.25V349.38A162.55 162.55 0 1 1 185 188.31V278.2a74.62 74.62 0 1 0 52.23 71.18V0l88 0a121.18 121.18 0 0 0 1.86 22.17h0A122.18 122.18 0 0 0 381 102.39a121.43 121.43 0 0 0 67 20.14z" />
-        </svg>
-    );
-}
 
 /**
  * Real draw counts from /api/stats/draws. Renders nothing until the data is
@@ -19,6 +11,7 @@ function TikTokIcon({ className }: { className?: string }) {
  */
 export default function DrawStats() {
     const t = useTranslations("home.stats");
+    const tFooter = useTranslations("footer");
     const locale = useLocale();
     const [stats, setStats] = useState<PublicDrawStats | null>(null);
 
@@ -40,8 +33,8 @@ export default function DrawStats() {
 
     const items = [
         { label: t("youtube"), value: stats.youtube, icon: Youtube, iconClass: "bg-red-600 text-white" },
-        { label: t("tiktok"), value: stats.tiktok, icon: TikTokIcon, iconClass: "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900" },
         { label: t("secretSanta"), value: stats.secretSanta, icon: Gift, iconClass: "bg-santa-red text-white" },
+        { label: tFooter("namePicker"), value: stats.raffle, icon: Trophy, iconClass: "bg-amber-500 text-white" },
     ];
 
     return (

@@ -29,7 +29,6 @@ export function Footer() {
 
     const giveaways = [
         { label: tHome("youtubeGiveaway"), href: "/youtube" },
-        { label: tHome("tiktokGiveaway"), href: "/tiktok" },
         { label: t("secretSanta"), href: "/secret-santa" },
         { label: t("namePicker"), href: "/raffle" },
     ];
@@ -58,7 +57,7 @@ export function Footer() {
                                 Yula<span className="text-santa-red">Santa</span>
                             </span>
                         </Link>
-                        <p className="mt-2 text-xs font-medium text-[var(--text-muted)]">YouTube · TikTok · Secret Santa</p>
+                        <p className="mt-2 text-xs font-medium text-[var(--text-muted)]">YouTube · Secret Santa</p>
                     </div>
 
                     <nav aria-label={tTools("title")}>

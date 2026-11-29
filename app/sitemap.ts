@@ -40,8 +40,6 @@ type Route = {
 const localeRoutes: Route[] = [
     { path: '', priority: 1.0, changeFrequency: 'weekly' as const },
     { path: '/youtube', priority: 0.95, changeFrequency: 'weekly' as const },
-    { path: '/tiktok', priority: 0.95, changeFrequency: 'weekly' as const },
-    { path: '/tiktok/extension', priority: 0.8, changeFrequency: 'weekly' as const },
     { path: '/raffle', priority: 0.95, changeFrequency: 'weekly' as const },
     { path: '/secret-santa', priority: 0.95, changeFrequency: 'weekly' as const },
     { path: '/secret-santa/classroom', priority: 0.85, changeFrequency: 'weekly' as const },

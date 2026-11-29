@@ -54,7 +54,6 @@ const RAFFLE_COPY_BY_KIND: Record<
             related: [
                 { path: '/tools/wheel-of-fortune', label: 'Çarkıfelek kullan' },
                 { path: '/youtube', label: 'YouTube yorum çekilişi' },
-                { path: '/tiktok', label: 'TikTok yorum çekilişi' },
                 { path: '/secret-santa', label: 'Yılbaşı çekilişi yap' },
             ],
         },
@@ -89,7 +88,6 @@ const RAFFLE_COPY_BY_KIND: Record<
             related: [
                 { path: '/tools/wheel-of-fortune', label: 'Spin the wheel' },
                 { path: '/youtube', label: 'YouTube comment giveaway' },
-                { path: '/tiktok', label: 'TikTok comment giveaway' },
                 { path: '/secret-santa', label: 'Run Secret Santa' },
             ],
         },

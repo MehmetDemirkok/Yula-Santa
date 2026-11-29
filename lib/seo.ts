@@ -29,7 +29,7 @@ export const OG_LOCALES: Record<string, string> = {
 
 interface SEOProps {
     locale: string;
-    path: string; // e.g., '', '/youtube', '/tiktok'
+    path: string; // e.g., '', '/youtube', '/raffle'
     translationKey?: string; // Key in messages.json (e.g., 'giveaway.meta.youtube')
     titleOverride?: string;
     descriptionOverride?: string;
@@ -74,12 +74,12 @@ export async function getSEOMetadata({
         }
 
         title = current?.title || messages.meta?.title || 'YulaSanta';
-        description = current?.description || messages.meta?.description || 'YouTube & TikTok comment giveaways, Secret Santa and free tools';
+        description = current?.description || messages.meta?.description || 'YouTube comment giveaways, Secret Santa and free tools';
         keywords = current?.keywords || messages.meta?.keywords || [];
     } else {
         // Fallback to meta global
         title = messages.meta?.title || 'YulaSanta';
-        description = messages.meta?.description || 'YouTube & TikTok comment giveaways, Secret Santa and free tools';
+        description = messages.meta?.description || 'YouTube comment giveaways, Secret Santa and free tools';
         keywords = messages.meta?.keywords || [];
     }
 

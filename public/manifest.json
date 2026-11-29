@@ -1,7 +1,7 @@
 {
-  "name": "YulaSanta — YouTube, TikTok & Gizli Çekiliş",
+  "name": "YulaSanta — YouTube & Gizli Çekiliş",
   "short_name": "YulaSanta",
-  "description": "YouTube ve TikTok yorum çekilişi, gizli çekiliş, isim çekilişi, zar, yazı tura, çarkıfelek ve daha fazla ücretsiz araç.",
+  "description": "YouTube yorum çekilişi, gizli çekiliş, isim çekilişi, zar, yazı tura, çarkıfelek ve daha fazla ücretsiz araç.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -60,13 +60,6 @@
       "short_name": "YouTube",
       "description": "YouTube yorum çekilişi yap",
       "url": "/youtube",
-      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
-    },
-    {
-      "name": "TikTok Çekiliş",
-      "short_name": "TikTok",
-      "description": "TikTok yorum çekilişi yap",
-      "url": "/tiktok",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     },
     {

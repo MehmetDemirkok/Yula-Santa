@@ -24,6 +24,7 @@ export const PUBLIC_DRAW_TOOLS: readonly ToolName[] = [
     "secret_santa",
     "raffle",
     "youtube",
+    // The TikTok giveaway is retired; its past draws still count in the total.
     "tiktok",
     "tiktok_extension",
     "wheel",
@@ -36,22 +37,22 @@ export type PublicDrawStats = {
     total: number;
     today: number;
     youtube: number;
-    tiktok: number;
     secretSanta: number;
+    raffle: number;
 };
 
 export type DrawCountRow = { tool: string; day: string; draws: number };
 
 export function summarizeDrawStats(rows: DrawCountRow[], today: string, since = PUBLIC_STATS_START): PublicDrawStats {
-    const stats: PublicDrawStats = { since, total: 0, today: 0, youtube: 0, tiktok: 0, secretSanta: 0 };
+    const stats: PublicDrawStats = { since, total: 0, today: 0, youtube: 0, secretSanta: 0, raffle: 0 };
     for (const row of rows) {
         if (row.day < since || !(PUBLIC_DRAW_TOOLS as readonly string[]).includes(row.tool)) continue;
         const draws = Math.max(Math.floor(Number(row.draws) || 0), 0);
         stats.total += draws;
         if (row.day === today) stats.today += draws;
         if (row.tool === "youtube") stats.youtube += draws;
-        else if (row.tool === "tiktok" || row.tool === "tiktok_extension") stats.tiktok += draws;
         else if (row.tool === "secret_santa") stats.secretSanta += draws;
+        else if (row.tool === "raffle") stats.raffle += draws;
     }
     return stats;
 }

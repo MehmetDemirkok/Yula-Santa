@@ -33,8 +33,13 @@ const nextConfig: NextConfig = {
       { source: `/${locale}/online-kura`, destination: '/:locale/raffle', permanent: true },
       { source: '/youtube-cekilis', destination: '/youtube', permanent: true },
       { source: `/${locale}/youtube-cekilis`, destination: '/:locale/youtube', permanent: true },
-      { source: '/tiktok-cekilis', destination: '/tiktok', permanent: true },
-      { source: `/${locale}/tiktok-cekilis`, destination: '/:locale/tiktok', permanent: true },
+      // The TikTok giveaway was retired; its URLs go to the name picker, where pasted usernames still work.
+      { source: '/tiktok-cekilis', destination: '/raffle', permanent: true },
+      { source: `/${locale}/tiktok-cekilis`, destination: '/:locale/raffle', permanent: true },
+      { source: '/tiktok/:path*', destination: '/raffle', permanent: true },
+      { source: `/${locale}/tiktok/:path*`, destination: '/:locale/raffle', permanent: true },
+      { source: '/extension-privacy', destination: '/privacy', permanent: true },
+      { source: `/${locale}/extension-privacy`, destination: '/:locale/privacy', permanent: true },
       { source: '/yilbasi-cekilisi', destination: '/secret-santa', permanent: true },
       { source: `/${locale}/yilbasi-cekilisi`, destination: '/:locale/secret-santa', permanent: true },
       { source: '/sinif-yilbasi-cekilisi', destination: '/secret-santa/classroom', permanent: true },
@@ -68,14 +73,6 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: '**.ggpht.com',
-      },
-      {
-        protocol: 'https',
-        hostname: '**.tiktokcdn.com',
-      },
-      {
-        protocol: 'https',
-        hostname: '**.tiktokcdn-us.com',
       },
     ],
   },

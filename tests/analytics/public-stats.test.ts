@@ -20,7 +20,7 @@ test("summarizeDrawStats groups tools and counts today", () => {
         ],
         "2026-11-18",
     );
-    assert.deepEqual(stats, { since: PUBLIC_STATS_START, total: 22, today: 11, youtube: 6, tiktok: 4, secretSanta: 5 });
+    assert.deepEqual(stats, { since: PUBLIC_STATS_START, total: 22, today: 11, youtube: 6, secretSanta: 5, raffle: 7 });
 });
 
 test("summarizeDrawStats ignores dice-like tools, old days and bad numbers", () => {
