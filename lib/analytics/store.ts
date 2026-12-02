@@ -348,6 +348,9 @@ function describeEvent(row: Record<string, unknown>): { title: string; detail: s
         santa_link_invalid: "Kişisel Santa linki açılamadı",
         santa_links_all_sent: "Tüm Santa linkleri gönderildi",
         draw_saved: "Çekiliş geçmişe kaydedildi",
+        feedback_shown: "Geri bildirim sorusu gösterildi",
+        feedback_answered: "Geri bildirim cevaplandı",
+        feedback_skipped: "Geri bildirim atlandı",
     };
     const action = actions[name];
     if (action) return { title: action, detail: toolLabel ?? String(row.path) };
@@ -359,7 +362,7 @@ function describeEvent(row: Record<string, unknown>): { title: string; detail: s
     return { title: toolLabel ?? "Çekiliş", detail: parts.join(", ") || "Tamamlandı" };
 }
 
-export async function getAdminData(key: RangeKey, now = new Date()): Promise<Omit<AdminData, "members">> {
+export async function getAdminData(key: RangeKey, now = new Date()): Promise<Omit<AdminData, "members" | "feedback">> {
     await ensureSchema();
     const db = getSql();
     const env = analyticsEnv();

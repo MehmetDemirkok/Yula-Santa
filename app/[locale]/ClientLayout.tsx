@@ -24,6 +24,7 @@ import { Navbar } from "@/components/Navbar";
 import { ThemeProvider } from "@/lib/ThemeContext";
 import { ToastProvider } from "@/lib/ToastContext";
 import { ToastContainer } from "@/components/ToastContainer";
+import { SuggestionHost } from "@/components/feedback/SuggestionHost";
 import { AdWrapper, BannerAd, AdvertiseHere } from "@/components/ads";
 import { AD_SLOTS, ADS_ENABLED } from "@/lib/ads/config";
 import { usePathname } from "@/i18n/navigation";
@@ -98,6 +99,7 @@ export function ClientLayout({ children }: ClientLayoutProps) {
 
             {/* Toast Notifications */}
             <ToastContainer />
+            <SuggestionHost />
         </ToastProvider>
         </ThemeProvider>
         </SessionProvider>

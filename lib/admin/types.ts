@@ -98,6 +98,8 @@ export type AdminData = {
     access: AccessRow[];
     /** null when the member query failed; the rest of the panel still loads. */
     members: MembersData | null;
+    /** null when the feedback query failed. */
+    feedback: import("@/lib/feedback/store").FeedbackData | null;
 };
 
 /** One member (one sign-in method) in the admin member list. Dates are ISO strings. */

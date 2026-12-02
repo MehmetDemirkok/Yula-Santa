@@ -1212,7 +1212,8 @@
         "raffleTools": "Raffle Tools",
         "socialGiveaways": "Social Media Giveaways",
         "secretSanta": "Secret Santa",
-        "namePicker": "Name Picker"
+        "namePicker": "Name Picker",
+        "sendSuggestion": "Send a suggestion"
     },
     "privacy": {
         "title": "Privacy Policy",
@@ -1722,6 +1723,80 @@
             "wheel": "Wheel of fortune",
             "team_generator": "Team generator",
             "short_straw": "Short straw"
+        }
+    },
+    "feedback": {
+        "badge": "Your result is ready!",
+        "subtitle": "One quick question first. Tap an answer and the result opens.",
+        "skip": "Skip, show the result",
+        "anonymous": "Anonymous · helps us keep YulaSanta free",
+        "otherPlaceholder": "Tell us briefly… What's missing?",
+        "noNames": "Please don't type participant names.",
+        "sendAndReveal": "Send and show the result",
+        "back": "Back",
+        "thanks": "Thank you! We got your answer 💛",
+        "questions": {
+            "use_case": {
+                "title": "What was this draw for?",
+                "options": {
+                    "instagram": "Instagram giveaway",
+                    "youtube": "YouTube giveaway",
+                    "school": "School / class",
+                    "office": "Workplace",
+                    "friends": "Friends / family",
+                    "other": "Something else"
+                }
+            },
+            "source": {
+                "title": "How did you find us?",
+                "options": {
+                    "google": "Google",
+                    "ai": "ChatGPT / AI",
+                    "social": "Social media",
+                    "friend": "A friend",
+                    "whatsapp": "WhatsApp link",
+                    "other": "Somewhere else"
+                }
+            },
+            "next_feature": {
+                "title": "Which feature should come next?",
+                "options": {
+                    "instagram_comments": "Instagram comment picker",
+                    "branding": "Add my own logo",
+                    "entry_form": "Entry form",
+                    "live_screen": "Live stream screen",
+                    "mobile_app": "Mobile app",
+                    "other": "I have another idea"
+                }
+            },
+            "pricing": {
+                "title": "What if there were an ad-free version with extras?",
+                "options": {
+                    "free_ads": "Keep it free, ads are fine",
+                    "small_monthly": "I'd pay a small monthly fee",
+                    "per_draw": "I'd pay per draw",
+                    "business": "I'd want it for business, with invoice",
+                    "other": "Something else"
+                }
+            },
+            "recommend": {
+                "title": "Would you recommend YulaSanta to a friend?",
+                "options": {
+                    "love": "Definitely!",
+                    "like": "Probably",
+                    "meh": "Not sure",
+                    "dislike": "Probably not",
+                    "other": "I want to say something"
+                }
+            }
+        },
+        "suggestion": {
+            "title": "Got a suggestion or a request?",
+            "subtitle": "What's missing, and what could we do better? We read every message.",
+            "placeholder": "Share your idea…",
+            "send": "Send",
+            "close": "Close",
+            "error": "Couldn't send it. Could you try again in a moment?"
         }
     }
 }

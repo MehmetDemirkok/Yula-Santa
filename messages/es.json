@@ -1212,7 +1212,8 @@
         "raffleTools": "Herramientas de Sorteo",
         "socialGiveaways": "Sorteos en Redes Sociales",
         "secretSanta": "Amigo Invisible",
-        "namePicker": "Selector de Nombres"
+        "namePicker": "Selector de Nombres",
+        "sendSuggestion": "Enviar una sugerencia"
     },
     "privacy": {
         "title": "Privacidad",
@@ -1722,6 +1723,80 @@
             "wheel": "Ruleta de la suerte",
             "team_generator": "Generador de equipos",
             "short_straw": "Pajita corta"
+        }
+    },
+    "feedback": {
+        "badge": "¡Tu resultado está listo!",
+        "subtitle": "Antes, una pregunta rápida. Toca una respuesta y se abre el resultado.",
+        "skip": "Saltar, ver el resultado",
+        "anonymous": "Anónimo · nos ayuda a mantener YulaSanta gratis",
+        "otherPlaceholder": "Cuéntanos brevemente… ¿Qué falta?",
+        "noNames": "Por favor, no escribas nombres de participantes.",
+        "sendAndReveal": "Enviar y ver el resultado",
+        "back": "Atrás",
+        "thanks": "¡Gracias! Recibimos tu respuesta 💛",
+        "questions": {
+            "use_case": {
+                "title": "¿Para qué fue este sorteo?",
+                "options": {
+                    "instagram": "Sorteo de Instagram",
+                    "youtube": "Sorteo de YouTube",
+                    "school": "Escuela / clase",
+                    "office": "Trabajo",
+                    "friends": "Amigos / familia",
+                    "other": "Otra cosa"
+                }
+            },
+            "source": {
+                "title": "¿Cómo nos encontraste?",
+                "options": {
+                    "google": "Google",
+                    "ai": "ChatGPT / IA",
+                    "social": "Redes sociales",
+                    "friend": "Un amigo",
+                    "whatsapp": "Enlace de WhatsApp",
+                    "other": "En otro sitio"
+                }
+            },
+            "next_feature": {
+                "title": "¿Qué función debería llegar ahora?",
+                "options": {
+                    "instagram_comments": "Sorteo de comentarios de Instagram",
+                    "branding": "Añadir mi logo",
+                    "entry_form": "Formulario de participación",
+                    "live_screen": "Pantalla para directos",
+                    "mobile_app": "App móvil",
+                    "other": "Tengo otra idea"
+                }
+            },
+            "pricing": {
+                "title": "¿Y si hubiera una versión sin anuncios con extras?",
+                "options": {
+                    "free_ads": "Que siga gratis, los anuncios están bien",
+                    "small_monthly": "Pagaría una pequeña cuota mensual",
+                    "per_draw": "Pagaría por sorteo",
+                    "business": "Para empresa, con factura",
+                    "other": "Otra cosa"
+                }
+            },
+            "recommend": {
+                "title": "¿Recomendarías YulaSanta a un amigo?",
+                "options": {
+                    "love": "¡Claro que sí!",
+                    "like": "Probablemente",
+                    "meh": "No estoy seguro",
+                    "dislike": "Probablemente no",
+                    "other": "Quiero decir algo"
+                }
+            }
+        },
+        "suggestion": {
+            "title": "¿Tienes una sugerencia o petición?",
+            "subtitle": "¿Qué falta y qué podemos mejorar? Leemos todos los mensajes.",
+            "placeholder": "Escribe tu idea…",
+            "send": "Enviar",
+            "close": "Cerrar",
+            "error": "No se pudo enviar. ¿Lo intentas de nuevo en un momento?"
         }
     }
 }

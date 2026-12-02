@@ -8,6 +8,7 @@ import { localePath } from "@/lib/localePath";
 import { isNewYearThemeActive } from "@/components/NewYearTheme/config";
 import { usePathname } from "@/i18n/navigation";
 import { openConsentSettings } from "@/lib/analytics/client";
+import { openSuggestionForm } from "@/lib/feedback/client";
 
 export function Footer() {
     const t = useTranslations("footer");
@@ -96,6 +97,11 @@ export function Footer() {
                                     </Link>
                                 </li>
                             ))}
+                            <li>
+                                <button type="button" onClick={openSuggestionForm} className={columnLink}>
+                                    {t("sendSuggestion")}
+                                </button>
+                            </li>
                             <li>
                                 {/* Changing or withdrawing consent must be as easy as giving it. */}
                                 <button type="button" onClick={openConsentSettings} className={columnLink}>

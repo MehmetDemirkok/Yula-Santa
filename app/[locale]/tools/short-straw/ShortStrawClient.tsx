@@ -24,6 +24,7 @@ import { Input } from "@/components/ui/Input";
 import { Modal } from "@/components/ui/Modal";
 import { cn } from "@/lib/utils";
 import { SaveDrawButton } from "@/components/drawHistory/SaveDrawButton";
+import { useDrawFeedback } from "@/components/feedback/useDrawFeedback";
 
 type Phase = "ready" | "shuffling" | "revealed";
 
@@ -135,6 +136,7 @@ function ConcealCuff({ open }: { open: boolean }) {
 
 export default function ShortStrawPage() {
   const t = useTranslations("tools.shortStrawContent");
+  const feedback = useDrawFeedback("short_straw");
 
   const [participants, setParticipants] = useState<string[]>([]);
   const [newName, setNewName] = useState("");
@@ -260,14 +262,17 @@ export default function ShortStrawPage() {
       if (count > 12) {
         clearInterval(interval);
         const finalLoser = participants[secureRandomInt(participants.length)];
-        setLoser(finalLoser);
-        setStraws(buildReveal(participants, finalLoser));
-        setPhase("revealed");
-        setDrawnAt(new Date().toISOString());
-        setHistory((prev) => [finalLoser, ...prev].slice(0, 12));
         trackDraw("short_straw", { participants: participants.length, winners: 1 });
-        burstSparks();
-        if (typeof navigator !== "undefined" && navigator.vibrate) navigator.vibrate([12, 30, 12]);
+        // The result is fixed above; the feedback question may only delay showing it.
+        feedback.run(() => {
+          setLoser(finalLoser);
+          setStraws(buildReveal(participants, finalLoser));
+          setPhase("revealed");
+          setDrawnAt(new Date().toISOString());
+          setHistory((prev) => [finalLoser, ...prev].slice(0, 12));
+          burstSparks();
+          if (typeof navigator !== "undefined" && navigator.vibrate) navigator.vibrate([12, 30, 12]);
+        });
       }
     }, 120);
   };
@@ -321,6 +326,7 @@ export default function ShortStrawPage() {
 
   return (
     <div className="ys-page-shell relative overflow-hidden px-4 py-6 sm:py-9 transition-colors duration-300">
+      {feedback.element}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="absolute -top-28 right-[-8%] h-[400px] w-[400px] rounded-full bg-santa-red/12 blur-3xl" />
         <div className="absolute bottom-[-18%] left-[-12%] h-[440px] w-[440px] rounded-full bg-rose-300/15 blur-3xl dark:bg-rose-900/10" />

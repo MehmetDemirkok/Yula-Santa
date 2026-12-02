@@ -1212,7 +1212,8 @@
         "raffleTools": "Outils de Tirage",
         "socialGiveaways": "Concours sur les Réseaux Sociaux",
         "secretSanta": "Père Noël Secret",
-        "namePicker": "Tirage au Sort"
+        "namePicker": "Tirage au Sort",
+        "sendSuggestion": "Envoyer une suggestion"
     },
     "privacy": {
         "title": "Confidentialité",
@@ -1722,6 +1723,80 @@
             "wheel": "Roue de la fortune",
             "team_generator": "Générateur d'équipes",
             "short_straw": "Courte paille"
+        }
+    },
+    "feedback": {
+        "badge": "Votre résultat est prêt !",
+        "subtitle": "Une petite question d'abord. Touchez une réponse et le résultat s'affiche.",
+        "skip": "Passer, voir le résultat",
+        "anonymous": "Anonyme · nous aide à garder YulaSanta gratuit",
+        "otherPlaceholder": "Dites-le en quelques mots… Que manque-t-il ?",
+        "noNames": "Merci de ne pas écrire de noms de participants.",
+        "sendAndReveal": "Envoyer et voir le résultat",
+        "back": "Retour",
+        "thanks": "Merci ! Votre réponse est bien arrivée 💛",
+        "questions": {
+            "use_case": {
+                "title": "Ce tirage, c'était pour quoi ?",
+                "options": {
+                    "instagram": "Concours Instagram",
+                    "youtube": "Concours YouTube",
+                    "school": "École / classe",
+                    "office": "Travail",
+                    "friends": "Amis / famille",
+                    "other": "Autre chose"
+                }
+            },
+            "source": {
+                "title": "Comment nous avez-vous trouvés ?",
+                "options": {
+                    "google": "Google",
+                    "ai": "ChatGPT / IA",
+                    "social": "Réseaux sociaux",
+                    "friend": "Un ami",
+                    "whatsapp": "Lien WhatsApp",
+                    "other": "Ailleurs"
+                }
+            },
+            "next_feature": {
+                "title": "Quelle fonction ajouter ensuite ?",
+                "options": {
+                    "instagram_comments": "Tirage de commentaires Instagram",
+                    "branding": "Ajouter mon logo",
+                    "entry_form": "Formulaire d'inscription",
+                    "live_screen": "Écran pour live",
+                    "mobile_app": "Application mobile",
+                    "other": "J'ai une autre idée"
+                }
+            },
+            "pricing": {
+                "title": "Et s'il existait une version sans pub avec des extras ?",
+                "options": {
+                    "free_ads": "Gardez-le gratuit, la pub me va",
+                    "small_monthly": "Je paierais un petit abonnement",
+                    "per_draw": "Je paierais par tirage",
+                    "business": "Pour une entreprise, avec facture",
+                    "other": "Autre chose"
+                }
+            },
+            "recommend": {
+                "title": "Recommanderiez-vous YulaSanta à un ami ?",
+                "options": {
+                    "love": "Absolument !",
+                    "like": "Probablement",
+                    "meh": "Je ne sais pas",
+                    "dislike": "Probablement pas",
+                    "other": "J'ai quelque chose à dire"
+                }
+            }
+        },
+        "suggestion": {
+            "title": "Une suggestion ou une demande ?",
+            "subtitle": "Que manque-t-il, que pouvons-nous améliorer ? Nous lisons chaque message.",
+            "placeholder": "Votre idée…",
+            "send": "Envoyer",
+            "close": "Fermer",
+            "error": "Échec de l'envoi. Réessayez dans un instant ?"
         }
     }
 }

@@ -24,6 +24,10 @@ export const EVENT_NAMES = [
     "santa_links_all_sent",
     // A signed-in user saved a result to their draw history. Tool only, never the result.
     "draw_saved",
+    // The feedback question before a result: shown, answered or skipped. Never the answer itself.
+    "feedback_shown",
+    "feedback_answered",
+    "feedback_skipped",
 ] as const;
 export type EventName = (typeof EVENT_NAMES)[number];
 

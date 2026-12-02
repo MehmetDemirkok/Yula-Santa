@@ -1213,7 +1213,8 @@
         "raffleTools": "Çekiliş Araçları",
         "socialGiveaways": "Sosyal Medya Çekilişleri",
         "secretSanta": "Yılbaşı Çekilişi",
-        "namePicker": "İsim Çekilişi"
+        "namePicker": "İsim Çekilişi",
+        "sendSuggestion": "Öneri / istek gönder"
     },
     "privacy": {
         "title": "Gizlilik Koşulları",
@@ -1723,6 +1724,80 @@
             "wheel": "Çarkıfelek",
             "team_generator": "Takım oluşturucu",
             "short_straw": "Kısa çöp"
+        }
+    },
+    "feedback": {
+        "badge": "Sonuç hazır!",
+        "subtitle": "Açmadan önce tek bir soru. Seçtiğin an sonuç açılır.",
+        "skip": "Atla, sonucu göster",
+        "anonymous": "Anonim · YulaSanta'yı ücretsiz geliştirmemize yardım eder",
+        "otherPlaceholder": "Kısaca yaz… Ne eksik, ne olsun?",
+        "noNames": "Lütfen katılımcı ismi yazma.",
+        "sendAndReveal": "Gönder ve sonucu göster",
+        "back": "Geri",
+        "thanks": "Teşekkürler! Cevabın bize ulaştı 💛",
+        "questions": {
+            "use_case": {
+                "title": "Bu çekilişi ne için yaptın?",
+                "options": {
+                    "instagram": "Instagram çekilişi",
+                    "youtube": "YouTube çekilişi",
+                    "school": "Okul / sınıf",
+                    "office": "İş yeri",
+                    "friends": "Arkadaş / aile",
+                    "other": "Başka bir şey"
+                }
+            },
+            "source": {
+                "title": "Bizi nereden buldun?",
+                "options": {
+                    "google": "Google",
+                    "ai": "ChatGPT / yapay zekâ",
+                    "social": "Sosyal medya",
+                    "friend": "Bir arkadaş",
+                    "whatsapp": "WhatsApp linki",
+                    "other": "Başka yerden"
+                }
+            },
+            "next_feature": {
+                "title": "Sırada hangi özellik olsun?",
+                "options": {
+                    "instagram_comments": "Instagram yorum çekilişi",
+                    "branding": "Kendi logomu ekleme",
+                    "entry_form": "Katılım formu",
+                    "live_screen": "Canlı yayın ekranı",
+                    "mobile_app": "Mobil uygulama",
+                    "other": "Başka bir fikrim var"
+                }
+            },
+            "pricing": {
+                "title": "Reklamsız, ek özellikli bir sürüm olsa?",
+                "options": {
+                    "free_ads": "Ücretsiz kalsın, reklam olabilir",
+                    "small_monthly": "Küçük bir aylık ücret öderdim",
+                    "per_draw": "Çekiliş başına öderdim",
+                    "business": "Kurumsal / faturalı isterim",
+                    "other": "Başka bir düşüncem var"
+                }
+            },
+            "recommend": {
+                "title": "YulaSanta'yı bir arkadaşına önerir misin?",
+                "options": {
+                    "love": "Kesinlikle!",
+                    "like": "Büyük ihtimalle",
+                    "meh": "Kararsızım",
+                    "dislike": "Pek sanmam",
+                    "other": "Bir şey söylemek istiyorum"
+                }
+            }
+        },
+        "suggestion": {
+            "title": "Öneri ya da isteğin mi var?",
+            "subtitle": "Hangi özellik eksik, neyi daha iyi yapabiliriz? Her mesajı okuyoruz.",
+            "placeholder": "Fikrini yaz…",
+            "send": "Gönder",
+            "close": "Kapat",
+            "error": "Gönderilemedi, birazdan tekrar dener misin?"
         }
     }
 }

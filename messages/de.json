@@ -1212,7 +1212,8 @@
         "raffleTools": "Verlosungs-Tools",
         "socialGiveaways": "Social-Media-Gewinnspiele",
         "secretSanta": "Wichteln",
-        "namePicker": "Namensauswahl"
+        "namePicker": "Namensauswahl",
+        "sendSuggestion": "Vorschlag senden"
     },
     "privacy": {
         "title": "Datenschutz",
@@ -1722,6 +1723,80 @@
             "wheel": "Glücksrad",
             "team_generator": "Team-Generator",
             "short_straw": "Kürzerer Halm"
+        }
+    },
+    "feedback": {
+        "badge": "Dein Ergebnis ist da!",
+        "subtitle": "Vorher nur eine kurze Frage. Antwort antippen und das Ergebnis öffnet sich.",
+        "skip": "Überspringen, Ergebnis zeigen",
+        "anonymous": "Anonym · hilft uns, YulaSanta kostenlos zu halten",
+        "otherPlaceholder": "Kurz schreiben… Was fehlt?",
+        "noNames": "Bitte keine Teilnehmernamen eingeben.",
+        "sendAndReveal": "Senden und Ergebnis zeigen",
+        "back": "Zurück",
+        "thanks": "Danke! Deine Antwort ist angekommen 💛",
+        "questions": {
+            "use_case": {
+                "title": "Wofür war diese Auslosung?",
+                "options": {
+                    "instagram": "Instagram-Gewinnspiel",
+                    "youtube": "YouTube-Gewinnspiel",
+                    "school": "Schule / Klasse",
+                    "office": "Arbeitsplatz",
+                    "friends": "Freunde / Familie",
+                    "other": "Etwas anderes"
+                }
+            },
+            "source": {
+                "title": "Wie hast du uns gefunden?",
+                "options": {
+                    "google": "Google",
+                    "ai": "ChatGPT / KI",
+                    "social": "Soziale Medien",
+                    "friend": "Ein Freund",
+                    "whatsapp": "WhatsApp-Link",
+                    "other": "Woanders"
+                }
+            },
+            "next_feature": {
+                "title": "Welche Funktion soll als Nächstes kommen?",
+                "options": {
+                    "instagram_comments": "Instagram-Kommentar-Auslosung",
+                    "branding": "Eigenes Logo einfügen",
+                    "entry_form": "Teilnahmeformular",
+                    "live_screen": "Livestream-Ansicht",
+                    "mobile_app": "Mobile App",
+                    "other": "Ich habe eine andere Idee"
+                }
+            },
+            "pricing": {
+                "title": "Und wenn es eine werbefreie Version mit Extras gäbe?",
+                "options": {
+                    "free_ads": "Kostenlos lassen, Werbung ist okay",
+                    "small_monthly": "Kleine Monatsgebühr wäre okay",
+                    "per_draw": "Ich würde pro Auslosung zahlen",
+                    "business": "Für Firmen, mit Rechnung",
+                    "other": "Etwas anderes"
+                }
+            },
+            "recommend": {
+                "title": "Würdest du YulaSanta weiterempfehlen?",
+                "options": {
+                    "love": "Auf jeden Fall!",
+                    "like": "Wahrscheinlich",
+                    "meh": "Unsicher",
+                    "dislike": "Eher nicht",
+                    "other": "Ich möchte etwas sagen"
+                }
+            }
+        },
+        "suggestion": {
+            "title": "Hast du einen Vorschlag oder Wunsch?",
+            "subtitle": "Was fehlt, was können wir besser machen? Wir lesen jede Nachricht.",
+            "placeholder": "Deine Idee…",
+            "send": "Senden",
+            "close": "Schließen",
+            "error": "Senden fehlgeschlagen. Bitte gleich noch einmal versuchen."
         }
     }
 }
