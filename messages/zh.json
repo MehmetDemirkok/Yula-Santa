@@ -1211,7 +1211,8 @@
         "raffleTools": "抽奖工具",
         "socialGiveaways": "社交媒体抽奖",
         "secretSanta": "神秘圣诞老人",
-        "namePicker": "姓名抽取"
+        "namePicker": "姓名抽取",
+        "sendSuggestion": "发送建议"
     },
     "privacy": {
         "title": "隐私政策",
@@ -1721,6 +1722,80 @@
             "wheel": "幸运转盘",
             "team_generator": "分组工具",
             "short_straw": "抽短签"
+        }
+    },
+    "feedback": {
+        "badge": "结果已出炉！",
+        "subtitle": "打开前先问一个小问题。选一个答案，结果就会显示。",
+        "skip": "跳过，查看结果",
+        "anonymous": "匿名 · 帮助我们让 YulaSanta 保持免费",
+        "otherPlaceholder": "简单写几句…还缺什么？",
+        "noNames": "请不要填写参与者姓名。",
+        "sendAndReveal": "发送并查看结果",
+        "back": "返回",
+        "thanks": "谢谢！我们已收到你的回答 💛",
+        "questions": {
+            "use_case": {
+                "title": "这次抽奖是做什么用的？",
+                "options": {
+                    "instagram": "Instagram 抽奖",
+                    "youtube": "YouTube 抽奖",
+                    "school": "学校 / 班级",
+                    "office": "工作单位",
+                    "friends": "朋友 / 家人",
+                    "other": "其他"
+                }
+            },
+            "source": {
+                "title": "你是怎么找到我们的？",
+                "options": {
+                    "google": "Google",
+                    "ai": "ChatGPT / AI",
+                    "social": "社交媒体",
+                    "friend": "朋友推荐",
+                    "whatsapp": "WhatsApp 链接",
+                    "other": "其他途径"
+                }
+            },
+            "next_feature": {
+                "title": "接下来最想要哪个功能？",
+                "options": {
+                    "instagram_comments": "Instagram 评论抽奖",
+                    "branding": "添加我的 logo",
+                    "entry_form": "报名表单",
+                    "live_screen": "直播大屏模式",
+                    "mobile_app": "手机应用",
+                    "other": "我有别的想法"
+                }
+            },
+            "pricing": {
+                "title": "如果有无广告、带额外功能的版本？",
+                "options": {
+                    "free_ads": "保持免费，有广告没关系",
+                    "small_monthly": "愿意付少量月费",
+                    "per_draw": "愿意按次付费",
+                    "business": "企业使用，需要发票",
+                    "other": "其他"
+                }
+            },
+            "recommend": {
+                "title": "你会把 YulaSanta 推荐给朋友吗？",
+                "options": {
+                    "love": "一定会！",
+                    "like": "可能会",
+                    "meh": "不确定",
+                    "dislike": "可能不会",
+                    "other": "我想说点什么"
+                }
+            }
+        },
+        "suggestion": {
+            "title": "有建议或需求吗？",
+            "subtitle": "缺什么功能、哪里可以做得更好？每条消息我们都会看。",
+            "placeholder": "写下你的想法…",
+            "send": "发送",
+            "close": "关闭",
+            "error": "发送失败，请稍后再试。"
         }
     }
 }

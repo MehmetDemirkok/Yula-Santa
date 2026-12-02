@@ -24,6 +24,7 @@ import { LIMITS, type SantaEvent } from "@/lib/secretSanta/link";
 import { loadMode, loadParticipants, loadSetup, saveDraw, saveMode, saveParticipants, saveSetup } from "@/lib/secretSanta/storage";
 import { SantaOptions } from "@/components/secretSanta/SantaOptions";
 import { SantaSocialProof } from "@/components/secretSanta/SantaSocialProof";
+import { useDrawFeedback } from "@/components/feedback/useDrawFeedback";
 import { SECRET_SANTA_H1, SECRET_SANTA_HOW_LINK, SECRET_SANTA_SUBTITLE } from "@/lib/pageSeoCopy";
 
 const AVATAR_TONES = [
@@ -57,6 +58,7 @@ type Notice = { kind: "error" | "info"; text: string } | null;
 
 export default function Home() {
     const router = useRouter();
+    const feedback = useDrawFeedback("secret_santa");
     const params = useParams();
     const locale = params.locale as string;
     const t = useTranslations();
@@ -265,7 +267,8 @@ export default function Home() {
             event: drawMode === 'secret' ? event : undefined,
         });
         trackDraw("secret_santa", { participants: currentParticipants.length });
-        router.push(localePath(locale, '/result'));
+        // The draw is saved above; the feedback question may only delay opening it.
+        feedback.run(() => router.push(localePath(locale, '/result')));
     };
 
     const handleDraw = () => triggerDraw(participants);
@@ -280,6 +283,7 @@ export default function Home() {
 
     return (
         <main className={`ys-page-shell !min-h-0 flex flex-col items-center px-3 relative overflow-hidden transition-colors duration-300 safe-area-inset-bottom ${seasonal ? "pt-[72px] !pb-[104px]" : "pt-[56px] pb-6"}`}>
+            {feedback.element}
             {/* Decorative BG */}
             <div className="absolute top-0 left-0 w-32 sm:w-48 md:w-64 h-32 sm:h-48 md:h-64 bg-red-200 dark:bg-red-900/20 rounded-full blur-[60px] sm:blur-[80px] md:blur-[100px] opacity-30 -translate-x-1/2 -translate-y-1/2"></div>
             <div className="absolute bottom-0 right-0 w-40 sm:w-60 md:w-80 h-40 sm:h-60 md:h-80 bg-green-200 dark:bg-green-900/20 rounded-full blur-[60px] sm:blur-[80px] md:blur-[100px] opacity-30 translate-x-1/3 translate-y-1/3"></div>

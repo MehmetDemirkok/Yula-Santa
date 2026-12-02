@@ -1211,7 +1211,8 @@
         "raffleTools": "추첨 도구",
         "socialGiveaways": "소셜 미디어 추첨",
         "secretSanta": "시크릿 산타",
-        "namePicker": "이름 추첨"
+        "namePicker": "이름 추첨",
+        "sendSuggestion": "제안 보내기"
     },
     "privacy": {
         "title": "개인정보처리방침",
@@ -1721,6 +1722,80 @@
             "wheel": "행운의 룰렛",
             "team_generator": "팀 나누기",
             "short_straw": "제비뽑기"
+        }
+    },
+    "feedback": {
+        "badge": "결과가 나왔어요!",
+        "subtitle": "열기 전에 질문 하나만요. 답을 고르면 바로 결과가 열려요.",
+        "skip": "건너뛰고 결과 보기",
+        "anonymous": "익명 · YulaSanta를 무료로 유지하는 데 도움이 돼요",
+        "otherPlaceholder": "짧게 적어 주세요… 무엇이 부족한가요?",
+        "noNames": "참가자 이름은 적지 말아 주세요.",
+        "sendAndReveal": "보내고 결과 보기",
+        "back": "뒤로",
+        "thanks": "감사합니다! 답변을 받았어요 💛",
+        "questions": {
+            "use_case": {
+                "title": "이번 추첨은 어떤 용도였나요?",
+                "options": {
+                    "instagram": "인스타그램 이벤트",
+                    "youtube": "유튜브 이벤트",
+                    "school": "학교 / 반",
+                    "office": "직장",
+                    "friends": "친구 / 가족",
+                    "other": "기타"
+                }
+            },
+            "source": {
+                "title": "어떻게 알게 되셨나요?",
+                "options": {
+                    "google": "Google",
+                    "ai": "ChatGPT / AI",
+                    "social": "SNS",
+                    "friend": "친구 추천",
+                    "whatsapp": "WhatsApp 링크",
+                    "other": "기타"
+                }
+            },
+            "next_feature": {
+                "title": "다음에 어떤 기능이 나오면 좋을까요?",
+                "options": {
+                    "instagram_comments": "인스타그램 댓글 추첨",
+                    "branding": "내 로고 넣기",
+                    "entry_form": "참가 신청 양식",
+                    "live_screen": "라이브 방송 화면",
+                    "mobile_app": "모바일 앱",
+                    "other": "다른 아이디어가 있어요"
+                }
+            },
+            "pricing": {
+                "title": "광고 없는 추가 기능 버전이 있다면?",
+                "options": {
+                    "free_ads": "무료로 두세요, 광고 괜찮아요",
+                    "small_monthly": "적은 월 구독료는 낼게요",
+                    "per_draw": "추첨당 결제할게요",
+                    "business": "기업용, 세금계산서 필요",
+                    "other": "기타"
+                }
+            },
+            "recommend": {
+                "title": "YulaSanta를 친구에게 추천하시겠어요?",
+                "options": {
+                    "love": "꼭 할게요!",
+                    "like": "아마도요",
+                    "meh": "잘 모르겠어요",
+                    "dislike": "아마 안 할 것 같아요",
+                    "other": "하고 싶은 말이 있어요"
+                }
+            }
+        },
+        "suggestion": {
+            "title": "제안이나 요청이 있으신가요?",
+            "subtitle": "부족한 점, 개선할 점을 알려 주세요. 모든 메시지를 읽습니다.",
+            "placeholder": "아이디어를 적어 주세요…",
+            "send": "보내기",
+            "close": "닫기",
+            "error": "보내지 못했어요. 잠시 후 다시 시도해 주세요."
         }
     }
 }

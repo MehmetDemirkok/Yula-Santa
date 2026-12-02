@@ -31,6 +31,9 @@ const MAX_REQUESTS: Record<string, number> = {
     'draws-list': 60,
     'draws-save': 30,
     'draws-delete': 30,
+    feedback: 6,
+    // Site-wide cap on feedback e-mails, keyed by a constant rather than an IP.
+    'feedback-mail': 20,
 };
 
 function getKey(ip: string, route: string): string {

@@ -19,20 +19,23 @@ import {
     Users,
     Megaphone,
     UserRound,
+    MessageSquareHeart,
     type LucideIcon,
 } from "lucide-react";
 import { Card, Delta, EmptyState, Funnel, RankedBars, SegmentedBar, StatTile, TrendChart, formatNumber, formatShare } from "@/components/admin/charts";
 import type { AccessRow, AdminData, EventType, LiveEvent, RangeData, RangeKey, TrendPoint } from "@/lib/admin/types";
 import { useTheme } from "@/lib/ThemeContext";
 import { MembersView } from "@/components/admin/MembersView";
+import { FeedbackView } from "@/components/admin/FeedbackView";
 
-type ViewKey = "overview" | "draws" | "visitors" | "members" | "live" | "security";
+type ViewKey = "overview" | "draws" | "visitors" | "members" | "feedback" | "live" | "security";
 
 const VIEWS: { key: ViewKey; label: string; icon: LucideIcon; description: string }[] = [
     { key: "overview", label: "Genel bakış", icon: LayoutDashboard, description: "Sitenin seçili dönemdeki özeti" },
     { key: "draws", label: "Çekilişler", icon: Gift, description: "Hangi araç ne kadar kullanılıyor" },
     { key: "visitors", label: "Ziyaretçiler", icon: Users, description: "Kimler, nereden ve hangi cihazla geliyor" },
     { key: "members", label: "Üyeler", icon: UserRound, description: "Üyeler, üyelik tarihleri ve sitede geçirdikleri süre" },
+    { key: "feedback", label: "Geri bildirim", icon: MessageSquareHeart, description: "Sonuçtan önce sorulan soruların cevapları ve yazılı öneriler" },
     { key: "live", label: "Canlı akış", icon: Activity, description: "Sitede son yapılan işlemler" },
     { key: "security", label: "Güvenlik", icon: ShieldCheck, description: "Panele erişim kayıtları ve korumalar" },
 ];
@@ -214,6 +217,9 @@ const EVENT_LABEL: Record<EventType, string> = {
     santa_link_invalid: "Adım",
     santa_links_all_sent: "Adım",
     draw_saved: "Adım",
+    feedback_shown: "Adım",
+    feedback_answered: "Adım",
+    feedback_skipped: "Adım",
 };
 
 function formatAgo(minutes: number): string {
@@ -475,6 +481,7 @@ export function AdminDashboard({ data, range, localBypass }: { data: AdminData |
                             {view === "draws" && <DrawsView data={data.range} deltaSuffix={rangeInfo.deltaSuffix} />}
                             {view === "visitors" && <VisitorsView data={data.range} />}
                             {view === "members" && <MembersView data={data.members} />}
+                            {view === "feedback" && <FeedbackView data={data.feedback} />}
                             {view === "live" && <LiveView events={data.events} />}
                             {view === "security" && <SecurityView access={data.access} />}
                         </div>

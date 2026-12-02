@@ -1211,7 +1211,8 @@
         "raffleTools": "抽選ツール",
         "socialGiveaways": "SNSキャンペーン",
         "secretSanta": "シークレットサンタ",
-        "namePicker": "名前抽選"
+        "namePicker": "名前抽選",
+        "sendSuggestion": "提案を送る"
     },
     "privacy": {
         "title": "プライバシーポリシー",
@@ -1721,6 +1722,80 @@
             "wheel": "ルーレット",
             "team_generator": "チーム分け",
             "short_straw": "くじ引き"
+        }
+    },
+    "feedback": {
+        "badge": "結果が出ました！",
+        "subtitle": "開く前にひとつだけ質問です。答えを選ぶと結果が表示されます。",
+        "skip": "スキップして結果を見る",
+        "anonymous": "匿名・YulaSantaを無料で続ける助けになります",
+        "otherPlaceholder": "簡単に書いてください… 何が足りませんか？",
+        "noNames": "参加者の名前は書かないでください。",
+        "sendAndReveal": "送信して結果を見る",
+        "back": "戻る",
+        "thanks": "ありがとうございます！回答を受け取りました 💛",
+        "questions": {
+            "use_case": {
+                "title": "この抽選は何のためでしたか？",
+                "options": {
+                    "instagram": "Instagramプレゼント企画",
+                    "youtube": "YouTubeプレゼント企画",
+                    "school": "学校・クラス",
+                    "office": "職場",
+                    "friends": "友人・家族",
+                    "other": "その他"
+                }
+            },
+            "source": {
+                "title": "どこで知りましたか？",
+                "options": {
+                    "google": "Google",
+                    "ai": "ChatGPT・AI",
+                    "social": "SNS",
+                    "friend": "友人",
+                    "whatsapp": "WhatsAppのリンク",
+                    "other": "その他"
+                }
+            },
+            "next_feature": {
+                "title": "次に欲しい機能は？",
+                "options": {
+                    "instagram_comments": "Instagramコメント抽選",
+                    "branding": "自分のロゴを追加",
+                    "entry_form": "応募フォーム",
+                    "live_screen": "ライブ配信用画面",
+                    "mobile_app": "モバイルアプリ",
+                    "other": "別のアイデアがある"
+                }
+            },
+            "pricing": {
+                "title": "広告なし・追加機能付きの版があったら？",
+                "options": {
+                    "free_ads": "無料のままで、広告はOK",
+                    "small_monthly": "少額の月額なら払う",
+                    "per_draw": "抽選ごとに払う",
+                    "business": "法人向け・請求書付きで",
+                    "other": "その他"
+                }
+            },
+            "recommend": {
+                "title": "YulaSantaを友人にすすめますか？",
+                "options": {
+                    "love": "ぜひ！",
+                    "like": "たぶん",
+                    "meh": "わからない",
+                    "dislike": "たぶんしない",
+                    "other": "伝えたいことがある"
+                }
+            }
+        },
+        "suggestion": {
+            "title": "ご提案やご要望はありますか？",
+            "subtitle": "足りない機能や改善点を教えてください。すべて読んでいます。",
+            "placeholder": "アイデアを書く…",
+            "send": "送信",
+            "close": "閉じる",
+            "error": "送信できませんでした。少し後でもう一度お試しください。"
         }
     }
 }
