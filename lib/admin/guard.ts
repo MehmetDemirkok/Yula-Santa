@@ -1,12 +1,26 @@
 import { headers } from "next/headers";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { parseBrowser } from "@/lib/analytics/events";
 import { isAnalyticsConfigured, recordAdminAccess } from "@/lib/analytics/store";
 import { rateLimit } from "@/lib/rateLimit";
-import { isAdminSession } from "./access";
+import { isAdminSession, needsAdminReauth, type AdminCandidate } from "./access";
 
 export type AdminAccess = { localBypass: boolean };
+
+export const ADMIN_REAUTH_PATH = "/admin/reauth";
+
+type SessionLike = { user?: { email?: string | null }; emailVerified?: boolean; authAt?: number; emailProven?: boolean } | null;
+
+export function adminCandidate(session: SessionLike): AdminCandidate | null {
+    if (!session) return null;
+    return {
+        email: session.user?.email,
+        emailVerified: session.emailVerified,
+        authAt: session.authAt,
+        emailProven: session.emailProven,
+    };
+}
 
 async function audit(requestHeaders: Headers, entry: { outcome: "allowed" | "denied"; event: string; account: string }) {
     if (!isAnalyticsConfigured()) return;
@@ -41,11 +55,19 @@ export async function requireAdmin(): Promise<AdminAccess> {
 
     const session = await auth();
     const requestHeaders = await headers();
-    const allowed = isAdminSession(
-        session ? { email: session.user?.email, emailVerified: session.emailVerified, authAt: session.authAt } : null,
-        process.env.ADMIN_EMAILS,
-        Math.floor(Date.now() / 1000),
-    );
+    const now = Math.floor(Date.now() / 1000);
+    const allowed = isAdminSession(adminCandidate(session), process.env.ADMIN_EMAILS, now);
+
+    if (!allowed && needsAdminReauth(adminCandidate(session), process.env.ADMIN_EMAILS, now)) {
+        // The admin's own session, only too old (12 h) or from a password sign-in:
+        // send them to a fresh Google sign-in instead of a dead-end 404.
+        await audit(requestHeaders, {
+            outcome: "denied",
+            event: "Oturum süresi dolmuş, Google ile yeniden girişe yönlendirildi",
+            account: "İzinli admin hesabı",
+        });
+        redirect(ADMIN_REAUTH_PATH);
+    }
 
     if (!allowed) {
         await audit(requestHeaders, {
