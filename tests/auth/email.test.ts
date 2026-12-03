@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { accountLink, appOrigin, pickLocale } from "../../lib/auth/emailLinks";
 import { renderAccountEmail } from "../../lib/email/templates";
-import { isAdminSession } from "../../lib/admin/access";
+import { isAdminSession, needsAdminReauth } from "../../lib/admin/access";
 
 test("e-mailed links use the real site in production, never the Host header", () => {
     assert.equal(appOrigin("https://evil.example/api/auth/forgot", "production"), "https://www.yulasanta.com.tr");
@@ -35,4 +35,17 @@ test("an e-mail + password session can never open the admin panel, even with the
     assert.equal(isAdminSession({ email: "admin@example.com", emailVerified: false, authAt: now }, allowlist, now), false);
     assert.equal(isAdminSession({ email: "admin@example.com", emailVerified: true, authAt: now }, allowlist, now), true);
     assert.equal(isAdminSession({ email: "someone@example.com", emailVerified: true, authAt: now }, allowlist, now), false);
+});
+
+test("an old or password session of the admin is sent to re-authenticate, others are not", () => {
+    const allowlist = "admin@example.com";
+    const now = 1_800_000_000;
+    const stale = now - 13 * 60 * 60;
+    assert.equal(needsAdminReauth({ email: "admin@example.com", emailVerified: true, authAt: stale }, allowlist, now), true);
+    assert.equal(needsAdminReauth({ email: "Admin@Example.com", emailVerified: false, emailProven: true, authAt: now }, allowlist, now), true);
+    assert.equal(needsAdminReauth({ email: "admin@example.com", emailVerified: true, authAt: now }, allowlist, now), false);
+    assert.equal(needsAdminReauth({ email: "admin@example.com", emailVerified: false, emailProven: false, authAt: now }, allowlist, now), false);
+    assert.equal(needsAdminReauth({ email: "other@example.com", emailVerified: true, authAt: stale }, allowlist, now), false);
+    assert.equal(needsAdminReauth({ email: "admin@example.com", emailVerified: true, authAt: stale }, "", now), false);
+    assert.equal(needsAdminReauth(null, allowlist, now), false);
 });
