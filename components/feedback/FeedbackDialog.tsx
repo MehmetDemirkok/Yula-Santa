@@ -14,7 +14,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowRight, Loader2, Send, Sparkles, X } from "lucide-react";
-import { OPTION_EMOJI, QUESTIONS, MAX_TEXT_LENGTH, type FeedbackTool, type QuestionId } from "@/lib/feedback/questions";
+import { QUESTIONS, MAX_TEXT_LENGTH, isIdeaNote, optionEmoji, type FeedbackTool, type QuestionId } from "@/lib/feedback/questions";
 import { sendFeedback } from "@/lib/feedback/client";
 import { useToast } from "@/lib/ToastContext";
 
@@ -89,6 +89,8 @@ export function FeedbackDialog(props: Props) {
 
     const options = QUESTIONS[question] as readonly string[];
     const isDraw = props.mode === "draw";
+    const isIdea = isDraw && writing && isIdeaNote(question, "other");
+    const heading = isIdea ? t("idea.title") : t(`questions.${question}.title`);
 
     return (
         <div
@@ -122,7 +124,7 @@ export function FeedbackDialog(props: Props) {
                             </span>
                             <p className="mt-[10px] pr-[36px] text-[13px] leading-snug text-[var(--text-muted)]">{t("subtitle")}</p>
                             <h2 id={titleId} className="mt-[6px] pr-[36px] font-heading text-[20px] font-bold leading-tight text-[var(--text-primary)]">
-                                {t(`questions.${question}.title`)}
+                                {heading}
                             </h2>
                         </>
                     ) : (
@@ -146,7 +148,7 @@ export function FeedbackDialog(props: Props) {
                                         options.length % 2 === 1 && index === options.length - 1 ? "col-span-2" : ""
                                     }`}
                                 >
-                                    <span className="text-[20px]" aria-hidden>{OPTION_EMOJI[option]}</span>
+                                    <span className="text-[20px]" aria-hidden>{optionEmoji(question, option)}</span>
                                     <span className="min-w-0">{t(`questions.${question}.options.${option}`)}</span>
                                 </button>
                             ))}
@@ -162,8 +164,8 @@ export function FeedbackDialog(props: Props) {
                                 }}
                                 rows={4}
                                 maxLength={MAX_TEXT_LENGTH}
-                                placeholder={isDraw ? t("otherPlaceholder") : t("suggestion.placeholder")}
-                                aria-label={isDraw ? t(`questions.${question}.title`) : t("suggestion.title")}
+                                placeholder={isIdea ? t("idea.placeholder") : isDraw ? t("otherPlaceholder") : t("suggestion.placeholder")}
+                                aria-label={isDraw ? heading : t("suggestion.title")}
                                 className="w-full resize-none rounded-[12px] border border-[var(--input-border)] bg-[var(--input-bg)] p-[12px] text-[15px] text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)] focus:border-[var(--input-focus)]"
                             />
                             <div className="mt-[4px] flex items-center justify-between gap-[8px] text-[12px] text-[var(--text-muted)]">

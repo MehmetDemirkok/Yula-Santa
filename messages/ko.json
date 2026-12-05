@@ -1734,16 +1734,19 @@
         "sendAndReveal": "보내고 결과 보기",
         "back": "뒤로",
         "thanks": "감사합니다! 답변을 받았어요 💛",
+        "idea": {
+            "title": "앱을 더 좋게 만들도록 도와주세요 💡",
+            "placeholder": "아이디어를 적어 주세요… 무엇을 바꾸거나 더하면 좋을까요?"
+        },
         "questions": {
             "use_case": {
                 "title": "이번 추첨은 어떤 용도였나요?",
                 "options": {
-                    "instagram": "인스타그램 이벤트",
                     "youtube": "유튜브 이벤트",
                     "school": "학교 / 반",
                     "office": "직장",
                     "friends": "친구 / 가족",
-                    "other": "기타"
+                    "other": "다른 생각이 있어요"
                 }
             },
             "source": {

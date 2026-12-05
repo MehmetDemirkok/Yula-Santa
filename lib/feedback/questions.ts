@@ -7,7 +7,7 @@
  */
 
 export const QUESTIONS = {
-    use_case: ["instagram", "youtube", "school", "office", "friends", "other"],
+    use_case: ["youtube", "school", "office", "friends", "other"],
     source: ["google", "ai", "social", "friend", "whatsapp", "other"],
     next_feature: ["instagram_comments", "branding", "entry_form", "live_screen", "mobile_app", "other"],
     pricing: ["free_ads", "small_monthly", "per_draw", "business", "other"],
@@ -57,6 +57,13 @@ export const OPTION_EMOJI: Record<string, string> = {
     dislike: "🙁",
     other: "✍️",
 };
+
+/** In `use_case`, "other" is "I have another idea": it opens a "help us improve the app" note. */
+export const isIdeaNote = (question: QuestionId, option: string) => question === "use_case" && option === "other";
+
+export function optionEmoji(question: QuestionId, option: string): string {
+    return isIdeaNote(question, option) ? "💡" : OPTION_EMOJI[option];
+}
 
 export type CleanFeedback = {
     question: QuestionId;

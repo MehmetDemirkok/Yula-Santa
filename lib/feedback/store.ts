@@ -156,7 +156,9 @@ export async function getFeedbackData(): Promise<FeedbackData> {
     const questions = (Object.keys(QUESTIONS) as QuestionId[]).map((question) => {
         const known = QUESTIONS[question] as readonly string[];
         const rows = byOption.filter((row) => row.question === question);
-        const options = known
+        // Retired options (e.g. `instagram`) stay listed while old answers still carry them.
+        const retired = rows.map((row) => row.option).filter((option) => !known.includes(option));
+        const options = [...known, ...new Set(retired)]
             .map((option) => ({ option, count: rows.find((row) => row.option === option)?.count ?? 0 }))
             .sort((a, b) => b.count - a.count);
         return { question, total: rows.reduce((sum, row) => sum + row.count, 0), options };

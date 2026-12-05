@@ -10,8 +10,9 @@ export const QUESTION_LABELS: Record<QuestionId, string> = {
     suggestion: "Öneri formu (footer)",
 };
 
+/** `instagram` was retired from use_case; its label stays so old answers still read well. */
 const OPTION_LABELS: Record<string, string> = {
-    instagram: "Instagram çekilişi",
+    instagram: "Instagram çekilişi (eski)",
     youtube: "YouTube çekilişi",
     school: "Okul / sınıf",
     office: "İş yeri / ofis",

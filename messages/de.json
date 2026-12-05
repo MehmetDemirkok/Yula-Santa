@@ -1735,16 +1735,19 @@
         "sendAndReveal": "Senden und Ergebnis zeigen",
         "back": "Zurück",
         "thanks": "Danke! Deine Antwort ist angekommen 💛",
+        "idea": {
+            "title": "Hilf uns, die App zu verbessern 💡",
+            "placeholder": "Schreib deine Idee … Was sollen wir ändern oder ergänzen?"
+        },
         "questions": {
             "use_case": {
                 "title": "Wofür war diese Auslosung?",
                 "options": {
-                    "instagram": "Instagram-Gewinnspiel",
                     "youtube": "YouTube-Gewinnspiel",
                     "school": "Schule / Klasse",
                     "office": "Arbeitsplatz",
                     "friends": "Freunde / Familie",
-                    "other": "Etwas anderes"
+                    "other": "Ich habe eine andere Idee"
                 }
             },
             "source": {

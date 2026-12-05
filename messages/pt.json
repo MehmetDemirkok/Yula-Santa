@@ -1734,16 +1734,19 @@
         "sendAndReveal": "Enviar e ver o resultado",
         "back": "Voltar",
         "thanks": "Obrigado! Recebemos sua resposta 💛",
+        "idea": {
+            "title": "Ajude-nos a melhorar o app 💡",
+            "placeholder": "Escreva sua ideia… O que devemos mudar ou adicionar?"
+        },
         "questions": {
             "use_case": {
                 "title": "Para que foi este sorteio?",
                 "options": {
-                    "instagram": "Sorteio no Instagram",
                     "youtube": "Sorteio no YouTube",
                     "school": "Escola / turma",
                     "office": "Trabalho",
                     "friends": "Amigos / família",
-                    "other": "Outra coisa"
+                    "other": "Tenho outra ideia"
                 }
             },
             "source": {
