@@ -1207,7 +1207,7 @@
         "contact": "İletişim",
         "privacyPolicy": "Gizlilik Koşulları",
         "legalInfo": "Yasal Bilgiler",
-        "copyright": "© 2025 YulaSanta. Tüm hakları saklıdır.",
+        "copyright": "© {year} YulaSanta. Tüm hakları saklıdır.",
         "cookieDisclaimer": "Zorunlu çerezler sitenin çalışması için kullanılır. İstatistik ve reklam çerezleri yalnızca izin verirseniz kullanılır; seçiminizi “Çerez ayarları”ndan istediğiniz zaman değiştirebilirsiniz.",
         "cookieSettings": "Çerez ayarları",
         "raffleTools": "Çekiliş Araçları",

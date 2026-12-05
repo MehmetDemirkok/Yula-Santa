@@ -31,7 +31,7 @@ const RAFFLE_COPY_BY_KIND: Record<
             ],
             howToTitle: 'İsim çekilişi nasıl yapılır?',
             steps: [
-                'Katılımcı isimlerini yazın veya Excel/PDF listesini yükleyin.',
+                'Katılımcı isimlerini yazın veya listeyi toplu olarak yapıştırın.',
                 'Kazanan ve yedek sayısını seçin.',
                 'Çekilişi başlatın ve sonucu paylaşın.',
             ],
@@ -65,7 +65,7 @@ const RAFFLE_COPY_BY_KIND: Record<
             ],
             howToTitle: 'How to run a name raffle',
             steps: [
-                'Enter names or upload an Excel/PDF list.',
+                'Enter names or paste a whole list at once.',
                 'Choose how many winners and backups you need.',
                 'Start the draw and share the result.',
             ],

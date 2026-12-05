@@ -1206,7 +1206,7 @@
         "contact": "Contact",
         "privacyPolicy": "Privacy Policy",
         "legalInfo": "Legal Information",
-        "copyright": "© 2025 YulaSanta. All rights reserved.",
+        "copyright": "© {year} YulaSanta. All rights reserved.",
         "cookieDisclaimer": "Essential cookies keep the site working. Statistics and advertising cookies are used only if you allow them; you can change your choice at any time in “Cookie settings”.",
         "cookieSettings": "Cookie settings",
         "raffleTools": "Raffle Tools",

@@ -113,7 +113,7 @@ export function Footer() {
                 </div>
 
                 <div className="mt-5 border-t border-[var(--border-light)] pt-4 text-center dark:border-white/10">
-                    <p className="text-xs font-semibold text-[var(--text-muted)]">{t("copyright")}</p>
+                    <p className="text-xs font-semibold text-[var(--text-muted)]">{t("copyright", { year: new Date().getFullYear() })}</p>
                     <p className="mx-auto mt-2 max-w-3xl text-[10px] leading-relaxed text-[var(--text-muted)] opacity-70">
                         {t("cookieDisclaimer")}
                     </p>

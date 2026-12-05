@@ -4,6 +4,7 @@ export { viewport };
 import ClientPage from './ClientPage';
 import ToolSeoSection from '@/components/seo/ToolSeoSection';
 import { getPageSeoCopy } from '@/lib/pageSeoCopy';
+import ToolGuideSection from '@/components/seo/ToolGuideSection';
 
 export function generateStaticParams() {
     return locales.map((locale) => ({ locale }));
@@ -28,6 +29,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     return (
         <>
             <ClientPage />
+            <ToolGuideSection locale={locale} guide="raffle" />
             <ToolSeoSection locale={locale} kind="raffle" />
         </>
     );
