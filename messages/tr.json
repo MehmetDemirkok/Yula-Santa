@@ -1736,11 +1736,15 @@
         "sendAndReveal": "Gönder ve sonucu göster",
         "back": "Geri",
         "thanks": "Teşekkürler! Cevabın bize ulaştı 💛",
+        "idea": {
+            "title": "Uygulamayı geliştirmemize destek ol 💡",
+            "placeholder": "Fikrini yaz… Neyi değiştirelim, ne ekleyelim?"
+        },
         "questions": {
             "use_case": {
                 "title": "Bu çekilişi ne için yaptın?",
                 "options": {
-                    "instagram": "Instagram çekilişi",
+                    "idea": "Başka bir düşüncem var",
                     "youtube": "YouTube çekilişi",
                     "school": "Okul / sınıf",
                     "office": "İş yeri",

@@ -24,7 +24,7 @@ const T0 = 1_800_000_000_000;
 const fresh = (): FeedbackState => ({ ...EMPTY_STATE, answered: [] });
 
 describe("parseFeedbackPayload", () => {
-    const base = { question: "use_case", option: "instagram", tool: "raffle", locale: "tr" };
+    const base = { question: "use_case", option: "youtube", tool: "raffle", locale: "tr" };
 
     it("accepts a known question, option, tool and locale", () => {
         assert.deepEqual(parseFeedbackPayload(base, locales), { ...base, text: null });
@@ -49,6 +49,28 @@ describe("parseFeedbackPayload", () => {
         assert.equal(parseFeedbackPayload(suggestion, locales), null);
         assert.equal(parseFeedbackPayload({ ...suggestion, text: "   " }, locales), null);
         assert.equal(parseFeedbackPayload({ ...suggestion, text: "Add Instagram" }, locales)?.text, "Add Instagram");
+    });
+});
+
+describe("\"I have another idea\" option", () => {
+    const idea = { question: "use_case", option: "idea", tool: "wheel", locale: "tr" };
+
+    it("needs its note", () => {
+        assert.equal(parseFeedbackPayload(idea, locales), null);
+        assert.equal(parseFeedbackPayload({ ...idea, text: "  " }, locales), null);
+        assert.equal(parseFeedbackPayload({ ...idea, text: "Çarka renk seçimi" }, locales)?.text, "Çarka renk seçimi");
+    });
+
+    it("replaces the retired Instagram option, whose old answers keep a label", () => {
+        assert.equal(parseFeedbackPayload({ ...idea, option: "instagram" }, locales), null);
+        assert.ok(hasOptionLabel("instagram"));
+    });
+
+    it("has its note copy in every locale", () => {
+        for (const locale of locales) {
+            const messages = JSON.parse(readFileSync(join(process.cwd(), "messages", `${locale}.json`), "utf8"));
+            assert.ok(messages.feedback.idea?.title && messages.feedback.idea?.placeholder, locale);
+        }
     });
 });
 

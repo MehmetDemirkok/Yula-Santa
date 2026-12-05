@@ -1734,11 +1734,15 @@
         "sendAndReveal": "Invia e mostra il risultato",
         "back": "Indietro",
         "thanks": "Grazie! Abbiamo ricevuto la tua risposta 💛",
+        "idea": {
+            "title": "Aiutaci a migliorare l'app 💡",
+            "placeholder": "Scrivi la tua idea… Cosa dovremmo cambiare o aggiungere?"
+        },
         "questions": {
             "use_case": {
                 "title": "Per cosa era questa estrazione?",
                 "options": {
-                    "instagram": "Giveaway Instagram",
+                    "idea": "Ho un'altra idea",
                     "youtube": "Giveaway YouTube",
                     "school": "Scuola / classe",
                     "office": "Lavoro",

@@ -1734,11 +1734,15 @@
         "sendAndReveal": "发送并查看结果",
         "back": "返回",
         "thanks": "谢谢！我们已收到你的回答 💛",
+        "idea": {
+            "title": "帮助我们改进应用 💡",
+            "placeholder": "写下你的想法……我们应该改变或增加什么？"
+        },
         "questions": {
             "use_case": {
                 "title": "这次抽奖是做什么用的？",
                 "options": {
-                    "instagram": "Instagram 抽奖",
+                    "idea": "我有其他想法",
                     "youtube": "YouTube 抽奖",
                     "school": "学校 / 班级",
                     "office": "工作单位",

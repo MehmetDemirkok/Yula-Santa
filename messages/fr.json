@@ -1735,11 +1735,15 @@
         "sendAndReveal": "Envoyer et voir le résultat",
         "back": "Retour",
         "thanks": "Merci ! Votre réponse est bien arrivée 💛",
+        "idea": {
+            "title": "Aide-nous à améliorer l'appli 💡",
+            "placeholder": "Écris ton idée… Que devrions-nous changer ou ajouter ?"
+        },
         "questions": {
             "use_case": {
                 "title": "Ce tirage, c'était pour quoi ?",
                 "options": {
-                    "instagram": "Concours Instagram",
+                    "idea": "J'ai une autre idée",
                     "youtube": "Concours YouTube",
                     "school": "École / classe",
                     "office": "Travail",

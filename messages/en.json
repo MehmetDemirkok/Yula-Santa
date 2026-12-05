@@ -1735,11 +1735,15 @@
         "sendAndReveal": "Send and show the result",
         "back": "Back",
         "thanks": "Thank you! We got your answer 💛",
+        "idea": {
+            "title": "Help us improve the app 💡",
+            "placeholder": "Share your idea… What should we change or add?"
+        },
         "questions": {
             "use_case": {
                 "title": "What was this draw for?",
                 "options": {
-                    "instagram": "Instagram giveaway",
+                    "idea": "I have another idea",
                     "youtube": "YouTube giveaway",
                     "school": "School / class",
                     "office": "Workplace",
