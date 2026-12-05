@@ -1743,12 +1743,11 @@
             "use_case": {
                 "title": "Ce tirage, c'était pour quoi ?",
                 "options": {
-                    "idea": "J'ai une autre idée",
                     "youtube": "Concours YouTube",
                     "school": "École / classe",
                     "office": "Travail",
                     "friends": "Amis / famille",
-                    "other": "Autre chose"
+                    "other": "J'ai une autre idée"
                 }
             },
             "source": {

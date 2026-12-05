@@ -1743,12 +1743,11 @@
             "use_case": {
                 "title": "What was this draw for?",
                 "options": {
-                    "idea": "I have another idea",
                     "youtube": "YouTube giveaway",
                     "school": "School / class",
                     "office": "Workplace",
                     "friends": "Friends / family",
-                    "other": "Something else"
+                    "other": "I have another idea"
                 }
             },
             "source": {

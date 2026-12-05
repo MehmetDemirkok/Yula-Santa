@@ -1743,12 +1743,11 @@
             "use_case": {
                 "title": "¿Para qué fue este sorteo?",
                 "options": {
-                    "idea": "Tengo otra idea",
                     "youtube": "Sorteo de YouTube",
                     "school": "Escuela / clase",
                     "office": "Trabajo",
                     "friends": "Amigos / familia",
-                    "other": "Otra cosa"
+                    "other": "Tengo otra idea"
                 }
             },
             "source": {

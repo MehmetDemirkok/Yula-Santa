@@ -1742,12 +1742,11 @@
             "use_case": {
                 "title": "这次抽奖是做什么用的？",
                 "options": {
-                    "idea": "我有其他想法",
                     "youtube": "YouTube 抽奖",
                     "school": "学校 / 班级",
                     "office": "工作单位",
                     "friends": "朋友 / 家人",
-                    "other": "其他"
+                    "other": "我有其他想法"
                 }
             },
             "source": {

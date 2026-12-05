@@ -1742,12 +1742,11 @@
             "use_case": {
                 "title": "Para que foi este sorteio?",
                 "options": {
-                    "idea": "Tenho outra ideia",
                     "youtube": "Sorteio no YouTube",
                     "school": "Escola / turma",
                     "office": "Trabalho",
                     "friends": "Amigos / família",
-                    "other": "Outra coisa"
+                    "other": "Tenho outra ideia"
                 }
             },
             "source": {

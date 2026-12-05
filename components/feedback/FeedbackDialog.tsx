@@ -14,7 +14,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowRight, Loader2, Send, Sparkles, X } from "lucide-react";
-import { OPTION_EMOJI, QUESTIONS, MAX_TEXT_LENGTH, TEXT_OPTIONS, type FeedbackTool, type QuestionId } from "@/lib/feedback/questions";
+import { QUESTIONS, MAX_TEXT_LENGTH, isIdeaNote, optionEmoji, type FeedbackTool, type QuestionId } from "@/lib/feedback/questions";
 import { sendFeedback } from "@/lib/feedback/client";
 import { useToast } from "@/lib/ToastContext";
 
@@ -30,8 +30,6 @@ export function FeedbackDialog(props: Props) {
     const firstRef = useRef<HTMLButtonElement | null>(null);
     const textRef = useRef<HTMLTextAreaElement | null>(null);
     const [writing, setWriting] = useState(props.mode === "suggestion");
-    /** Which option opened the note box: "other", or "idea" (help us improve the app). */
-    const [noteOption, setNoteOption] = useState("other");
     const [text, setText] = useState("");
     const [sending, setSending] = useState(false);
 
@@ -59,8 +57,7 @@ export function FeedbackDialog(props: Props) {
 
     const choose = (option: string) => {
         if (props.mode !== "draw") return;
-        if (TEXT_OPTIONS.includes(option)) {
-            setNoteOption(option);
+        if (option === "other") {
             setWriting(true);
             return;
         }
@@ -74,7 +71,7 @@ export function FeedbackDialog(props: Props) {
         const note = text.trim();
         if (!note) return;
         if (props.mode === "draw") {
-            void sendFeedback({ question, option: noteOption, tool, locale, text: note });
+            void sendFeedback({ question, option: "other", tool, locale, text: note });
             toast.success(t("thanks"));
             props.onAnswer();
             return;
@@ -92,7 +89,7 @@ export function FeedbackDialog(props: Props) {
 
     const options = QUESTIONS[question] as readonly string[];
     const isDraw = props.mode === "draw";
-    const isIdea = isDraw && writing && noteOption === "idea";
+    const isIdea = isDraw && writing && isIdeaNote(question, "other");
     const heading = isIdea ? t("idea.title") : t(`questions.${question}.title`);
 
     return (
@@ -151,7 +148,7 @@ export function FeedbackDialog(props: Props) {
                                         options.length % 2 === 1 && index === options.length - 1 ? "col-span-2" : ""
                                     }`}
                                 >
-                                    <span className="text-[20px]" aria-hidden>{OPTION_EMOJI[option]}</span>
+                                    <span className="text-[20px]" aria-hidden>{optionEmoji(question, option)}</span>
                                     <span className="min-w-0">{t(`questions.${question}.options.${option}`)}</span>
                                 </button>
                             ))}

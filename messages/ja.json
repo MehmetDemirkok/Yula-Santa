@@ -1742,12 +1742,11 @@
             "use_case": {
                 "title": "この抽選は何のためでしたか？",
                 "options": {
-                    "idea": "別のアイデアがあります",
                     "youtube": "YouTubeプレゼント企画",
                     "school": "学校・クラス",
                     "office": "職場",
                     "friends": "友人・家族",
-                    "other": "その他"
+                    "other": "別のアイデアがあります"
                 }
             },
             "source": {

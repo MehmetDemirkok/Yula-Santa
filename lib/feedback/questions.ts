@@ -7,7 +7,7 @@
  */
 
 export const QUESTIONS = {
-    use_case: ["idea", "youtube", "school", "office", "friends", "other"],
+    use_case: ["youtube", "school", "office", "friends", "other"],
     source: ["google", "ai", "social", "friend", "whatsapp", "other"],
     next_feature: ["instagram_comments", "branding", "entry_form", "live_screen", "mobile_app", "other"],
     pricing: ["free_ads", "small_monthly", "per_draw", "business", "other"],
@@ -31,11 +31,7 @@ export const MAX_TEXT_LENGTH = 400;
 export const ADMIN_RESPONSE_LIMIT = 2000;
 export const MAX_FEEDBACK_BODY_BYTES = 4096;
 
-/** Options that open the note box instead of answering at once; the note is required. */
-export const TEXT_OPTIONS: readonly string[] = ["other", "idea"];
-
 export const OPTION_EMOJI: Record<string, string> = {
-    idea: "💡",
     instagram: "📸",
     youtube: "▶️",
     school: "🏫",
@@ -61,6 +57,13 @@ export const OPTION_EMOJI: Record<string, string> = {
     dislike: "🙁",
     other: "✍️",
 };
+
+/** In `use_case`, "other" is "I have another idea": it opens a "help us improve the app" note. */
+export const isIdeaNote = (question: QuestionId, option: string) => question === "use_case" && option === "other";
+
+export function optionEmoji(question: QuestionId, option: string): string {
+    return isIdeaNote(question, option) ? "💡" : OPTION_EMOJI[option];
+}
 
 export type CleanFeedback = {
     question: QuestionId;
@@ -102,8 +105,6 @@ export function parseFeedbackPayload(input: unknown, allowedLocales: readonly st
     const text = cleanFeedbackText(raw.text);
     // The suggestion form is nothing but its text.
     if (raw.question === "suggestion" && !text) return null;
-    // "I have another idea" is only its note.
-    if (raw.option === "idea" && !text) return null;
 
     return { question: raw.question, option: raw.option as string, tool: raw.tool as FeedbackTool, locale, text };
 }

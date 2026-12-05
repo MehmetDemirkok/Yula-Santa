@@ -1743,12 +1743,11 @@
             "use_case": {
                 "title": "Wofür war diese Auslosung?",
                 "options": {
-                    "idea": "Ich habe eine andere Idee",
                     "youtube": "YouTube-Gewinnspiel",
                     "school": "Schule / Klasse",
                     "office": "Arbeitsplatz",
                     "friends": "Freunde / Familie",
-                    "other": "Etwas anderes"
+                    "other": "Ich habe eine andere Idee"
                 }
             },
             "source": {

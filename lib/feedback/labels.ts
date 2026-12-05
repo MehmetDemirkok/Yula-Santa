@@ -12,7 +12,6 @@ export const QUESTION_LABELS: Record<QuestionId, string> = {
 
 /** `instagram` was retired from use_case; its label stays so old answers still read well. */
 const OPTION_LABELS: Record<string, string> = {
-    idea: "Başka bir düşüncem var (yazdı)",
     instagram: "Instagram çekilişi (eski)",
     youtube: "YouTube çekilişi",
     school: "Okul / sınıf",

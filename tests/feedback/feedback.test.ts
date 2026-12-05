@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { locales } from "../../i18n/config";
 import { ALL_OPTIONS, hasOptionLabel, QUESTION_LABELS } from "../../lib/feedback/labels";
-import { OPTION_EMOJI, MAX_TEXT_LENGTH, QUESTIONS, ROTATION, cleanFeedbackText, parseFeedbackPayload } from "../../lib/feedback/questions";
+import { OPTION_EMOJI, MAX_TEXT_LENGTH, QUESTIONS, ROTATION, cleanFeedbackText, optionEmoji, parseFeedbackPayload } from "../../lib/feedback/questions";
 import {
     ASK_INTERVAL_DAYS,
     BACKOFF_DAYS,
@@ -52,24 +52,20 @@ describe("parseFeedbackPayload", () => {
     });
 });
 
-describe("\"I have another idea\" option", () => {
-    const idea = { question: "use_case", option: "idea", tool: "wheel", locale: "tr" };
-
-    it("needs its note", () => {
-        assert.equal(parseFeedbackPayload(idea, locales), null);
-        assert.equal(parseFeedbackPayload({ ...idea, text: "  " }, locales), null);
-        assert.equal(parseFeedbackPayload({ ...idea, text: "Çarka renk seçimi" }, locales)?.text, "Çarka renk seçimi");
-    });
-
-    it("replaces the retired Instagram option, whose old answers keep a label", () => {
-        assert.equal(parseFeedbackPayload({ ...idea, option: "instagram" }, locales), null);
+describe("use_case \"I have another idea\"", () => {
+    it("is the only free-text option and replaces the retired Instagram one", () => {
+        assert.deepEqual(QUESTIONS.use_case.filter((option) => option === "other"), ["other"]);
+        assert.equal(parseFeedbackPayload({ question: "use_case", option: "instagram", tool: "raffle", locale: "tr" }, locales), null);
         assert.ok(hasOptionLabel("instagram"));
+        assert.equal(optionEmoji("use_case", "other"), "💡");
+        assert.equal(optionEmoji("source", "other"), OPTION_EMOJI.other);
     });
 
     it("has its note copy in every locale", () => {
         for (const locale of locales) {
             const messages = JSON.parse(readFileSync(join(process.cwd(), "messages", `${locale}.json`), "utf8"));
             assert.ok(messages.feedback.idea?.title && messages.feedback.idea?.placeholder, locale);
+            assert.equal(messages.feedback.questions.use_case.options.idea, undefined, locale);
         }
     });
 });

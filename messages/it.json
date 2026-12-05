@@ -1742,12 +1742,11 @@
             "use_case": {
                 "title": "Per cosa era questa estrazione?",
                 "options": {
-                    "idea": "Ho un'altra idea",
                     "youtube": "Giveaway YouTube",
                     "school": "Scuola / classe",
                     "office": "Lavoro",
                     "friends": "Amici / famiglia",
-                    "other": "Altro"
+                    "other": "Ho un'altra idea"
                 }
             },
             "source": {

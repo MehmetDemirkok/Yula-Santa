@@ -1742,12 +1742,11 @@
             "use_case": {
                 "title": "이번 추첨은 어떤 용도였나요?",
                 "options": {
-                    "idea": "다른 생각이 있어요",
                     "youtube": "유튜브 이벤트",
                     "school": "학교 / 반",
                     "office": "직장",
                     "friends": "친구 / 가족",
-                    "other": "기타"
+                    "other": "다른 생각이 있어요"
                 }
             },
             "source": {

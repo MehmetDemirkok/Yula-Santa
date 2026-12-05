@@ -1744,12 +1744,11 @@
             "use_case": {
                 "title": "Bu çekilişi ne için yaptın?",
                 "options": {
-                    "idea": "Başka bir düşüncem var",
                     "youtube": "YouTube çekilişi",
                     "school": "Okul / sınıf",
                     "office": "İş yeri",
                     "friends": "Arkadaş / aile",
-                    "other": "Başka bir şey"
+                    "other": "Başka bir düşüncem var"
                 }
             },
             "source": {
