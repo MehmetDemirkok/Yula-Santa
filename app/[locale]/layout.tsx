@@ -255,6 +255,21 @@ export default async function LocaleLayout({
                 {/* Google AdSense Account Verification */}
                 <meta name="google-adsense-account" content={ADSENSE_CLIENT_ID} />
 
+                {/* AdSense: the script sits in the static HTML so AdSense can verify the site,
+                    but ad requests stay paused until the visitor allows advertising cookies
+                    (ConsentedAdSenseScript unpauses them). Paused, it requests no ads and sets
+                    no cookies. The pause line must run before the script: `defer` (not `async`,
+                    which React hoists above it) keeps the script in place and runs it after parsing. */}
+                <script
+                    id="adsense-pause"
+                    dangerouslySetInnerHTML={{ __html: '(window.adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1;' }}
+                />
+                <script
+                    defer
+                    src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
+                    crossOrigin="anonymous"
+                />
+
             </head>
             <body
                 className={`${inter.variable} ${plusJakartaSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
@@ -265,8 +280,8 @@ export default async function LocaleLayout({
                         {children}
                     </ClientLayout>
                 </NextIntlClientProvider>
-                {/* AdSense loads only after cookie consent; see the component. */}
-                <ConsentedAdSenseScript clientId={ADSENSE_CLIENT_ID} />
+                {/* Ad requests resume only after advertising consent; see the component. */}
+                <ConsentedAdSenseScript />
                 {GA_MEASUREMENT_ID && <ConsentedGoogleAnalytics measurementId={GA_MEASUREMENT_ID} />}
             </body>
         </html>

@@ -1,7 +1,6 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
-import Script from 'next/script';
+import { useEffect, useSyncExternalStore } from 'react';
 import { CONSENT_EVENT, hasAdsConsent } from '@/lib/analytics/client';
 
 function subscribe(onChange: () => void) {
@@ -10,28 +9,26 @@ function subscribe(onChange: () => void) {
 }
 
 const isAccepted = () => hasAdsConsent();
-// The server never knows the visitor's choice, so it never renders the script.
+// The server never knows the visitor's choice.
 const serverSnapshot = () => false;
 
 /**
- * Loads the AdSense script only after the visitor allows advertising cookies,
- * as the cookie banner and privacy notice promise. Declining, or not answering
- * yet, means Google's script never loads and sets no cookies.
+ * Resumes AdSense ad requests once the visitor allows advertising cookies.
  *
- * The `google-adsense-account` meta tag in the layout is separate and stays,
- * so site verification for AdSense approval keeps working.
+ * The AdSense script itself is in the layout's <head> (AdSense verifies the
+ * site by finding it there), preceded by `pauseAdRequests = 1`. While paused it
+ * requests no ads and Google sets no ad cookies; ad units pushed meanwhile are
+ * queued and filled when this sets the flag back to 0. Withdrawing consent
+ * reloads the page, which pauses requests again.
  */
-export function ConsentedAdSenseScript({ clientId }: { clientId: string }) {
+export function ConsentedAdSenseScript() {
     const accepted = useSyncExternalStore(subscribe, isAccepted, serverSnapshot);
-    if (!accepted) return null;
 
-    return (
-        <Script
-            id="adsense-script"
-            async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${clientId}`}
-            crossOrigin="anonymous"
-            strategy="afterInteractive"
-        />
-    );
+    useEffect(() => {
+        if (!accepted) return;
+        const queue = (window.adsbygoogle = window.adsbygoogle || []) as unknown[] & { pauseAdRequests?: number };
+        queue.pauseAdRequests = 0;
+    }, [accepted]);
+
+    return null;
 }
