@@ -179,7 +179,7 @@ The code also reads these optional variables; `PLAKA_SECRET` and `OPENAI_API_KEY
 
 - `/privacy` renders `lib/legal/privacyNotice.ts` (KVKK aydınlatma metni, Turkish governing plus English for every other locale), not `messages/*.json`. Its claims must match the code: update it whenever storage, retention, third parties or public display change.
 - `lib/legal/operator.ts` holds the operator's identity for `/privacy` and `/legal`; empty fields are hidden.
-- AdSense loads only after advertising consent (`components/ads/ConsentedAdSenseScript.tsx`, listening for `CONSENT_EVENT`). There is no IAB TCF CMP, so Google may limit ads for EEA/UK visitors. The `google-adsense-account` meta tag stays for site verification.
+- The AdSense script is in the layout's `<head>` on every page (AdSense verifies the site by finding it; the meta-tag method failed), preceded by `pauseAdRequests = 1`. It requests no ads and sets no ad cookies until advertising consent, when `components/ads/ConsentedAdSenseScript.tsx` (listening for `CONSENT_EVENT`) sets it to 0. `/privacy` says the script loads everywhere and shares the IP with Google. There is no IAB TCF CMP, so Google may limit ads for EEA/UK visitors. The `google-adsense-account` meta tag stays for site verification.
 - Results of past TikTok extension draws are kept for `/verify`; no TikTok comments are collected any more.
 
 ### Ads / SEO
