@@ -1205,7 +1205,7 @@
         "contact": "문의하기",
         "privacyPolicy": "개인정보처리방침",
         "legalInfo": "법적 고지",
-        "copyright": "© 2025 YulaSanta. All rights reserved.",
+        "copyright": "© {year} YulaSanta. All rights reserved.",
         "cookieDisclaimer": "필수 쿠키는 사이트 작동에 사용됩니다. 통계 및 광고 쿠키는 동의한 경우에만 사용되며, 선택은 “쿠키 설정”에서 언제든 바꿀 수 있습니다.",
         "cookieSettings": "쿠키 설정",
         "raffleTools": "추첨 도구",

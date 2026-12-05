@@ -12,6 +12,7 @@ import Link from 'next/link';
 import { HelpCircle, Home } from 'lucide-react';
 import { locales } from '@/i18n/config';
 import { getSEOMetadata, viewport } from '@/lib/seo';
+import { FAQ_EXTRA } from '@/lib/faqExtra';
 
 export { viewport };
 
@@ -52,13 +53,14 @@ export default async function FaqPage({ params }: Props) {
         if (!t.has(`q${i}`) || !t.has(`a${i}`)) break;
         items.push({ q: t(`q${i}`), a: t(`a${i}`) });
     }
+    const extraGroups = locale === 'tr' || locale === 'en' ? FAQ_EXTRA[locale] : [];
     const title = PAGE_TITLE[locale] || PAGE_TITLE.en;
     const subtitle = PAGE_SUBTITLE[locale] || PAGE_SUBTITLE.en;
 
     const jsonLd = {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: items.map((it) => ({
+        mainEntity: [...items, ...extraGroups.flatMap((g) => g.items)].map((it) => ({
             '@type': 'Question',
             name: it.q,
             acceptedAnswer: { '@type': 'Answer', text: it.a },
@@ -100,6 +102,27 @@ export default async function FaqPage({ params }: Props) {
                         </details>
                     ))}
                 </div>
+
+                {extraGroups.map((group) => (
+                    <section key={group.title} className="mt-12">
+                        <h2 className="font-heading text-headline-md text-[var(--text-primary)] mb-4">{group.title}</h2>
+                        <div className="space-y-3">
+                            {group.items.map((it) => (
+                                <details key={it.q} className="group ys-card overflow-hidden">
+                                    <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 sm:p-6 font-heading text-headline-md text-[var(--text-primary)]">
+                                        <span>{it.q}</span>
+                                        <span className="shrink-0 w-7 h-7 rounded-full bg-[var(--surface-2)] flex items-center justify-center text-[var(--text-muted)] transition-transform group-open:rotate-45">
+                                            +
+                                        </span>
+                                    </summary>
+                                    <div className="px-5 sm:px-6 pb-5 sm:pb-6 -mt-1 text-body-md text-[var(--text-secondary)]">
+                                        {it.a}
+                                    </div>
+                                </details>
+                            ))}
+                        </div>
+                    </section>
+                ))}
 
                 {/* CTA back home */}
                 <div className="text-center mt-12">

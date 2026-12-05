@@ -25,24 +25,15 @@ import { ThemeProvider } from "@/lib/ThemeContext";
 import { ToastProvider } from "@/lib/ToastContext";
 import { ToastContainer } from "@/components/ToastContainer";
 import { SuggestionHost } from "@/components/feedback/SuggestionHost";
-import { AdWrapper, BannerAd, AdvertiseHere } from "@/components/ads";
+import { AdWrapper, BannerAd } from "@/components/ads";
 import { AD_SLOTS, ADS_ENABLED } from "@/lib/ads/config";
-import { usePathname } from "@/i18n/navigation";
 
 interface ClientLayoutProps {
     children: ReactNode;
 }
 
-/**
- * Pages where the "advertise here" invite is left out: the home page stays
- * short, and on a Secret Santa result or personal link the invite would pull
- * attention from the moment people came for. Real ads (ADS_ENABLED) still show.
- */
-const NO_INVITE_PATHS = new Set(["/", "/s", "/result"]);
 
 export function ClientLayout({ children }: ClientLayoutProps) {
-    const showInvite = !NO_INVITE_PATHS.has(usePathname());
-
     return (
         // Session is read in the browser (/api/auth/session) so pages stay static.
         <SessionProvider refetchOnWindowFocus={false}>
@@ -66,18 +57,14 @@ export function ClientLayout({ children }: ClientLayoutProps) {
                     {children}
                 </div>
 
-                {/* Site geneli reklam alanı - Footer'dan hemen önce, tüm sayfalarda görünür.
-                    Reklam ağı yapılandırılmadıysa yerine "reklam ver" daveti gösterilir
-                    (NO_INVITE_PATHS'teki sayfalar hariç). */}
-                {(ADS_ENABLED || showInvite) && (
+                {/* Site geneli reklam alanı: footer'dan hemen önce. Reklam ağı yapılandırılmadıysa
+                    hiçbir şey gösterilmez; boş "reklam verin" kutuları AdSense incelemesinde
+                    düşük değerli içerik gibi görünür. */}
+                {ADS_ENABLED && (
                     <div className="w-full px-4">
-                        {ADS_ENABLED ? (
-                            <AdWrapper position="bottom" className="max-w-4xl mx-auto">
-                                <BannerAd adSlot={AD_SLOTS.BANNER_BOTTOM} />
-                            </AdWrapper>
-                        ) : (
-                            <AdvertiseHere className="max-w-4xl mx-auto mt-4" />
-                        )}
+                        <AdWrapper position="bottom" className="max-w-4xl mx-auto">
+                            <BannerAd adSlot={AD_SLOTS.BANNER_BOTTOM} />
+                        </AdWrapper>
                     </div>
                 )}
 

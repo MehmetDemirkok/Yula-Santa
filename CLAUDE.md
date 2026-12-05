@@ -67,7 +67,7 @@ The TikTok giveaway, its Chrome extension and the Apify follower check were remo
 ### Secret Santa
 
 - Logic lives in `lib/secretSanta/`: `draw.ts` (matching with "must not draw each other" rules, both directions; uniform rejection sampling first, capped backtracking as fallback, which also reports `impossible`), `link.ts` (personal links, `.ics`, `wa.me` URLs) and `storage.ts` (localStorage keys). Tests: `tests/secret-santa/`.
-- After the reveal, `/s` shows `components/secretSanta/StartOwnDrawCard.tsx`, inviting participants to run their own draw; its clicks are `cta_click` on the `/s` path, which the admin panel counts as link-to-draw conversion. `/result`'s link view has a "send to next" WhatsApp button and an all-sent state. The "advertise here" invite is hidden on `/`, `/s` and `/result` (`NO_INVITE_PATHS` in `ClientLayout.tsx`).
+- After the reveal, `/s` shows `components/secretSanta/StartOwnDrawCard.tsx`, inviting participants to run their own draw; its clicks are `cta_click` on the `/s` path, which the admin panel counts as link-to-draw conversion. `/result`'s link view has a "send to next" WhatsApp button and an all-sent state.
 - Personal links are `/s#<token>`: base64url JSON with the giver, receiver, the organizer's hint and event details. The token sits in the URL fragment so it never reaches the server, logs or analytics; it is not encrypted, and the organizer can open anyone's link (the UI says so). `/s` is static and noindex, so the WhatsApp preview is the same for everyone.
 - Rules: pairwise exclusions plus groups (`SantaGroup`; nobody draws someone in their own group, and `oversizedGroup` rejects a group bigger than everyone else combined).
 - `/result` offers "send everyone a link" (WhatsApp, e-mail via `mailto:`, SMS on touch devices, Web Share, copy), "show on this screen" (each name locks after one reveal) or "print cards". AI gift ideas send only the hint and budget text to `/api/suggest-gifts`, never names.
@@ -185,6 +185,8 @@ The code also reads these optional variables; `PLAKA_SECRET` and `OPENAI_API_KEY
 ### Ads / SEO
 
 - AdSense infra lives in `components/ads/` + `lib/ads/config.ts`, gated behind `NEXT_PUBLIC_ADSENSE_CLIENT_ID` / `NEXT_PUBLIC_AD_SLOT_*` env vars (see README for the full list).
+- With no ad network configured, `ClientLayout` shows nothing in the ad slot. The old "advertise here" invite (`components/ads/AdvertiseHere.tsx`) is no longer rendered, because empty ad placeholders count against AdSense review.
+- AdSense rejected the site for "low-value content", so tool pages carry a visible long-form guide: `components/seo/ToolGuideSection.tsx` with copy in `lib/toolGuides.ts` (tr and en only; other locales render nothing). `/faq` adds the tr/en groups in `lib/faqExtra.ts` after the translated `meta.faq` items. Their claims must match the tools.
 - `components/seo/` (JsonLd, per-tool/per-page SEO sections) and `lib/seo.ts` / `lib/pageSeoCopy.ts` centralize structured data and per-page SEO copy (`lib/secretSantaSeoCopy.ts` holds the long `/secret-santa` copy per locale; its claims must match how the tool works); `app/sitemap.ts` / `app/robots.ts` generate the sitemap/robots files.
 
 ### Themes

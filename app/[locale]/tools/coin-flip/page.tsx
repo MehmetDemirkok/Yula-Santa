@@ -4,6 +4,7 @@ import { getSEOMetadata, viewport } from '@/lib/seo';
 import { locales } from '@/i18n/config';
 export { viewport };
 import CoinFlipClient from './CoinFlipClient';
+import ToolGuideSection from '@/components/seo/ToolGuideSection';
 
 // Generate static paths for all locales
 export function generateStaticParams() {
@@ -19,6 +20,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     });
 }
 
-export default function Page() {
-    return <CoinFlipClient />;
+export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+    const { locale } = await params;
+    return (
+        <>
+            <CoinFlipClient />
+            <ToolGuideSection locale={locale} guide="coinFlip" />
+        </>
+    );
 }
