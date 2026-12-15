@@ -13,7 +13,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowRight, Loader2, Send, Sparkles, X } from "lucide-react";
+import { ArrowRight, Loader2, Send, X } from "lucide-react";
 import { QUESTIONS, MAX_TEXT_LENGTH, isIdeaNote, optionEmoji, type FeedbackTool, type QuestionId } from "@/lib/feedback/questions";
 import { sendFeedback } from "@/lib/feedback/client";
 import { useToast } from "@/lib/ToastContext";
@@ -85,7 +85,7 @@ export function FeedbackDialog(props: Props) {
 
     const options = QUESTIONS[question] as readonly string[];
     const isIdea = isDraw && selected !== null && isIdeaNote(question, selected);
-    const heading = isIdea ? t("idea.title") : t(`questions.${question}.title`);
+    const noteLabel = isIdea ? t("idea.title") : t("notePrompt");
     const notePlaceholder = isIdea ? t("idea.placeholder") : isDraw ? t("otherPlaceholder") : t("suggestion.placeholder");
 
     return (
@@ -101,27 +101,22 @@ export function FeedbackDialog(props: Props) {
                 aria-labelledby={titleId}
                 className="relative w-full max-w-[520px] overflow-hidden rounded-t-[20px] border border-[var(--card-border)] bg-[var(--surface-1)] shadow-[var(--shadow-xl)] animate-zoom-in sm:rounded-[20px] motion-reduce:animate-none"
             >
-                <div className="h-[4px] w-full bg-gradient-to-r from-[var(--santa-red)] via-[var(--gold)] to-[var(--indigo-accent)]" aria-hidden />
                 <button
                     type="button"
                     onClick={dismiss}
                     aria-label={isDraw ? t("skip") : t("suggestion.close")}
-                    className="absolute right-[10px] top-[14px] flex h-[40px] w-[40px] items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text-primary)]"
+                    className="absolute right-[10px] top-[10px] flex h-[40px] w-[40px] items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text-primary)]"
                 >
                     <X className="h-[18px] w-[18px]" aria-hidden />
                 </button>
 
-                <div className="px-[20px] pb-[max(20px,env(safe-area-inset-bottom))] pt-[18px] sm:px-[24px] sm:pb-[24px]">
+                <div className="px-[20px] pb-[max(20px,env(safe-area-inset-bottom))] pt-[22px] sm:px-[24px] sm:pb-[24px] sm:pt-[24px]">
                     {isDraw ? (
                         <>
-                            <span className="inline-flex items-center gap-[6px] rounded-full bg-[var(--santa-red)]/10 px-[10px] py-[4px] text-[12px] font-bold text-[var(--santa-red)]">
-                                <Sparkles className="h-[13px] w-[13px]" aria-hidden />
-                                {t("badge")}
-                            </span>
-                            <p className="mt-[10px] pr-[36px] text-[13px] leading-snug text-[var(--text-muted)]">{t("subtitle")}</p>
-                            <h2 id={titleId} className="mt-[6px] pr-[36px] font-heading text-[20px] font-bold leading-tight text-[var(--text-primary)]">
-                                {heading}
+                            <h2 id={titleId} className="pr-[36px] font-heading text-[20px] font-bold leading-tight text-[var(--text-primary)]">
+                                {t(`questions.${question}.title`)}
                             </h2>
+                            <p className="mt-[6px] pr-[36px] text-[13px] leading-snug text-[var(--text-muted)]">{t("subtitle")}</p>
                         </>
                     ) : (
                         <>
@@ -134,7 +129,7 @@ export function FeedbackDialog(props: Props) {
 
                     {isDraw ? (
                         <>
-                            <div className="mt-[16px] grid grid-cols-2 gap-[8px]">
+                            <div className="mt-[18px] grid grid-cols-2 gap-[8px]">
                                 {options.map((option, index) => {
                                     const active = selected === option;
                                     return (
@@ -144,10 +139,10 @@ export function FeedbackDialog(props: Props) {
                                             type="button"
                                             aria-pressed={active}
                                             onClick={() => choose(option)}
-                                            className={`flex h-[56px] items-center gap-[10px] rounded-[12px] border px-[12px] text-left text-[14px] font-semibold leading-tight text-[var(--text-primary)] transition hover:-translate-y-[1px] hover:border-[var(--santa-red)] hover:shadow-[var(--shadow-md)] active:translate-y-0 motion-reduce:transition-none ${
+                                            className={`flex h-[52px] items-center gap-[10px] rounded-[12px] border px-[12px] text-left text-[14px] font-semibold leading-tight text-[var(--text-primary)] transition-colors ${
                                                 active
-                                                    ? "border-[var(--santa-red)] bg-[color-mix(in_srgb,var(--santa-red)_8%,var(--card-bg))] shadow-[var(--shadow-md)]"
-                                                    : "border-[var(--border-medium)] bg-[var(--card-bg)]"
+                                                    ? "border-[var(--santa-red)] bg-[color-mix(in_srgb,var(--santa-red)_8%,var(--card-bg))]"
+                                                    : "border-[var(--border-light)] bg-[var(--card-bg)] hover:border-[var(--border-medium)] hover:bg-[var(--surface-2)]"
                                             } ${options.length % 2 === 1 && index === options.length - 1 ? "col-span-2" : ""}`}
                                         >
                                             <span className="text-[20px]" aria-hidden>{optionEmoji(question, option)}</span>
@@ -160,7 +155,7 @@ export function FeedbackDialog(props: Props) {
                             {selected !== null && (
                                 <div className="mt-[14px]">
                                     <label htmlFor={`${titleId}-note`} className="mb-[6px] block text-[13px] font-semibold text-[var(--text-primary)]">
-                                        {t("notePrompt")}
+                                        {noteLabel}
                                     </label>
                                     <textarea
                                         id={`${titleId}-note`}

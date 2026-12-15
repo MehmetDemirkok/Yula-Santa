@@ -136,8 +136,8 @@ describe("parseFeedbackState", () => {
     it("survives junk and drops unknown question ids", () => {
         assert.deepEqual(parseFeedbackState("{not json"), fresh());
         assert.deepEqual(parseFeedbackState(null), fresh());
-        const parsed = parseFeedbackState(JSON.stringify({ draws: 3.7, answered: ["next_feature", "next_feature", "hack", "suggestion"], skipsInRow: -2 }));
-        assert.deepEqual(parsed, { draws: 3, lastShownAt: null, answered: ["next_feature"], skipsInRow: 0 });
+        const parsed = parseFeedbackState(JSON.stringify({ draws: 3.7, answered: ["site_feedback", "site_feedback", "hack", "next_feature", "suggestion"], skipsInRow: -2 }));
+        assert.deepEqual(parsed, { draws: 3, lastShownAt: null, answered: ["site_feedback"], skipsInRow: 0 });
     });
 });
 
@@ -165,7 +165,7 @@ describe("question copy", () => {
 describe("buildFeedbackEmail", () => {
     it("escapes the note in HTML and keeps it intact in plain text", () => {
         const mail = buildFeedbackEmail(
-            { question: "next_feature", option: "other", tool: "secret_santa", locale: "tr", text: "<script>alert(1)</script> & logo" },
+            { question: "site_feedback", option: "other", tool: "secret_santa", locale: "tr", text: "<script>alert(1)</script> & logo" },
             "42"
         );
         assert.ok(!mail.html.includes("<script>"));

@@ -1726,10 +1726,10 @@
     },
     "feedback": {
         "badge": "결과가 나왔어요!",
-        "subtitle": "결과 전에 짧은 설문이 있어요. 아이디어를 나누면 결과가 열려요.",
+        "subtitle": "결과 전에 짧은 질문 하나만 드릴게요. 사이트 개선을 도와주세요.",
         "notePrompt": "조금 더 자세히 알려 주세요",
         "skip": "건너뛰고 결과 보기",
-        "anonymous": "익명 · YulaSanta를 무료로 유지하는 데 도움이 돼요",
+        "anonymous": "익명 피드백",
         "otherPlaceholder": "짧게 적어 주세요… 무엇이 부족한가요?",
         "noNames": "참가자 이름은 적지 말아 주세요.",
         "sendAndReveal": "보내고 결과 보기",
@@ -1769,6 +1769,16 @@
                     "entry_form": "참가 신청 양식",
                     "live_screen": "라이브 방송 화면",
                     "mobile_app": "모바일 앱",
+                    "other": "다른 아이디어가 있어요"
+                }
+            },
+            "site_feedback": {
+                "title": "사이트의 디자인과 사용성을 어떻게 개선할까요?",
+                "options": {
+                    "design": "디자인·화면",
+                    "mobile": "모바일 사용성",
+                    "ease": "사용 편의성",
+                    "speed": "속도·성능",
                     "other": "다른 아이디어가 있어요"
                 }
             },

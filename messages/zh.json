@@ -1726,10 +1726,10 @@
     },
     "feedback": {
         "badge": "结果已出炉！",
-        "subtitle": "查看结果前先做个小调查。分享你的想法，结果就会显示。",
+        "subtitle": "查看结果前只有一个小问题，帮助我们改进网站。",
         "notePrompt": "请再多说一点",
         "skip": "跳过，查看结果",
-        "anonymous": "匿名 · 帮助我们让 YulaSanta 保持免费",
+        "anonymous": "匿名反馈",
         "otherPlaceholder": "简单写几句…还缺什么？",
         "noNames": "请不要填写参与者姓名。",
         "sendAndReveal": "发送并查看结果",
@@ -1769,6 +1769,16 @@
                     "entry_form": "报名表单",
                     "live_screen": "直播大屏模式",
                     "mobile_app": "手机应用",
+                    "other": "我有别的想法"
+                }
+            },
+            "site_feedback": {
+                "title": "网站的界面和易用性还有哪些可以改进？",
+                "options": {
+                    "design": "外观与设计",
+                    "mobile": "手机使用体验",
+                    "ease": "操作便捷性",
+                    "speed": "速度与性能",
                     "other": "我有别的想法"
                 }
             },

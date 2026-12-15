@@ -1727,10 +1727,10 @@
     },
     "feedback": {
         "badge": "Dein Ergebnis ist da!",
-        "subtitle": "Vorher eine kurze Umfrage. Teile deine Idee und das Ergebnis öffnet sich.",
+        "subtitle": "Vor dem Ergebnis eine kurze Frage. Hilf uns, die Seite besser zu machen.",
         "notePrompt": "Erzähl uns etwas mehr",
         "skip": "Überspringen, Ergebnis zeigen",
-        "anonymous": "Anonym · hilft uns, YulaSanta kostenlos zu halten",
+        "anonymous": "Anonymes Feedback",
         "otherPlaceholder": "Kurz schreiben… Was fehlt?",
         "noNames": "Bitte keine Teilnehmernamen eingeben.",
         "sendAndReveal": "Senden und Ergebnis zeigen",
@@ -1770,6 +1770,16 @@
                     "entry_form": "Teilnahmeformular",
                     "live_screen": "Livestream-Ansicht",
                     "mobile_app": "Mobile App",
+                    "other": "Ich habe eine andere Idee"
+                }
+            },
+            "site_feedback": {
+                "title": "Was sollten wir an Aussehen und Bedienung der Seite verbessern?",
+                "options": {
+                    "design": "Aussehen und Design",
+                    "mobile": "Mobile Nutzung",
+                    "ease": "Bedienung",
+                    "speed": "Geschwindigkeit",
                     "other": "Ich habe eine andere Idee"
                 }
             },

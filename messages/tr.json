@@ -1728,10 +1728,10 @@
     },
     "feedback": {
         "badge": "Sonuç hazır!",
-        "subtitle": "Açmadan önce kısa bir anket. Fikrini paylaş, sonucu açalım.",
+        "subtitle": "Sonuçtan önce tek bir soru. Siteyi daha iyi yapmamıza yardımcı ol.",
         "notePrompt": "Bunu biraz açar mısın?",
         "skip": "Atla, sonucu göster",
-        "anonymous": "Anonim · YulaSanta'yı ücretsiz geliştirmemize yardım eder",
+        "anonymous": "Anonim geri bildirim",
         "otherPlaceholder": "Kısaca yaz… Ne eksik, ne olsun?",
         "noNames": "Lütfen katılımcı ismi yazma.",
         "sendAndReveal": "Gönder ve sonucu göster",
@@ -1771,6 +1771,16 @@
                     "entry_form": "Katılım formu",
                     "live_screen": "Canlı yayın ekranı",
                     "mobile_app": "Mobil uygulama",
+                    "other": "Başka bir fikrim var"
+                }
+            },
+            "site_feedback": {
+                "title": "Sitenin görünümü ve kullanımı için neyi iyileştirelim?",
+                "options": {
+                    "design": "Görünüm ve tasarım",
+                    "mobile": "Mobil kullanım",
+                    "ease": "Kullanım kolaylığı",
+                    "speed": "Hız ve performans",
                     "other": "Başka bir fikrim var"
                 }
             },

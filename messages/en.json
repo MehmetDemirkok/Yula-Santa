@@ -1727,10 +1727,10 @@
     },
     "feedback": {
         "badge": "Your result is ready!",
-        "subtitle": "One quick survey before the result. Share your idea and we'll open it.",
+        "subtitle": "One quick question before your result. Help us improve the site.",
         "notePrompt": "Tell us a bit more",
         "skip": "Skip, show the result",
-        "anonymous": "Anonymous · helps us keep YulaSanta free",
+        "anonymous": "Anonymous feedback",
         "otherPlaceholder": "Tell us briefly… What's missing?",
         "noNames": "Please don't type participant names.",
         "sendAndReveal": "Send and show the result",
@@ -1770,6 +1770,16 @@
                     "entry_form": "Entry form",
                     "live_screen": "Live stream screen",
                     "mobile_app": "Mobile app",
+                    "other": "I have another idea"
+                }
+            },
+            "site_feedback": {
+                "title": "What should we improve about the site's look and usability?",
+                "options": {
+                    "design": "Look and design",
+                    "mobile": "Mobile experience",
+                    "ease": "Ease of use",
+                    "speed": "Speed and performance",
                     "other": "I have another idea"
                 }
             },

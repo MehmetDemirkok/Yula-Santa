@@ -1726,10 +1726,10 @@
     },
     "feedback": {
         "badge": "Seu resultado está pronto!",
-        "subtitle": "Antes, uma pesquisa rápida. Compartilhe sua ideia e o resultado abre.",
+        "subtitle": "Uma pergunta rápida antes do resultado. Ajude-nos a melhorar o site.",
         "notePrompt": "Conte um pouco mais",
         "skip": "Pular, ver o resultado",
-        "anonymous": "Anônimo · ajuda a manter o YulaSanta grátis",
+        "anonymous": "Feedback anônimo",
         "otherPlaceholder": "Conte rapidinho… O que está faltando?",
         "noNames": "Por favor, não escreva nomes de participantes.",
         "sendAndReveal": "Enviar e ver o resultado",
@@ -1769,6 +1769,16 @@
                     "entry_form": "Formulário de inscrição",
                     "live_screen": "Tela para live",
                     "mobile_app": "App para celular",
+                    "other": "Tenho outra ideia"
+                }
+            },
+            "site_feedback": {
+                "title": "O que podemos melhorar na aparência e usabilidade do site?",
+                "options": {
+                    "design": "Aparência e design",
+                    "mobile": "Uso no celular",
+                    "ease": "Facilidade de uso",
+                    "speed": "Velocidade e desempenho",
                     "other": "Tenho outra ideia"
                 }
             },

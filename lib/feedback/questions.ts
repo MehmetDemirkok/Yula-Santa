@@ -9,7 +9,10 @@
 export const QUESTIONS = {
     use_case: ["youtube", "school", "office", "friends", "other"],
     source: ["google", "ai", "social", "friend", "whatsapp", "other"],
+    /** Kept for old answers; no longer asked. */
     next_feature: ["instagram_comments", "branding", "entry_form", "live_screen", "mobile_app", "other"],
+    /** Site appearance and usability feedback. */
+    site_feedback: ["design", "mobile", "ease", "speed", "other"],
     pricing: ["free_ads", "small_monthly", "per_draw", "business", "other"],
     recommend: ["love", "like", "meh", "dislike", "other"],
     /** Not in the rotation: the footer's "send a suggestion" form, text only. */
@@ -20,7 +23,7 @@ export type QuestionId = keyof typeof QUESTIONS;
 export type OptionId<Q extends QuestionId = QuestionId> = (typeof QUESTIONS)[Q][number];
 
 /** The single survey question asked before the Secret Santa result. */
-export const ROTATION: readonly QuestionId[] = ["next_feature"];
+export const ROTATION: readonly QuestionId[] = ["site_feedback"];
 
 /** How many survey questions are asked in a row before the result is shown. */
 export const QUESTIONS_PER_DRAW = 1;
@@ -54,6 +57,10 @@ export const OPTION_EMOJI: Record<string, string> = {
     entry_form: "📝",
     live_screen: "📺",
     mobile_app: "📲",
+    design: "🎨",
+    mobile: "📱",
+    ease: "🧭",
+    speed: "⚡",
     free_ads: "🆓",
     small_monthly: "☕",
     per_draw: "🎟️",
@@ -65,8 +72,9 @@ export const OPTION_EMOJI: Record<string, string> = {
     other: "✍️",
 };
 
-/** In `use_case`, "other" is "I have another idea": it opens a "help us improve the app" note. */
-export const isIdeaNote = (question: QuestionId, option: string) => question === "use_case" && option === "other";
+/** "Other" is "I have another idea": it opens a "help us improve the app" note. */
+export const isIdeaNote = (question: QuestionId, option: string) =>
+    option === "other" && (question === "use_case" || question === "next_feature" || question === "site_feedback");
 
 export function optionEmoji(question: QuestionId, option: string): string {
     return isIdeaNote(question, option) ? "💡" : OPTION_EMOJI[option];
