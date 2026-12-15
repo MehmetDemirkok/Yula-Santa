@@ -1728,7 +1728,7 @@
     },
     "feedback": {
         "badge": "Sonuç hazır!",
-        "subtitle": "Açmadan önce tek bir soru. Seçtiğin an sonuç açılır.",
+        "subtitle": "Açmadan önce iki kısa soru. Cevapladığın an sonuç açılır.",
         "skip": "Atla, sonucu göster",
         "anonymous": "Anonim · YulaSanta'yı ücretsiz geliştirmemize yardım eder",
         "otherPlaceholder": "Kısaca yaz… Ne eksik, ne olsun?",

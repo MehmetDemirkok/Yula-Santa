@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { locales } from "../../i18n/config";
 import { ALL_OPTIONS, hasOptionLabel, QUESTION_LABELS } from "../../lib/feedback/labels";
-import { OPTION_EMOJI, MAX_TEXT_LENGTH, QUESTIONS, ROTATION, cleanFeedbackText, optionEmoji, parseFeedbackPayload } from "../../lib/feedback/questions";
+import { OPTION_EMOJI, MAX_TEXT_LENGTH, QUESTIONS, QUESTIONS_PER_DRAW, ROTATION, cleanFeedbackText, optionEmoji, parseFeedbackPayload } from "../../lib/feedback/questions";
 import {
     ASK_INTERVAL_DAYS,
     BACKOFF_DAYS,
@@ -24,7 +24,7 @@ const T0 = 1_800_000_000_000;
 const fresh = (): FeedbackState => ({ ...EMPTY_STATE, answered: [] });
 
 describe("parseFeedbackPayload", () => {
-    const base = { question: "use_case", option: "youtube", tool: "raffle", locale: "tr" };
+    const base = { question: "use_case", option: "youtube", tool: "secret_santa", locale: "tr" };
 
     it("accepts a known question, option, tool and locale", () => {
         assert.deepEqual(parseFeedbackPayload(base, locales), { ...base, text: null });
@@ -34,6 +34,7 @@ describe("parseFeedbackPayload", () => {
         assert.equal(parseFeedbackPayload({ ...base, question: "nope" }, locales), null);
         assert.equal(parseFeedbackPayload({ ...base, option: "google" }, locales), null);
         assert.equal(parseFeedbackPayload({ ...base, tool: "dice" }, locales), null);
+        assert.equal(parseFeedbackPayload({ ...base, tool: "raffle" }, locales), null);
         assert.equal(parseFeedbackPayload({ ...base, locale: "xx" }, locales), null);
         assert.equal(parseFeedbackPayload({ ...base, question: "__proto__" }, locales), null);
         assert.equal(parseFeedbackPayload(null, locales), null);
@@ -55,7 +56,7 @@ describe("parseFeedbackPayload", () => {
 describe("use_case \"I have another idea\"", () => {
     it("is the only free-text option and replaces the retired Instagram one", () => {
         assert.deepEqual(QUESTIONS.use_case.filter((option) => option === "other"), ["other"]);
-        assert.equal(parseFeedbackPayload({ question: "use_case", option: "instagram", tool: "raffle", locale: "tr" }, locales), null);
+        assert.equal(parseFeedbackPayload({ question: "use_case", option: "instagram", tool: "secret_santa", locale: "tr" }, locales), null);
         assert.ok(hasOptionLabel("instagram"));
         assert.equal(optionEmoji("use_case", "other"), "💡");
         assert.equal(optionEmoji("source", "other"), OPTION_EMOJI.other);
@@ -80,52 +81,54 @@ describe("cleanFeedbackText", () => {
 });
 
 describe("planDraw", () => {
-    it("asks on the very first draw, starting with the first question", () => {
-        const { state, question } = planDraw(fresh(), T0);
+    it("asks two questions on the very first draw, starting with the first ones in the rotation", () => {
+        const { state, questions } = planDraw(fresh(), T0);
         assert.equal(FIRST_ASK_DRAW, 1);
-        assert.equal(question, ROTATION[0]);
+        assert.equal(QUESTIONS_PER_DRAW, 2);
+        assert.deepEqual(questions, ROTATION.slice(0, 2));
         assert.equal(state.draws, 1);
         assert.equal(state.lastShownAt, T0);
     });
 
-    it("asks the next unanswered question on every following draw", () => {
+    it("asks the remaining questions on following draws, two at a time", () => {
         assert.equal(ASK_INTERVAL_DAYS, 0);
         let state = fresh();
-        const asked = [];
+        const asked: string[] = [];
         for (let i = 0; i < ROTATION.length; i++) {
             const plan = planDraw(state, T0 + i);
-            asked.push(plan.question);
-            state = recordAnswer(plan.state, plan.question!);
+            if (plan.questions.length === 0) break;
+            asked.push(...plan.questions);
+            state = plan.questions.reduce((s, question) => recordAnswer(s, question), plan.state);
         }
         assert.deepEqual(asked, [...ROTATION]);
     });
 
-    it("repeats a skipped question on the next draw", () => {
-        let { state, question } = planDraw(fresh(), T0);
+    it("repeats skipped questions on the next draw", () => {
+        let { state, questions } = planDraw(fresh(), T0);
         state = recordSkip(state);
-        ({ question } = planDraw(state, T0 + 1));
-        assert.equal(question, ROTATION[0]);
+        ({ questions } = planDraw(state, T0 + 1));
+        assert.deepEqual(questions, ROTATION.slice(0, 2));
     });
 
     it(`pauses ${BACKOFF_DAYS} day(s) after ${SKIPS_BEFORE_BACKOFF} skips in a row`, () => {
         let state: FeedbackState = { ...fresh(), draws: 5, lastShownAt: T0 };
         for (let i = 0; i < SKIPS_BEFORE_BACKOFF - 1; i++) state = recordSkip(state);
-        assert.notEqual(planDraw(state, T0 + 1).question, null, "not yet backing off");
+        assert.ok(planDraw(state, T0 + 1).questions.length > 0, "not yet backing off");
         state = recordSkip(state);
-        assert.equal(planDraw(state, T0 + BACKOFF_DAYS * DAY - 1).question, null);
-        assert.notEqual(planDraw(state, T0 + BACKOFF_DAYS * DAY).question, null);
+        assert.equal(planDraw(state, T0 + BACKOFF_DAYS * DAY - 1).questions.length, 0);
+        assert.ok(planDraw(state, T0 + BACKOFF_DAYS * DAY).questions.length > 0);
         assert.equal(recordAnswer(state, ROTATION[0]).skipsInRow, 0);
     });
 
     it("stops for good once every question is answered", () => {
         let state: FeedbackState = { ...fresh(), draws: 10 };
         for (const id of ROTATION) state = recordAnswer(state, id);
-        assert.equal(planDraw(state, T0 + 365 * DAY).question, null);
+        assert.equal(planDraw(state, T0 + 365 * DAY).questions.length, 0);
     });
 
     it("treats a clock set backwards as just shown", () => {
         const state: FeedbackState = { ...fresh(), draws: 5, lastShownAt: T0 };
-        assert.equal(planDraw(state, T0 - DAY).question, null);
+        assert.equal(planDraw(state, T0 - DAY).questions.length, 0);
     });
 });
 
@@ -162,7 +165,7 @@ describe("question copy", () => {
 describe("buildFeedbackEmail", () => {
     it("escapes the note in HTML and keeps it intact in plain text", () => {
         const mail = buildFeedbackEmail(
-            { question: "next_feature", option: "other", tool: "raffle", locale: "tr", text: "<script>alert(1)</script> & logo" },
+            { question: "next_feature", option: "other", tool: "secret_santa", locale: "tr", text: "<script>alert(1)</script> & logo" },
             "42"
         );
         assert.ok(!mail.html.includes("<script>"));

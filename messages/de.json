@@ -1727,7 +1727,7 @@
     },
     "feedback": {
         "badge": "Dein Ergebnis ist da!",
-        "subtitle": "Vorher nur eine kurze Frage. Antwort antippen und das Ergebnis öffnet sich.",
+        "subtitle": "Vorher zwei kurze Fragen. Beantworte sie und das Ergebnis öffnet sich.",
         "skip": "Überspringen, Ergebnis zeigen",
         "anonymous": "Anonym · hilft uns, YulaSanta kostenlos zu halten",
         "otherPlaceholder": "Kurz schreiben… Was fehlt?",

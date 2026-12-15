@@ -35,11 +35,11 @@ function writeState(state: FeedbackState) {
     }
 }
 
-/** Counts a finished draw and returns the question to show before its result, if any. */
-export function nextQuestionForDraw(): QuestionId | null {
-    const { state, question } = planDraw(readState(), Date.now());
+/** Counts a finished draw and returns the questions to show before its result, in order. */
+export function nextQuestionsForDraw(): QuestionId[] {
+    const { state, questions } = planDraw(readState(), Date.now());
     writeState(state);
-    return question;
+    return questions;
 }
 
 export function markAnswered(question: QuestionId) {

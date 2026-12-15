@@ -2,14 +2,15 @@
  * When to ask. Pure and client-safe; the state lives in localStorage
  * (`FEEDBACK_STORAGE_KEY`) and is read and written by lib/feedback/client.ts.
  *
- * Rules, so the question stays a small favour and never a toll:
- * - asked from `FIRST_ASK_DRAW`, then on every draw while questions remain
- *   (`ASK_INTERVAL_DAYS` is the minimum gap; 0 means none);
+ * Rules, so the questions stay a small favour and never a toll:
+ * - up to `QUESTIONS_PER_DRAW` questions are asked from `FIRST_ASK_DRAW`,
+ *   then on every draw while questions remain (`ASK_INTERVAL_DAYS` is the
+ *   minimum gap; 0 means none);
  * - after `SKIPS_BEFORE_BACKOFF` skips in a row, a pause of `BACKOFF_DAYS`;
  * - each question once; when all are answered, never again.
  */
 
-import { ROTATION, type QuestionId } from "./questions";
+import { QUESTIONS_PER_DRAW, ROTATION, type QuestionId } from "./questions";
 
 export const FEEDBACK_STORAGE_KEY = "yulasanta_feedback_v1";
 
@@ -48,22 +49,23 @@ export function parseFeedbackState(raw: string | null): FeedbackState {
 }
 
 /**
- * Counts this draw and returns the question to ask before its result, or null.
- * The caller saves `state` either way so the draw count keeps growing.
+ * Counts this draw and returns the questions to ask before its result, in
+ * order (up to `QUESTIONS_PER_DRAW`), or an empty list. The caller saves
+ * `state` either way so the draw count keeps growing.
  */
-export function planDraw(previous: FeedbackState, now: number): { state: FeedbackState; question: QuestionId | null } {
+export function planDraw(previous: FeedbackState, now: number): { state: FeedbackState; questions: QuestionId[] } {
     const state: FeedbackState = { ...previous, answered: [...previous.answered], draws: previous.draws + 1 };
-    const question = ROTATION.find((id) => !state.answered.includes(id)) ?? null;
-    if (!question || state.draws < FIRST_ASK_DRAW) return { state, question: null };
+    const remaining = ROTATION.filter((id) => !state.answered.includes(id));
+    if (remaining.length === 0 || state.draws < FIRST_ASK_DRAW) return { state, questions: [] };
 
     if (state.lastShownAt !== null) {
         const gapDays = state.skipsInRow >= SKIPS_BEFORE_BACKOFF ? BACKOFF_DAYS : ASK_INTERVAL_DAYS;
         // A clock set backwards counts as "just shown".
-        if (now < state.lastShownAt || now - state.lastShownAt < gapDays * DAY_MS) return { state, question: null };
+        if (now < state.lastShownAt || now - state.lastShownAt < gapDays * DAY_MS) return { state, questions: [] };
     }
 
     state.lastShownAt = now;
-    return { state, question };
+    return { state, questions: remaining.slice(0, QUESTIONS_PER_DRAW) };
 }
 
 export function recordAnswer(state: FeedbackState, question: QuestionId): FeedbackState {

@@ -24,7 +24,6 @@ import { Input } from "@/components/ui/Input";
 import { WheelStage, type WheelStageHandle } from "@/components/wheel/WheelStage";
 import { WinnerSheet } from "@/components/wheel/WinnerSheet";
 import { SaveDrawButton } from "@/components/drawHistory/SaveDrawButton";
-import { useDrawFeedback } from "@/components/feedback/useDrawFeedback";
 import { celebrate } from "@/lib/celebrate";
 import { secureRandomInt, secureShuffle } from "@/lib/random";
 import { useTheme } from "@/lib/ThemeContext";
@@ -59,7 +58,6 @@ function loadSaved(): Partial<SavedState> | null {
 
 export function WheelClient() {
     const t = useTranslations("tools.wheelOfFortuneContent");
-    const { run: runFeedback, element: feedbackElement } = useDrawFeedback("wheel");
     const locale = useLocale();
     const { resolvedTheme } = useTheme();
 
@@ -249,10 +247,9 @@ export function WheelClient() {
             if (soundOn) audio.win();
             if (navigator.vibrate) navigator.vibrate([30, 40, 60]);
             celebrate({ colors: [...WHEEL_COLORS, "#FFE08A"] });
-            // The feedback question, when due, comes before the winner sheet.
-            revealTimerRef.current = window.setTimeout(() => runFeedback(() => setSheetOpen(true)), REVEAL_DELAY_MS);
+            revealTimerRef.current = window.setTimeout(() => setSheetOpen(true), REVEAL_DELAY_MS);
         },
-        [audio, runFeedback, segments, soundOn]
+        [audio, segments, soundOn]
     );
 
     const removeWinner = useCallback(() => {
@@ -339,7 +336,6 @@ export function WheelClient() {
 
     return (
         <div className="ys-page-shell px-4 pb-24 pt-[28px] sm:px-6 sm:pb-12 sm:pt-6 lg:px-8">
-            {feedbackElement}
             <div className="mx-auto max-w-6xl">
                 <header className="mb-2 flex items-center gap-1 sm:mb-5 sm:gap-3">
                     <Link

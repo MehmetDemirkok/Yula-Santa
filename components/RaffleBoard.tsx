@@ -24,7 +24,6 @@ import { AD_SLOTS } from "@/lib/ads/config";
 import { cn } from "@/lib/utils";
 import { celebrate } from "@/lib/celebrate";
 import { SaveDrawButton } from "@/components/drawHistory/SaveDrawButton";
-import { useDrawFeedback } from "@/components/feedback/useDrawFeedback";
 
 interface RaffleBoardProps {
     title: string;
@@ -49,7 +48,6 @@ export default function RaffleBoard({
 }: RaffleBoardProps) {
     const { t } = useLanguage();
     const { toast } = useToast();
-    const feedback = useDrawFeedback("raffle");
 
     const [participants, setParticipants] = useState<string[]>([]);
     const [name, setName] = useState("");
@@ -121,15 +119,12 @@ export default function RaffleBoard({
             clearInterval(interval);
             const shuffled = secureShuffle(participants);
             trackDraw("raffle", { participants: participants.length, winners: winnerCount });
-            // The result is fixed above; the feedback question may only delay showing it.
-            feedback.run(() => {
-                setWinners(shuffled.slice(0, winnerCount));
-                setBackups(shuffled.slice(winnerCount, winnerCount + backupCount));
-                setIsRolling(false);
-                setShowResults(true);
-                setDrawnAt(new Date().toISOString());
-                celebrate();
-            });
+            setWinners(shuffled.slice(0, winnerCount));
+            setBackups(shuffled.slice(winnerCount, winnerCount + backupCount));
+            setIsRolling(false);
+            setShowResults(true);
+            setDrawnAt(new Date().toISOString());
+            celebrate();
         }, 2600);
     };
 
@@ -177,7 +172,6 @@ export default function RaffleBoard({
 
     return (
         <main className="ys-page-shell !min-h-0 flex flex-col items-center pt-[56px] px-3 sm:px-4 pb-6 relative overflow-hidden transition-colors duration-300">
-            {feedback.element}
             <div className={`absolute top-0 left-0 w-64 h-64 ${accentGlow} rounded-full blur-[90px] opacity-40 -translate-x-1/3 -translate-y-1/3`} />
             <div className={`absolute bottom-0 right-0 w-72 h-72 ${accentGlow} rounded-full blur-[90px] opacity-30 translate-x-1/3 translate-y-1/3`} />
 

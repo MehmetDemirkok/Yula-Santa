@@ -1726,7 +1726,7 @@
     },
     "feedback": {
         "badge": "结果已出炉！",
-        "subtitle": "打开前先问一个小问题。选一个答案，结果就会显示。",
+        "subtitle": "打开前先回答两个小问题。答完结果就会显示。",
         "skip": "跳过，查看结果",
         "anonymous": "匿名 · 帮助我们让 YulaSanta 保持免费",
         "otherPlaceholder": "简单写几句…还缺什么？",

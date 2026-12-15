@@ -10,12 +10,10 @@ import { useRouter } from "next/navigation";
 import { secureShuffle } from "@/lib/random";
 import { celebrate } from "@/lib/celebrate";
 import { SaveDrawButton } from "@/components/drawHistory/SaveDrawButton";
-import { useDrawFeedback } from "@/components/feedback/useDrawFeedback";
 
 export function TeamGeneratorClient() {
     const t = useTranslations('tools.teamGeneratorContent');
     const router = useRouter();
-    const feedback = useDrawFeedback("team_generator");
 
     // Core Data
     const [namesList, setNamesList] = useState<string[]>([]);
@@ -77,13 +75,10 @@ export function TeamGeneratorClient() {
         });
 
         trackDraw("team_generator", { participants: namesList.length, winners: teamCount });
-        // The teams are fixed above; the feedback question may only delay showing them.
-        feedback.run(() => {
-            setTeams(newTeams);
-            setGenerated(true);
-            setDrawnAt(new Date().toISOString());
-            celebrate();
-        });
+        setTeams(newTeams);
+        setGenerated(true);
+        setDrawnAt(new Date().toISOString());
+        celebrate();
     };
 
     const copyTeam = (index: number, teamMembers: string[]) => {
@@ -102,7 +97,6 @@ export function TeamGeneratorClient() {
 
     return (
         <div className="ys-page-shell py-12 px-4 sm:px-6 lg:px-8">
-            {feedback.element}
             <div className="max-w-6xl mx-auto">
                 <Button
                     variant="ghost"

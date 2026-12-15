@@ -1727,7 +1727,7 @@
     },
     "feedback": {
         "badge": "Your result is ready!",
-        "subtitle": "One quick question first. Tap an answer and the result opens.",
+        "subtitle": "Two quick questions first. Answer them and the result opens.",
         "skip": "Skip, show the result",
         "anonymous": "Anonymous · helps us keep YulaSanta free",
         "otherPlaceholder": "Tell us briefly… What's missing?",

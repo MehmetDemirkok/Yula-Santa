@@ -22,8 +22,15 @@ export type OptionId<Q extends QuestionId = QuestionId> = (typeof QUESTIONS)[Q][
 /** The order the rotation asks in: the most useful answers first. */
 export const ROTATION: readonly QuestionId[] = ["use_case", "next_feature", "pricing", "source", "recommend"];
 
-/** Tools that show the question before the result. Quick repeat tools (dice, coin, number) never do. */
-export const FEEDBACK_TOOLS = ["raffle", "youtube", "secret_santa", "wheel", "team_generator", "short_straw", "site"] as const;
+/** How many questions are asked in a row before the result is shown. */
+export const QUESTIONS_PER_DRAW = 2;
+
+/**
+ * Tools that may send feedback. Only the New Year (Secret Santa) draw asks
+ * before its result; `site` is the footer's suggestion form. Older tool ids
+ * stay in `labels.ts` so past answers still read well in the admin panel.
+ */
+export const FEEDBACK_TOOLS = ["secret_santa", "site"] as const;
 export type FeedbackTool = (typeof FEEDBACK_TOOLS)[number];
 
 export const MAX_TEXT_LENGTH = 400;

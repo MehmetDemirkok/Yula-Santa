@@ -40,7 +40,6 @@ import { secureShuffle, secureRandomInt } from "@/lib/random";
 import { applyGiveawayFilters, requiredPool } from "@/lib/giveawayFilters";
 import { buildDrawProof, encodeProofToken, proofPath, type DrawProof } from "@/lib/giveawayProof";
 import { SaveDrawButton } from "@/components/drawHistory/SaveDrawButton";
-import { useDrawFeedback } from "@/components/feedback/useDrawFeedback";
 import { FilterRulesPanel } from "@/components/giveaway/FilterRulesPanel";
 import { DrawProofPanel } from "@/components/giveaway/DrawProofPanel";
 import { SITE_SHARE_SUFFIX } from "@/lib/constants";
@@ -70,7 +69,6 @@ export default function YouTubeGiveaway() {
     const tl = useTranslations("giveaway.landing.youtube");
     const tg = useTranslations("giveaway");
     const { toast } = useToast();
-    const feedback = useDrawFeedback("youtube");
 
     const [phase, setPhase] = useState<Phase>("input");
     const [entryMode, setEntryMode] = useState<EntryMode>("auto");
@@ -368,41 +366,37 @@ export default function YouTubeGiveaway() {
             const selectedWinners = shuffled.slice(0, winnerCount);
             const selectedBackups = shuffled.slice(winnerCount, winnerCount + backupCount);
             trackDraw("youtube", { participants: filterStats.eligible, winners: selectedWinners.length });
+            setWinners(selectedWinners);
+            setBackups(selectedBackups);
+            setIsRolling(false);
+            setDrawProof(
+                buildDrawProof({
+                    platform: "youtube",
+                    title: giveawayName || t.giveaway.youtubeTitle,
+                    total: filterStats.total,
+                    eligible: filterStats.eligible,
+                    keyword: keywordFilter,
+                    countUserOnce,
+                    winners: selectedWinners,
+                    backups: selectedBackups,
+                })
+            );
+            triggerConfetti();
 
-            // The result is fixed above; the feedback question may only delay showing it.
-            feedback.run(() => {
-                setWinners(selectedWinners);
-                setBackups(selectedBackups);
-                setIsRolling(false);
-                setDrawProof(
-                    buildDrawProof({
-                        platform: "youtube",
-                        title: giveawayName || t.giveaway.youtubeTitle,
-                        total: filterStats.total,
-                        eligible: filterStats.eligible,
-                        keyword: keywordFilter,
-                        countUserOnce,
-                        winners: selectedWinners,
-                        backups: selectedBackups,
-                    })
-                );
-                triggerConfetti();
-
-                if (videoOwnerChannelId) {
-                    selectedWinners.forEach(async (winner, index) => {
-                        if (winner.channelId) {
-                            const isSubbed = await verifyParticipantSubscription(winner);
-                            setWinners((prev) => {
-                                const newWinners = [...prev];
-                                if (newWinners[index] && newWinners[index].name === winner.name) {
-                                    newWinners[index] = { ...newWinners[index], isSubscribed: isSubbed };
-                                }
-                                return newWinners;
-                            });
-                        }
-                    });
-                }
-            });
+            if (videoOwnerChannelId) {
+                selectedWinners.forEach(async (winner, index) => {
+                    if (winner.channelId) {
+                        const isSubbed = await verifyParticipantSubscription(winner);
+                        setWinners((prev) => {
+                            const newWinners = [...prev];
+                            if (newWinners[index] && newWinners[index].name === winner.name) {
+                                newWinners[index] = { ...newWinners[index], isSubscribed: isSubbed };
+                            }
+                            return newWinners;
+                        });
+                    }
+                });
+            }
         }, 3000);
     };
 
@@ -441,7 +435,6 @@ export default function YouTubeGiveaway() {
 
     return (
         <main className="yt-page relative bg-[#fafafa] dark:bg-[var(--background)] text-[var(--text-primary)] overflow-x-hidden">
-            {feedback.element}
             <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
                 <div className="absolute -top-32 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,0,0,0.12),transparent_70%)]" />
                 <div className="absolute top-40 -left-24 h-72 w-72 rounded-full bg-red-500/10 blur-3xl" />
