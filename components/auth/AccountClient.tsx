@@ -89,22 +89,38 @@ function Section({ id, icon, tone = "bg-[var(--surface-2)]", title, hint, collap
 
 type NavItem = { id: string; label: string; icon: ReactNode };
 
-/** Highlights the section currently in the middle of the screen. */
+/** Highlights the section currently crossing the upper third of the viewport. */
 function useActiveSection(ids: string[]): string | null {
-    const [active, setActive] = useState<string | null>(null);
+    const [active, setActive] = useState<string | null>(ids[0] ?? null);
     const key = ids.join(",");
     useEffect(() => {
-        const elements = key.split(",").map((id) => document.getElementById(id)).filter((el): el is HTMLElement => Boolean(el));
-        if (elements.length === 0 || typeof IntersectionObserver === "undefined") return;
-        const observer = new IntersectionObserver(
-            (entries) => {
-                const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-                if (visible[0]) setActive(visible[0].target.id);
-            },
-            { rootMargin: "-30% 0px -60% 0px" },
-        );
-        elements.forEach((el) => observer.observe(el));
-        return () => observer.disconnect();
+        const elements = key
+            .split(",")
+            .map((id) => document.getElementById(id))
+            .filter((el): el is HTMLElement => Boolean(el))
+            .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+        if (elements.length === 0) return;
+
+        const update = () => {
+            const line = window.innerHeight * 0.35;
+            let current = elements[0].id;
+            for (const el of elements) {
+                if (el.getBoundingClientRect().top <= line) current = el.id;
+                else break;
+            }
+            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+                current = elements[elements.length - 1].id;
+            }
+            setActive((prev) => (prev === current ? prev : current));
+        };
+
+        update();
+        window.addEventListener("scroll", update, { passive: true });
+        window.addEventListener("resize", update);
+        return () => {
+            window.removeEventListener("scroll", update);
+            window.removeEventListener("resize", update);
+        };
     }, [key]);
     return active;
 }
@@ -210,8 +226,8 @@ export function AccountClient() {
     const nav: NavItem[] = [
         { id: "profil", label: t("accountPage.tabProfile"), icon: <UserRound className="h-[18px] w-[18px]" aria-hidden /> },
         ...(hasSecurity ? [{ id: "guvenlik", label: t("accountPage.tabSecurity"), icon: <KeyRound className="h-[18px] w-[18px]" aria-hidden /> }] : []),
-        { id: "plaka", label: t("accountPage.tabPlaka"), icon: <Car className="h-[18px] w-[18px]" aria-hidden /> },
         { id: "gecmis", label: tHistory("tabHistory"), icon: <BookmarkCheck className="h-[18px] w-[18px]" aria-hidden /> },
+        { id: "plaka", label: t("accountPage.tabPlaka"), icon: <Car className="h-[18px] w-[18px]" aria-hidden /> },
         { id: "cihaz", label: t("accountPage.tabDraws"), icon: <History className="h-[18px] w-[18px]" aria-hidden /> },
         { id: "yardim", label: t("accountPage.tabHelp"), icon: <HelpCircle className="h-[18px] w-[18px]" aria-hidden /> },
     ];
