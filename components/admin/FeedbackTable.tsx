@@ -9,7 +9,7 @@ import { useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Download, MessageSquareText, Search } from "lucide-react";
 import { Card, EmptyState, formatNumber } from "@/components/admin/charts";
 import { QUESTION_LABELS, optionLabel, toolLabel } from "@/lib/feedback/labels";
-import { OPTION_EMOJI, type QuestionId } from "@/lib/feedback/questions";
+import { optionEmoji, type QuestionId } from "@/lib/feedback/questions";
 import type { FeedbackResponse } from "@/lib/feedback/store";
 
 const PAGE_SIZE = 25;
@@ -192,7 +192,7 @@ export function FeedbackTable({ rows, limit }: { rows: FeedbackResponse[]; limit
                                             </td>
                                             <td className="px-2 py-2.5 text-[var(--text-secondary)]">{QUESTION_LABELS[row.question] ?? row.question}</td>
                                             <td className="whitespace-nowrap px-2 py-2.5 font-semibold text-[var(--text-primary)]">
-                                                <span aria-hidden className="mr-1.5">{OPTION_EMOJI[row.option] ?? "•"}</span>
+                                                <span aria-hidden className="mr-1.5">{optionEmoji(row.question, row.option)}</span>
                                                 {optionLabel(row.question, row.option)}
                                             </td>
                                             <td className="whitespace-nowrap px-2 py-2.5 text-[var(--text-secondary)]">{toolLabel(row.tool)}</td>

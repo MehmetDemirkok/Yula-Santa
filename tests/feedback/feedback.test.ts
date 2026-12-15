@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { locales } from "../../i18n/config";
-import { ALL_OPTIONS, hasOptionLabel, QUESTION_LABELS } from "../../lib/feedback/labels";
+import { ALL_OPTIONS, hasOptionLabel, optionLabel, QUESTION_LABELS } from "../../lib/feedback/labels";
 import { OPTION_EMOJI, MAX_TEXT_LENGTH, QUESTIONS, QUESTIONS_PER_DRAW, ROTATION, cleanFeedbackText, optionEmoji, parseFeedbackPayload } from "../../lib/feedback/questions";
 import {
     ASK_INTERVAL_DAYS,
@@ -148,6 +148,12 @@ describe("question copy", () => {
             assert.ok(hasOptionLabel(option), `label for ${option}`);
         }
         for (const question of Object.keys(QUESTIONS)) assert.ok(QUESTION_LABELS[question as keyof typeof QUESTIONS]);
+    });
+
+    it("uses the active question's \"other\" wording in the admin panel", () => {
+        assert.deepEqual(ROTATION, ["site_feedback"]);
+        assert.equal(optionLabel("site_feedback", "other"), "Başka bir fikrim var");
+        assert.equal(optionEmoji("site_feedback", "other"), "💡");
     });
 
     it("has every rotation question and option translated in every locale", () => {

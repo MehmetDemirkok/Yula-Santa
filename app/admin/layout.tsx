@@ -22,8 +22,11 @@ export const metadata: Metadata = {
 // Sits outside app/[locale] so the panel has no public navbar, footer, ads or analytics.
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
     return (
-        <html lang="tr" suppressHydrationWarning>
+        // Browser translation rewrites text nodes, which makes React's next DOM update throw
+        // "removeChild: The node to be removed is not a child of this node". The panel is Turkish-only.
+        <html lang="tr" translate="no" data-scroll-behavior="smooth" suppressHydrationWarning>
             <head>
+                <meta name="google" content="notranslate" />
                 <script id="theme-init" dangerouslySetInnerHTML={{ __html: themeInitScript }} />
             </head>
             <body className={`${inter.variable} ${plusJakartaSans.variable} ${geistMono.variable} antialiased`} suppressHydrationWarning>

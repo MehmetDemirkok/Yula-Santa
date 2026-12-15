@@ -1,9 +1,9 @@
 /**
  * ═══════════════════════════════════════════════════════════════════════════
- * Edge Middleware - Locale Detection & Routing
+ * Proxy (formerly middleware) - Locale Detection & Routing
  * ═══════════════════════════════════════════════════════════════════════════
  * 
- * This middleware runs on the Vercel Edge network for ultra-fast locale detection.
+ * Runs before rendering for locale detection and routing.
  * 
  * DETECTION PRIORITY:
  * 1. URL path (/en, /tr, /de, etc.)
@@ -55,8 +55,9 @@ export const config = {
         // - admin (private panel, not localized)
         // - _next (Next.js internals)
         // - _vercel (Vercel internals)
+        // - sw.js (service worker cleanup file in public/)
         // - tools (standalone tools pages)
         // - favicon.ico, sitemap.xml, robots.txt (static files)
-        '/((?!api|admin|_next|_vercel|.*\\.png|.*\\.jpe?g|.*\\.ico|.*\\.json|.*\\.txt|sitemap\\.xml|robots\\.txt).*)',
+        '/((?!api|admin|_next|_vercel|sw\\.js|.*\\.png|.*\\.jpe?g|.*\\.ico|.*\\.json|.*\\.txt|sitemap\\.xml|robots\\.txt).*)',
     ]
 };

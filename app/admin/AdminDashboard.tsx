@@ -35,7 +35,7 @@ const VIEWS: { key: ViewKey; label: string; icon: LucideIcon; description: strin
     { key: "draws", label: "Çekilişler", icon: Gift, description: "Hangi araç ne kadar kullanılıyor" },
     { key: "visitors", label: "Ziyaretçiler", icon: Users, description: "Kimler, nereden ve hangi cihazla geliyor" },
     { key: "members", label: "Üyeler", icon: UserRound, description: "Üyeler, üyelik tarihleri ve sitede geçirdikleri süre" },
-    { key: "feedback", label: "Geri bildirim", icon: MessageSquareHeart, description: "Sonuçtan önce sorulan soruların cevapları ve yazılı öneriler" },
+    { key: "feedback", label: "Geri bildirim", icon: MessageSquareHeart, description: "Secret Santa sonucundan önce sorulan güncel soru, eski cevaplar ve yazılı öneriler" },
     { key: "live", label: "Canlı akış", icon: Activity, description: "Sitede son yapılan işlemler" },
     { key: "security", label: "Güvenlik", icon: ShieldCheck, description: "Panele erişim kayıtları ve korumalar" },
 ];

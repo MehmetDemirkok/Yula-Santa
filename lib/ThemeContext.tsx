@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type Context, type ReactNode } from "react";
 import { resolveTheme, isTheme, THEME_STORAGE_KEY, Theme, ResolvedTheme } from "@/lib/theme";
 
 interface ThemeContextType {
@@ -10,24 +10,31 @@ interface ThemeContextType {
     toggleTheme: () => void;
 }
 
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+// Keep one context object across dev Fast Refresh reloads, so a provider and a
+// consumer reloaded at different moments never end up with different contexts.
+const themeGlobal = globalThis as typeof globalThis & { __yulasantaThemeContext?: Context<ThemeContextType | undefined> };
+const ThemeContext =
+    themeGlobal.__yulasantaThemeContext ?? (themeGlobal.__yulasantaThemeContext = createContext<ThemeContextType | undefined>(undefined));
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
     const [theme, setThemeState] = useState<Theme>("auto");
     const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>("light");
     const [mounted, setMounted] = useState(false);
 
-    // Initialize theme from localStorage ("system" is the legacy auto value)
+    // Initialize theme from localStorage ("system" is the legacy auto value).
+    // Reading it after mount keeps the server render and first client render equal.
     useEffect(() => {
+        let initial: Theme | null = null;
         try {
             const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
-            if (isTheme(savedTheme)) {
-                setThemeState(savedTheme);
-            } else if (savedTheme === "system") {
-                setThemeState("auto");
-            }
+            if (isTheme(savedTheme)) initial = savedTheme;
+            else if (savedTheme === "system") initial = "auto";
         } catch {
             // localStorage may be unavailable (private mode); fall back to auto
+        }
+        if (initial) {
+            // eslint-disable-next-line react-hooks/set-state-in-effect
+            setThemeState(initial);
         }
         setMounted(true);
     }, []);

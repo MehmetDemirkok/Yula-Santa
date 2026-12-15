@@ -16,7 +16,7 @@ Full architecture notes live in `CLAUDE.md`; design tokens in `design.md` — re
 
 ## Gotchas
 
-- Locale routing: pages live under `app/[locale]/`. `tr` (default) has **no** URL prefix (`localePrefix: 'as-needed'`), others are `/en/...`. `middleware.ts` disables Accept-Language redirects. Build links with `lib/localePath.ts`, never hand-roll `/tr/...`.
+- Locale routing: pages live under `app/[locale]/`. `tr` (default) has **no** URL prefix (`localePrefix: 'as-needed'`), others are `/en/...`. `proxy.ts` (Next 16's renamed middleware) disables Accept-Language redirects. Build links with `lib/localePath.ts`, never hand-roll `/tr/...`.
 - i18n source of truth is `messages/tr.json`. Add keys there first, then run `i18n:check`.
 - Two i18n APIs coexist: new pages use next-intl `useTranslations()` directly; `lib/i18n/LanguageContext.tsx` is a legacy `useLanguage()` wrapper still used by `LanguageSelector`, `CookieConsent`, `RaffleBoard`, and the `result`/`raffle`/`youtube`/`tiktok` client pages. `lib/i18n/translations.ts` holds only locale constants/types, not strings.
 - `README.md` is the short public overview: features, commands, env variables, and AdSense setup. For architecture details, use `CLAUDE.md` and the code.
@@ -56,8 +56,8 @@ Full architecture notes live in `CLAUDE.md`; design tokens in `design.md` — re
 
 ### Admin panel and analytics
 
-- `/admin` lives in `app/admin/`, outside `app/[locale]`, so it has no public navbar, ads or tracking. `middleware.ts` excludes it from locale routing. UI copy is Turkish only.
-- `requireAdmin()` in `lib/admin/guard.ts` must be the first call in anything under `/admin`. Anyone who is not the admin gets a plain 404. The rules live in `lib/admin/access.ts`: the Google e-mail must be verified, listed in `ADMIN_EMAILS`, and signed in within 12 hours. An empty list means nobody gets in. When the allowlisted, proven address fails only because the session is older than 12 hours or came from a password sign-in (`needsAdminReauth`), `requireAdmin()` redirects to `/admin/reauth`, a route handler that starts a fresh Google sign-in back to `/admin`; everyone else still gets the 404. Next.js middleware does not cover `/api`, so never rely on it for admin checks.
+- `/admin` lives in `app/admin/`, outside `app/[locale]`, so it has no public navbar, ads or tracking. `proxy.ts` excludes it from locale routing. UI copy is Turkish only.
+- `requireAdmin()` in `lib/admin/guard.ts` must be the first call in anything under `/admin`. Anyone who is not the admin gets a plain 404. The rules live in `lib/admin/access.ts`: the Google e-mail must be verified, listed in `ADMIN_EMAILS`, and signed in within 12 hours. An empty list means nobody gets in. When the allowlisted, proven address fails only because the session is older than 12 hours or came from a password sign-in (`needsAdminReauth`), `requireAdmin()` redirects to `/admin/reauth`, a route handler that starts a fresh Google sign-in back to `/admin`; everyone else still gets the 404. Next.js proxy does not cover `/api`, so never rely on it for admin checks.
 - `ADMIN_DEV_BYPASS=1` skips the check only under `next dev`.
 - Events go from `lib/analytics/client.ts` to `POST /api/analytics/collect`, a write-only endpoint, and into `analytics_events` through `lib/analytics/store.ts` (server-only). `lib/analytics/events.ts` is an allowlist with no free-text field. **Never send participant names, winners or matches**: the privacy page and Secret Santa copy promise they stay out of these records.
 - New tools must call `trackDraw(tool, counts)` when a draw finishes, and the tool name must be added to `TOOLS`. Funnel steps use `trackAction` (`cta_click`, `list_imported`, `card_printed`, `whatsapp_share`, `qr_generated`, `santa_link_opened`, `santa_link_invalid`, `santa_links_all_sent`, `draw_saved`, `feedback_shown`/`feedback_answered`/`feedback_skipped`); add new names to `EVENT_NAMES` and the admin labels.

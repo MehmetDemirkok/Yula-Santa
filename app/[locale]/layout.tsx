@@ -237,7 +237,7 @@ export default async function LocaleLayout({
     const jsonLd = getJsonLd(locale, messages);
 
     return (
-        <html lang={locale} dir={dir} suppressHydrationWarning>
+        <html lang={locale} dir={dir} data-scroll-behavior="smooth" suppressHydrationWarning>
             <head>
                 {/* Theme before paint — prevents light flash / wrong initial mode */}
                 <script

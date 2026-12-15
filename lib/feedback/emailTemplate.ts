@@ -7,7 +7,7 @@
  */
 import { SITE_URL } from "@/lib/constants";
 import type { CleanFeedback } from "./questions";
-import { OPTION_EMOJI } from "./questions";
+import { optionEmoji } from "./questions";
 import { QUESTION_LABELS, optionLabel, toolLabel } from "./labels";
 
 const escapeHtml = (value: string) =>
@@ -56,7 +56,7 @@ export function renderFeedbackEmail(feedback: CleanFeedback & { text: string }, 
     const when = timeFormat.format(now);
     const question = QUESTION_LABELS[feedback.question];
     const option = optionLabel(feedback.question, feedback.option);
-    const optionEmoji = OPTION_EMOJI[feedback.option] ?? "✍️";
+    const choiceEmoji = optionEmoji(feedback.question, feedback.option) ?? "✍️";
 
     const oneLine = feedback.text.replace(/\s+/g, " ").trim();
     const preview = oneLine.length > 60 ? `${oneLine.slice(0, 60)}…` : oneLine;
@@ -138,7 +138,7 @@ export function renderFeedbackEmail(feedback: CleanFeedback & { text: string }, 
         <tr><td style="padding:14px 18px">
           <div class="ys-muted" style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.6px;color:#9ca3af">Sorulan soru</div>
           <div class="ys-ink" style="margin-top:4px;font-size:15px;font-weight:600;color:#111827">${e(question)}</div>
-          <div class="ys-muted" style="margin-top:6px;font-size:14px;color:#4b5563">${optionEmoji}&nbsp; ${e(option)}</div>
+          <div class="ys-muted" style="margin-top:6px;font-size:14px;color:#4b5563">${choiceEmoji}&nbsp; ${e(option)}</div>
         </td></tr>
       </table>
     </td></tr>`}
