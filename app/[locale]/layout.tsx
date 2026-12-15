@@ -255,17 +255,21 @@ export default async function LocaleLayout({
                 {/* Google AdSense Account Verification */}
                 <meta name="google-adsense-account" content={ADSENSE_CLIENT_ID} />
 
-                {/* AdSense: the script sits in the static HTML so AdSense can verify the site,
-                    but ad requests stay paused until the visitor allows advertising cookies
-                    (ConsentedAdSenseScript unpauses them). Paused, it requests no ads and sets
-                    no cookies. The pause line must run before the script: `defer` (not `async`,
-                    which React hoists above it) keeps the script in place and runs it after parsing. */}
+                {/* AdSense: the script tag sits in the static HTML so AdSense can verify the site,
+                    but it is inert (type="text/plain") until ConsentedAdSenseScript activates it
+                    after hydration. Loading it earlier lets AdSense inject its own scripts into
+                    <head> before React hydrates, which breaks hydration. Ad requests stay paused
+                    until the visitor allows advertising cookies (ConsentedAdSenseScript unpauses
+                    them), so paused it requests no ads and sets no cookies. */}
                 <script
                     id="adsense-pause"
                     dangerouslySetInnerHTML={{ __html: '(window.adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1;' }}
                 />
+                {/* type="text/plain" makes this inert; the no-sync-scripts rule does not see that. */}
+                {/* eslint-disable-next-line @next/next/no-sync-scripts */}
                 <script
-                    defer
+                    id="adsense-loader"
+                    type="text/plain"
                     src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
                     crossOrigin="anonymous"
                 />
@@ -280,8 +284,9 @@ export default async function LocaleLayout({
                         {children}
                     </ClientLayout>
                 </NextIntlClientProvider>
-                {/* Ad requests resume only after advertising consent; see the component. */}
-                <ConsentedAdSenseScript />
+                {/* Activates the AdSense script after hydration and resumes ad requests only
+                    after advertising consent; see the component. */}
+                <ConsentedAdSenseScript clientId={ADSENSE_CLIENT_ID} />
                 {GA_MEASUREMENT_ID && <ConsentedGoogleAnalytics measurementId={GA_MEASUREMENT_ID} />}
             </body>
         </html>
