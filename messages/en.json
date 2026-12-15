@@ -1727,7 +1727,8 @@
     },
     "feedback": {
         "badge": "Your result is ready!",
-        "subtitle": "Two quick questions first. Answer them and the result opens.",
+        "subtitle": "One quick survey before the result. Share your idea and we'll open it.",
+        "notePrompt": "Tell us a bit more",
         "skip": "Skip, show the result",
         "anonymous": "Anonymous · helps us keep YulaSanta free",
         "otherPlaceholder": "Tell us briefly… What's missing?",

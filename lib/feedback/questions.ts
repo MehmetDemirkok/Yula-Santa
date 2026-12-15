@@ -19,11 +19,11 @@ export const QUESTIONS = {
 export type QuestionId = keyof typeof QUESTIONS;
 export type OptionId<Q extends QuestionId = QuestionId> = (typeof QUESTIONS)[Q][number];
 
-/** The order the rotation asks in: the most useful answers first. */
-export const ROTATION: readonly QuestionId[] = ["use_case", "next_feature", "pricing", "source", "recommend"];
+/** The single survey question asked before the Secret Santa result. */
+export const ROTATION: readonly QuestionId[] = ["next_feature"];
 
-/** How many questions are asked in a row before the result is shown. */
-export const QUESTIONS_PER_DRAW = 2;
+/** How many survey questions are asked in a row before the result is shown. */
+export const QUESTIONS_PER_DRAW = 1;
 
 /**
  * Tools that may send feedback. Only the New Year (Secret Santa) draw asks

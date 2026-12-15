@@ -2,9 +2,9 @@
 
 /**
  * The feedback card. Two modes:
- * - "draw": one multiple-choice question shown before a result. Every option
- *   also reveals the result, so answering costs the same single tap as skipping.
- *   "Other" opens a short text box.
+ * - "draw": one survey question shown before a result. A choice is selected
+ *   first, then the visitor explains it in a short note before sending.
+ *   "Skip" always reveals the result without an answer.
  * - "suggestion": the footer's free-text form.
  *
  * Answers go to /api/feedback only (never to analytics); analytics gets
@@ -29,10 +29,11 @@ export function FeedbackDialog(props: Props) {
     const titleId = useId();
     const firstRef = useRef<HTMLButtonElement | null>(null);
     const textRef = useRef<HTMLTextAreaElement | null>(null);
-    const [writing, setWriting] = useState(props.mode === "suggestion");
+    const [selected, setSelected] = useState<string | null>(null);
     const [text, setText] = useState("");
     const [sending, setSending] = useState(false);
 
+    const isDraw = props.mode === "draw";
     const question: QuestionId = props.mode === "draw" ? props.question : "suggestion";
     const tool: FeedbackTool = props.mode === "draw" ? props.tool : "site";
     const dismiss = props.mode === "draw" ? props.onSkip : props.onClose;
@@ -51,27 +52,22 @@ export function FeedbackDialog(props: Props) {
     }, [dismiss]);
 
     useEffect(() => {
-        if (writing) textRef.current?.focus();
+        if (!isDraw || selected !== null) textRef.current?.focus();
         else firstRef.current?.focus();
-    }, [writing]);
+    }, [isDraw, selected]);
 
     const choose = (option: string) => {
         if (props.mode !== "draw") return;
-        if (option === "other") {
-            setWriting(true);
-            return;
-        }
-        // Fire and forget: the result must not wait for the network.
-        void sendFeedback({ question, option, tool, locale });
-        toast.success(t("thanks"));
-        props.onAnswer();
+        setSelected(option);
     };
 
     const submitText = async () => {
         const note = text.trim();
         if (!note) return;
         if (props.mode === "draw") {
-            void sendFeedback({ question, option: "other", tool, locale, text: note });
+            if (!selected) return;
+            // Fire and forget: the result must not wait for the network.
+            void sendFeedback({ question, option: selected, tool, locale, text: note });
             toast.success(t("thanks"));
             props.onAnswer();
             return;
@@ -88,9 +84,9 @@ export function FeedbackDialog(props: Props) {
     };
 
     const options = QUESTIONS[question] as readonly string[];
-    const isDraw = props.mode === "draw";
-    const isIdea = isDraw && writing && isIdeaNote(question, "other");
+    const isIdea = isDraw && selected !== null && isIdeaNote(question, selected);
     const heading = isIdea ? t("idea.title") : t(`questions.${question}.title`);
+    const notePlaceholder = isIdea ? t("idea.placeholder") : isDraw ? t("otherPlaceholder") : t("suggestion.placeholder");
 
     return (
         <div
@@ -136,23 +132,67 @@ export function FeedbackDialog(props: Props) {
                         </>
                     )}
 
-                    {!writing ? (
-                        <div className="mt-[16px] grid grid-cols-2 gap-[8px]">
-                            {options.map((option, index) => (
-                                <button
-                                    key={option}
-                                    ref={index === 0 ? firstRef : undefined}
-                                    type="button"
-                                    onClick={() => choose(option)}
-                                    className={`flex h-[56px] items-center gap-[10px] rounded-[12px] border border-[var(--border-medium)] bg-[var(--card-bg)] px-[12px] text-left text-[14px] font-semibold leading-tight text-[var(--text-primary)] transition hover:-translate-y-[1px] hover:border-[var(--santa-red)] hover:shadow-[var(--shadow-md)] active:translate-y-0 motion-reduce:transition-none ${
-                                        options.length % 2 === 1 && index === options.length - 1 ? "col-span-2" : ""
-                                    }`}
-                                >
-                                    <span className="text-[20px]" aria-hidden>{optionEmoji(question, option)}</span>
-                                    <span className="min-w-0">{t(`questions.${question}.options.${option}`)}</span>
-                                </button>
-                            ))}
-                        </div>
+                    {isDraw ? (
+                        <>
+                            <div className="mt-[16px] grid grid-cols-2 gap-[8px]">
+                                {options.map((option, index) => {
+                                    const active = selected === option;
+                                    return (
+                                        <button
+                                            key={option}
+                                            ref={index === 0 ? firstRef : undefined}
+                                            type="button"
+                                            aria-pressed={active}
+                                            onClick={() => choose(option)}
+                                            className={`flex h-[56px] items-center gap-[10px] rounded-[12px] border px-[12px] text-left text-[14px] font-semibold leading-tight text-[var(--text-primary)] transition hover:-translate-y-[1px] hover:border-[var(--santa-red)] hover:shadow-[var(--shadow-md)] active:translate-y-0 motion-reduce:transition-none ${
+                                                active
+                                                    ? "border-[var(--santa-red)] bg-[color-mix(in_srgb,var(--santa-red)_8%,var(--card-bg))] shadow-[var(--shadow-md)]"
+                                                    : "border-[var(--border-medium)] bg-[var(--card-bg)]"
+                                            } ${options.length % 2 === 1 && index === options.length - 1 ? "col-span-2" : ""}`}
+                                        >
+                                            <span className="text-[20px]" aria-hidden>{optionEmoji(question, option)}</span>
+                                            <span className="min-w-0">{t(`questions.${question}.options.${option}`)}</span>
+                                        </button>
+                                    );
+                                })}
+                            </div>
+
+                            {selected !== null && (
+                                <div className="mt-[14px]">
+                                    <label htmlFor={`${titleId}-note`} className="mb-[6px] block text-[13px] font-semibold text-[var(--text-primary)]">
+                                        {t("notePrompt")}
+                                    </label>
+                                    <textarea
+                                        id={`${titleId}-note`}
+                                        ref={textRef}
+                                        value={text}
+                                        onChange={(event) => setText(event.target.value.slice(0, MAX_TEXT_LENGTH))}
+                                        onKeyDown={(event) => {
+                                            if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) void submitText();
+                                        }}
+                                        rows={3}
+                                        maxLength={MAX_TEXT_LENGTH}
+                                        placeholder={notePlaceholder}
+                                        className="w-full resize-none rounded-[12px] border border-[var(--input-border)] bg-[var(--input-bg)] p-[12px] text-[15px] text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)] focus:border-[var(--input-focus)]"
+                                    />
+                                    <div className="mt-[4px] flex items-center justify-between gap-[8px] text-[12px] text-[var(--text-muted)]">
+                                        <span>{t("noNames")}</span>
+                                        <span className="tabular-nums">{text.length}/{MAX_TEXT_LENGTH}</span>
+                                    </div>
+                                    <div className="mt-[12px] flex items-center justify-end">
+                                        <button
+                                            type="button"
+                                            onClick={() => void submitText()}
+                                            disabled={!text.trim() || sending}
+                                            className="inline-flex h-[48px] items-center gap-[8px] rounded-[12px] bg-[var(--santa-red)] px-[18px] text-[14px] font-bold text-white shadow-[var(--shadow-glow-red)] transition hover:bg-[var(--santa-red-hover)] disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
+                                        >
+                                            {sending ? <Loader2 className="h-[16px] w-[16px] animate-spin" aria-hidden /> : <Send className="h-[16px] w-[16px]" aria-hidden />}
+                                            {t("sendAndReveal")}
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+                        </>
                     ) : (
                         <div className="mt-[16px]">
                             <textarea
@@ -164,8 +204,8 @@ export function FeedbackDialog(props: Props) {
                                 }}
                                 rows={4}
                                 maxLength={MAX_TEXT_LENGTH}
-                                placeholder={isIdea ? t("idea.placeholder") : isDraw ? t("otherPlaceholder") : t("suggestion.placeholder")}
-                                aria-label={isDraw ? heading : t("suggestion.title")}
+                                placeholder={notePlaceholder}
+                                aria-label={t("suggestion.title")}
                                 className="w-full resize-none rounded-[12px] border border-[var(--input-border)] bg-[var(--input-bg)] p-[12px] text-[15px] text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)] focus:border-[var(--input-focus)]"
                             />
                             <div className="mt-[4px] flex items-center justify-between gap-[8px] text-[12px] text-[var(--text-muted)]">
@@ -173,15 +213,6 @@ export function FeedbackDialog(props: Props) {
                                 <span className="tabular-nums">{text.length}/{MAX_TEXT_LENGTH}</span>
                             </div>
                             <div className="mt-[12px] flex items-center gap-[8px]">
-                                {isDraw && (
-                                    <button
-                                        type="button"
-                                        onClick={() => setWriting(false)}
-                                        className="h-[48px] rounded-[12px] px-[14px] text-[14px] font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface-2)]"
-                                    >
-                                        {t("back")}
-                                    </button>
-                                )}
                                 <button
                                     type="button"
                                     onClick={() => void submitText()}
@@ -189,7 +220,7 @@ export function FeedbackDialog(props: Props) {
                                     className="ml-auto inline-flex h-[48px] items-center gap-[8px] rounded-[12px] bg-[var(--santa-red)] px-[18px] text-[14px] font-bold text-white shadow-[var(--shadow-glow-red)] transition hover:bg-[var(--santa-red-hover)] disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
                                 >
                                     {sending ? <Loader2 className="h-[16px] w-[16px] animate-spin" aria-hidden /> : <Send className="h-[16px] w-[16px]" aria-hidden />}
-                                    {isDraw ? t("sendAndReveal") : t("suggestion.send")}
+                                    {t("suggestion.send")}
                                 </button>
                             </div>
                         </div>

@@ -1727,7 +1727,8 @@
     },
     "feedback": {
         "badge": "Votre résultat est prêt !",
-        "subtitle": "Deux petites questions d'abord. Répondez et le résultat s'affiche.",
+        "subtitle": "Une courte enquête avant le résultat. Partagez votre idée et le résultat s'affiche.",
+        "notePrompt": "Dites-nous-en un peu plus",
         "skip": "Passer, voir le résultat",
         "anonymous": "Anonyme · nous aide à garder YulaSanta gratuit",
         "otherPlaceholder": "Dites-le en quelques mots… Que manque-t-il ?",

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Puts the feedback questions (up to `QUESTIONS_PER_DRAW`, one after another)
+ * Puts the feedback survey (up to `QUESTIONS_PER_DRAW`, one after another)
  * between a finished draw and its result.
  *
  *   const feedback = useDrawFeedback("secret_santa");

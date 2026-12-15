@@ -81,16 +81,16 @@ describe("cleanFeedbackText", () => {
 });
 
 describe("planDraw", () => {
-    it("asks two questions on the very first draw, starting with the first ones in the rotation", () => {
+    it("asks one survey question on the very first draw", () => {
         const { state, questions } = planDraw(fresh(), T0);
         assert.equal(FIRST_ASK_DRAW, 1);
-        assert.equal(QUESTIONS_PER_DRAW, 2);
-        assert.deepEqual(questions, ROTATION.slice(0, 2));
+        assert.equal(QUESTIONS_PER_DRAW, 1);
+        assert.deepEqual(questions, ROTATION.slice(0, 1));
         assert.equal(state.draws, 1);
         assert.equal(state.lastShownAt, T0);
     });
 
-    it("asks the remaining questions on following draws, two at a time", () => {
+    it("asks the remaining questions on following draws, one at a time", () => {
         assert.equal(ASK_INTERVAL_DAYS, 0);
         let state = fresh();
         const asked: string[] = [];
@@ -107,7 +107,7 @@ describe("planDraw", () => {
         let { state, questions } = planDraw(fresh(), T0);
         state = recordSkip(state);
         ({ questions } = planDraw(state, T0 + 1));
-        assert.deepEqual(questions, ROTATION.slice(0, 2));
+        assert.deepEqual(questions, ROTATION.slice(0, 1));
     });
 
     it(`pauses ${BACKOFF_DAYS} day(s) after ${SKIPS_BEFORE_BACKOFF} skips in a row`, () => {
@@ -136,8 +136,8 @@ describe("parseFeedbackState", () => {
     it("survives junk and drops unknown question ids", () => {
         assert.deepEqual(parseFeedbackState("{not json"), fresh());
         assert.deepEqual(parseFeedbackState(null), fresh());
-        const parsed = parseFeedbackState(JSON.stringify({ draws: 3.7, answered: ["use_case", "use_case", "hack", "suggestion"], skipsInRow: -2 }));
-        assert.deepEqual(parsed, { draws: 3, lastShownAt: null, answered: ["use_case"], skipsInRow: 0 });
+        const parsed = parseFeedbackState(JSON.stringify({ draws: 3.7, answered: ["next_feature", "next_feature", "hack", "suggestion"], skipsInRow: -2 }));
+        assert.deepEqual(parsed, { draws: 3, lastShownAt: null, answered: ["next_feature"], skipsInRow: 0 });
     });
 });
 
