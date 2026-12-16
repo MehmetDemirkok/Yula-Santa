@@ -403,6 +403,20 @@
         "toggle": "切换主题"
     },
     "tools": {
+        "tombala": "Tombala",
+        "tombalaShort": "会员专属家庭 Tombala：可在一台设备上无需团队游玩，也可创建团队与其他会员在线连接。",
+        "tombalaMeta": {
+            "title": "在线 Tombala — 会员专属90数字土耳其宾果 | YulaSanta",
+            "description": "面向会员的免费 Tombala 游戏。可在一台设备上无需团队游玩，也可创建团队与其他会员在线连接；1–90 数字采用密码学随机抽取。仅供娱乐——不含金钱、赌博或奖品。",
+            "keywords": [
+                "tombala",
+                "土耳其宾果",
+                "在线宾果",
+                "家庭游戏",
+                "新年游戏",
+                "90数字"
+            ]
+        },
         "plakaAvcisi": "车牌猎人",
         "plakaAvcisiShort": "通过游戏学习土耳其81个省份的车牌代码。",
         "play": "开始",

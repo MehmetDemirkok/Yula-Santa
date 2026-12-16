@@ -18,6 +18,7 @@ import {
     Users,
     PartyPopper,
     Car,
+    Ticket,
 } from "lucide-react";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
@@ -113,6 +114,14 @@ export function Navbar() {
     }, [pathname]);
 
     const toolLinks = [
+        {
+            name: t("tools.tombala"),
+            description: t("tools.tombalaShort"),
+            icon: Ticket,
+            href: localePath(locale, "/tools/tombala"),
+            color: "bg-red-600",
+            badge: t("tools.new"),
+        },
         {
             name: t("tools.plakaAvcisi"),
             description: t("tools.plakaAvcisiShort"),

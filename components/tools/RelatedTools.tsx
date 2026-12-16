@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { Aperture, Coins, Dice5, Gift, Hash, Sparkles, Trophy, Users, Wand2, type LucideIcon } from "lucide-react";
+import { Aperture, Coins, Dice5, Gift, Hash, Sparkles, Ticket, Trophy, Users, Wand2, type LucideIcon } from "lucide-react";
 import { usePathname } from "@/i18n/navigation";
 import { localePath } from "@/lib/localePath";
 import { isNewYearThemeActive } from "@/components/NewYearTheme/config";
@@ -29,6 +29,7 @@ export function RelatedTools() {
     if (pathname === "/tools") return null;
 
     const tools: Tool[] = [
+        { path: "/tools/tombala", icon: Ticket, label: t("tombala") },
         { path: "/tools/wheel-of-fortune", icon: Aperture, label: t("wheelOfFortune") },
         { path: "/raffle", icon: Trophy, label: tFooter("namePicker") },
         { path: "/tools/team-generator", icon: Users, label: t("teamGenerator") },

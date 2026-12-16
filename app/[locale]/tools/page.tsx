@@ -7,7 +7,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import {
     Dice5, Coins, Hash, Wand2,
-    Aperture, Users, Gift, Trophy, Wrench, Car, Play, Sparkles
+    Aperture, Users, Gift, Trophy, Wrench, Car, Play, Sparkles, Ticket
 } from 'lucide-react';
 import { getSEOMetadata, viewport } from '@/lib/seo';
 import { locales } from '@/i18n/config';
@@ -40,6 +40,15 @@ export default async function ToolsPage({ params }: Props) {
     const tHome = await getTranslations({ locale, namespace: 'home' });
 
     const tools = [
+        {
+            name: t('tombala'),
+            description: t('tombalaShort'),
+            icon: Ticket,
+            href: localePath(locale, '/tools/tombala'),
+            color: 'bg-red-600',
+            gradient: 'from-red-600 to-amber-500',
+            badge: t('new')
+        },
         {
             name: tFooter('namePicker'),
             description: tHome('namePickerDesc'),

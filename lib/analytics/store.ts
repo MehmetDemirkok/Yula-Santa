@@ -241,6 +241,7 @@ const TOOL_LABELS: Record<ToolName, string> = {
     dice: "Zar",
     random_number: "Rastgele sayı",
     gift_suggestions: "Hediye önerisi",
+    tombala: "Tombala",
 };
 
 const countryNames = new Intl.DisplayNames("tr", { type: "region" });

@@ -404,6 +404,20 @@
         "toggle": "Changer de Thème"
     },
     "tools": {
+        "tombala": "Tombala",
+        "tombalaShort": "Tombala réservé aux membres : jouez sans équipe sur un seul appareil ou créez une équipe et rejoignez des membres en ligne.",
+        "tombalaMeta": {
+            "title": "Tombala en ligne — Bingo turc pour membres à 90 numéros | YulaSanta",
+            "description": "Jeu de tombala gratuit réservé aux membres. Jouez sans équipe sur un seul appareil ou créez une équipe et rejoignez d'autres membres en ligne ; les numéros de 1 à 90 sont tirés de façon cryptographique. Divertissement uniquement — sans argent, pari ni prix.",
+            "keywords": [
+                "tombala",
+                "bingo turc",
+                "bingo en ligne",
+                "jeu familial",
+                "jeu de nouvel an",
+                "90 numéros"
+            ]
+        },
         "plakaAvcisi": "Chasseur de Plaques",
         "plakaAvcisiShort": "Apprends les codes de plaques des 81 provinces turques en jouant.",
         "play": "Jouer",

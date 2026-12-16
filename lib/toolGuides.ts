@@ -27,7 +27,8 @@ export type GuideKey =
     | 'dice'
     | 'coinFlip'
     | 'shortStraw'
-    | 'randomNumber';
+    | 'randomNumber'
+    | 'tombala';
 
 export const GUIDE_LOCALES = ['tr', 'en'] as const;
 
@@ -599,6 +600,91 @@ export const TOOL_GUIDES: Record<GuideKey, Record<(typeof GUIDE_LOCALES)[number]
                         'Enter the first and last ticket numbers sold as the minimum and maximum.',
                         'Put the screen where everyone can see it.',
                         'Read out the number, and if nobody holds it, draw again under the rule you announced.',
+                    ],
+                },
+            ],
+        },
+    },
+
+    tombala: {
+        tr: {
+            title: 'Aileyle oynanan tombala oyunu hakkında',
+            intro:
+                'Tombala, 1–90 arası sayıların bir torbadan sırayla çekildiği ve her oyuncunun elindeki kartta çıkan sayıları işaretlediği klasik bir eğlence oyunudur. YulaSanta’daki sürüm yalnızca üyelerimize açıktır: tek cihazda ekipsiz ya da online ekip kurup diğer üyelerle bağlanarak oynayabilirsiniz. Oyun para kazanmak veya bahis için değil, yalnızca aile ve arkadaşlarla yılbaşı gibi özel günlerde ücretsiz eğlenmek için hazırlanmıştır.',
+            sections: [
+                {
+                    heading: 'Kartlar ve sayılar nasıl hazırlanıyor?',
+                    paragraphs: [
+                        'Her oyuncuya 3 satır ve 9 sütundan oluşan bir kart dağıtılır. Kartta 15 sayı bulunur: her satırda 5 sayı vardır, geri kalan hücreler boştur. Sütunlar 1–9, 10–19, 20–29 ... 80–90 aralıklarını kapsar; böylece 1–90 arası tüm sayılar dokuz sütuna eksiksiz dağılır. Kartlar ve çekilecek sayı sırası kriptografik rastgelelikle oluşturulur ve her sayı yalnızca bir kez çekilir.',
+                    ],
+                },
+                {
+                    heading: 'Çinko ve tombala kuralları',
+                    paragraphs: [
+                        'Bir satırdaki beş sayının tamamı çekildiğinde o satır tamamlanır ve oyuncu çinko yapmış olur. İkinci satır tamamlandığında da bir çinko daha duyurulur. Üç satırın tamamı, yani karttaki 15 sayının hepsi çekildiğinde oyuncu tombala yapar ve oyunu kazanır. Ekranda çekilen sayılar kartlarda otomatik işaretlenir; çinko ve tombala anında bildirilir.',
+                    ],
+                },
+                {
+                    heading: 'Üyelik ve oyun modları',
+                    paragraphs: [
+                        'Tombala yalnızca üyelerimize açıktır; oyunu başlatmak için ücretsiz bir hesapla (Google ya da e-posta ve şifre) giriş yapmanız gerekir. Giriş yaptıktan sonra iki mod arasından seçim yapabilirsiniz:',
+                    ],
+                    bullets: [
+                        'Tek Cihaz (Ekipsiz): 1–8 üye aynı ekranda sırayla oynar; kartlar ve isimler tarayıcıda kalır, sunucuya gönderilmez.',
+                        'Online Ekip: Bir üye ekip kurar ve 6 karakterli davet kodu alır. En fazla 8 üye bu kodla ekibe katılır, herkes kendi cihazından kendi kartıyla oynar. Kurucu oyunu başlattığında herkese ayrı kart dağıtılır ve ekipteki herkes sayı çekebilir.',
+                        'Bir üye aynı anda yalnızca bir ekipte oynayabilir. Ekip adı, üye görünen adları, kartlar ve çekilen sayılar ekip arkadaşlarına gösterilmek üzere geçici olarak saklanır; ekipten ayrılınca üyelik kaldırılır, kullanılmayan ekipler en fazla 24 saat sonra silinir ve hesap silinince tüm ekip kayıtları kaldırılır.',
+                    ],
+                },
+                {
+                    heading: 'Yalnızca eğlence amaçlıdır',
+                    paragraphs: [
+                        'Bu oyun para kazanmak, bahis yapmak veya ödül kazanmak için değildir. Oyunda para, bahis, ödeme, ödül ya da herhangi bir maddi kazanç yoktur; sitenin diğer araçları gibi tamamen ücretsizdir ve oyundan kazanç sağlanamaz. Yılbaşı gecesi, doğum günü veya tatil akşamlarında aile ve arkadaşlarla iyi vakit geçirmek için tasarlanmıştır.',
+                    ],
+                    bullets: [
+                        'Oyun içinde ödeme alınmaz, bahis oynanmaz ve kazananlara ödül verilmez.',
+                        'Tek cihaz modunda isimler ve kartlar yalnızca tarayıcınızda kalır; online ekip modunda yalnızca ekip arkadaşlarınıza görünen adınız, ekip adı ve oyun durumu saklanır.',
+                        'Ekranı herkesin görebileceği bir yere koyun ya da telefonu masanın ortasına yerleştirin; sırayla "Sayı Çek" düğmesine basın.',
+                    ],
+                },
+            ],
+        },
+        en: {
+            title: 'About family tombala (Turkish bingo)',
+            intro:
+                'Tombala is a classic game of chance in which numbers from 1 to 90 are drawn from a bag and players mark the matching numbers on their cards. The YulaSanta version is for members only: you can play without a team on one device, or create an online team and connect with other members. It is not meant for making money or betting — it is a free entertainment game for family and friends at New Year’s Eve and other special days.',
+            sections: [
+                {
+                    heading: 'How are the cards and numbers prepared?',
+                    paragraphs: [
+                        'Each player receives a 3 × 9 card with 15 numbers: five numbers on each row and four empty cells. The columns cover 1–9, 10–19, 20–29 and so on up to 80–90, so every number from 1 to 90 belongs to exactly one column. Cards and the draw order are prepared with cryptographic randomness, and each number is drawn only once.',
+                    ],
+                },
+                {
+                    heading: 'Çinko and tombala rules',
+                    paragraphs: [
+                        'When all five numbers in a row have been called, that row is complete and the player has made a çinko (a line). A second completed row is announced as another çinko. When all three rows — all 15 numbers on the card — are called, the player makes tombala and wins the game. Called numbers are marked automatically on every card, and çinko and tombala are announced straight away.',
+                    ],
+                },
+                {
+                    heading: 'Membership and game modes',
+                    paragraphs: [
+                        'Tombala is open to members only; to start playing you need to sign in with a free account (Google or email and password). After signing in you can choose between two modes:',
+                    ],
+                    bullets: [
+                        'Single device (no team): 1–8 members play in turn on one screen; cards and names stay in the browser and are never sent to the server.',
+                        'Online team: a member creates a team and gets a 6-character invite code. Up to 8 members join with that code and each plays on their own device with their own card. When the host starts the round, everyone gets a separate card and any member can draw numbers.',
+                        'A member can be in only one team at a time. The team name, members’ display names, cards and called numbers are stored temporarily to show to teammates; leaving removes your membership, inactive teams are deleted after at most 24 hours, and deleting your account removes all your team records.',
+                    ],
+                },
+                {
+                    heading: 'For entertainment only',
+                    paragraphs: [
+                        'This game is not for making money, betting or winning prizes. There is no money, betting, payment, prize or any material gain in the game; like the site’s other tools it is completely free and nothing can be won from it. It is designed to enjoy time with family and friends on New Year’s Eve, birthdays or holidays.',
+                    ],
+                    bullets: [
+                        'No payment is taken, no bets are placed and no prizes are awarded.',
+                        'In single-device mode names and cards stay in your browser; in online team mode only your display name shown to teammates, the team name and the game state are stored.',
+                        'Put the screen where everyone can see it or place the phone in the middle of the table and take turns pressing "Sayı Çek".',
                     ],
                 },
             ],

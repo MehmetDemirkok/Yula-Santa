@@ -43,6 +43,12 @@ Full architecture notes live in `CLAUDE.md`; design tokens in `design.md` — re
 - Rounds: standard and daily rounds are 20 questions (`STANDARD_QUESTION_COUNT`, `DAILY_QUESTION_COUNT`). A level uses all of its own tier before borrowing from the nearest (`zor` has only 18 cities). Timed runs are enforced on the server.
 - Tests: `npx tsx --test tests/plaka/plaka-game.test.ts` (pure logic, no DB).
 
+## Tombala (members-only family bingo)
+
+- `/tools/tombala` is for signed-in members only: `TombalaClient.tsx` gates guests with sign-in/register links, and every `/api/tombala/rooms/*` route requires a session (`authorizeTombalaMember`). Keep the "entertainment only — no money/betting/prizes" notice visible on the page, in `lib/toolGuides.ts` and in `lib/legal/privacyNotice.ts`. UI copy is Turkish by design; tool strings are `tools.tombala*` in `messages/*.json`.
+- Single-device mode is browser-only (`lib/tombala/logic.ts`, `secureRandomInt`). Online teams: `TombalaOnlineGame.tsx`, server-only `lib/tombala/store.ts`, API routes under `app/api/tombala/rooms/*` (create, join, state, start, draw, leave), Neon tables `tombala_rooms` + `tombala_room_players` (hashed owner, display name only, no e-mail), 6-char invite code, 2–8 members, host starts/deals, any member draws, server detects çinko/tombala, clients poll every 2s, rooms expire after 24h inactivity and clear on account deletion.
+- Tests: `tests/tombala/`; rate limits: `tombala-room-*` in `lib/rateLimit.ts`.
+
 ## Other
 
 - Dice table (`/tools/dice`): values come from `secureRandomInt`; `components/dice/DiceEngine.ts` (three.js + cannon-es, dynamically imported) simulates the throw, then turns each die's faces (`lib/dice/diceMath.ts`, tested) so the chosen value lands on top. Rendering is on demand; sound is off by default.

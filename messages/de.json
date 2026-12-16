@@ -404,6 +404,20 @@
         "toggle": "Design umschalten"
     },
     "tools": {
+        "tombala": "Tombala",
+        "tombalaShort": "Tombala nur für Mitglieder: allein ohne Team auf einem Gerät spielen oder ein Team erstellen und online mit Mitgliedern verbinden.",
+        "tombalaMeta": {
+            "title": "Online-Tombala — Türkisches Bingo für Mitglieder | YulaSanta",
+            "description": "Kostenloses Tombala-Spiel für Mitglieder. Spiele ohne Team auf einem Gerät oder erstelle ein Team und verbinde dich online mit anderen Mitgliedern; die Zahlen 1–90 werden kryptografisch zufällig gezogen. Nur zur Unterhaltung – kein Geld, keine Wetten, keine Preise.",
+            "keywords": [
+                "tombala",
+                "türkisches Bingo",
+                "Online-Bingo",
+                "Familienspiel",
+                "Neujahrsspiel",
+                "90 Zahlen"
+            ]
+        },
         "plakaAvcisi": "Kennzeichen-Jäger",
         "plakaAvcisiShort": "Lerne die Kennzeichen aller 81 türkischen Provinzen spielerisch.",
         "play": "Spielen",

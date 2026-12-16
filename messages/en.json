@@ -403,6 +403,20 @@
         "toggle": "Toggle Theme"
     },
     "tools": {
+        "tombala": "Tombala",
+        "tombalaShort": "Members-only family tombala: play without a team on one device or create a team and connect with members online.",
+        "tombalaMeta": {
+            "title": "Online Tombala — Members-Only Turkish Bingo with 90 Numbers | YulaSanta",
+            "description": "Free tombala game for members. Play without a team on one device, or create a team and connect with other members online; numbers 1–90 are drawn with cryptographic randomness. For entertainment only — no money, betting or prizes.",
+            "keywords": [
+                "tombala",
+                "turkish bingo",
+                "online bingo",
+                "family game",
+                "new year game",
+                "90 numbers"
+            ]
+        },
         "plakaAvcisi": "Plate Hunter",
         "plakaAvcisiShort": "Learn the plate codes of all 81 Turkish provinces by playing.",
         "play": "Play",

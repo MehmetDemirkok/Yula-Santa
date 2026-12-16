@@ -20,6 +20,7 @@ const TOOL_EMOJI: Record<string, string> = {
     wheel: "🎡",
     team_generator: "👥",
     short_straw: "🥢",
+    tombala: "🎱",
     site: "💌",
 };
 

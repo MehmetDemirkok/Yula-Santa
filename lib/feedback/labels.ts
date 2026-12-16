@@ -65,6 +65,7 @@ const TOOL_LABELS: Record<string, string> = {
     wheel: "Çarkıfelek",
     team_generator: "Takım oluşturucu",
     short_straw: "Kısa çöp",
+    tombala: "Tombala",
     site: "Öneri formu",
 };
 

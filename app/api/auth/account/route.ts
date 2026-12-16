@@ -11,11 +11,12 @@ import { deletePlayerData } from "@/lib/plaka/store";
 import { forgetEmail, isAnalyticsConfigured } from "@/lib/analytics/store";
 import { deleteAllDraws, drawOwner, isDrawHistoryConfigured } from "@/lib/drawHistory/store";
 import { forgetMember, isMemberStoreConfigured } from "@/lib/auth/memberStore";
+import { deleteTombalaAccountData, isTombalaConfigured, tombalaOwner } from "@/lib/tombala/store";
 
 /**
  * Deletes the signed-in account: the password account (if any), every Plaka
- * Avcısı game, score and badge, every saved draw, the admin member-list row,
- * and the e-mail link on usage events. The client
+ * Avcısı game, score and badge, every saved draw, Tombala team memberships,
+ * the admin member-list row, and the e-mail link on usage events. The client
  * signs out afterwards.
  *
  * E-mail + password accounts must give their password; Google accounts must have
@@ -57,6 +58,10 @@ export async function DELETE(request: Request) {
         // Saved draws are keyed by the same session, so read the owner before anything else goes.
         const owner = drawOwner(session);
         if (owner && isDrawHistoryConfigured()) await deleteAllDraws(owner);
+
+        // Tombala online teams: remove the member from every room (empty rooms are deleted).
+        const tombala = tombalaOwner(session);
+        if (tombala && isTombalaConfigured()) await deleteTombalaAccountData(tombala);
 
         const email = normalizeEmail(session.user.email);
         const emailTrusted = !isPassword ? session.emailVerified === true : session.emailProven === true;

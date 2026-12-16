@@ -44,6 +44,7 @@ export const TOOLS = [
     "dice",
     "random_number",
     "gift_suggestions",
+    "tombala",
 ] as const;
 export type ToolName = (typeof TOOLS)[number];
 

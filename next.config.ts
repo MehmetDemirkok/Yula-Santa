@@ -60,6 +60,8 @@ const nextConfig: NextConfig = {
       { source: '/en/what-is-secret-santa', destination: '/en/secret-santa/what-is', permanent: true },
       { source: '/plaka-avcisi', destination: '/oyun/plaka-avcisi', permanent: true },
       { source: `/${locale}/plaka-avcisi`, destination: '/:locale/oyun/plaka-avcisi', permanent: true },
+      { source: '/tombala', destination: '/tools/tombala', permanent: true },
+      { source: `/${locale}/tombala`, destination: '/:locale/tools/tombala', permanent: true },
       { source: '/mesafeli-satis-sozlesmesi', destination: '/legal', permanent: true },
       { source: `/${locale}/mesafeli-satis-sozlesmesi`, destination: '/:locale/legal', permanent: true },
     ];

@@ -31,6 +31,12 @@ const MAX_REQUESTS: Record<string, number> = {
     'draws-list': 60,
     'draws-save': 30,
     'draws-delete': 30,
+    'tombala-room-create': 10,
+    'tombala-room-state': 300,
+    'tombala-room-join': 20,
+    'tombala-room-start': 20,
+    'tombala-room-draw': 60,
+    'tombala-room-leave': 20,
     feedback: 6,
     // Site-wide cap on feedback e-mails, keyed by a constant rather than an IP.
     'feedback-mail': 20,

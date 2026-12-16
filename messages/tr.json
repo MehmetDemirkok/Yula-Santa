@@ -404,6 +404,21 @@
         "toggle": "Tema Değiştir"
     },
     "tools": {
+        "tombala": "Tombala",
+        "tombalaShort": "Üyelere özel ailecek tombala: tek cihazda ekipsiz oyna ya da ekip kurup üyelerle online bağlan.",
+        "tombalaMeta": {
+            "title": "Online Tombala Oyunu — Üyelere Özel 90'lık Tombala | YulaSanta",
+            "description": "Üyeler için ücretsiz tombala oyunu. Tek cihazda ekipsiz oynayın ya da ekip kurup üyelerle online bağlanın; 1–90 sayıları kriptografik rastgelelikle çekilir. Sadece eğlence amaçlıdır; para, bahis veya ödül yoktur.",
+            "keywords": [
+                "tombala",
+                "online tombala",
+                "tombala oyunu",
+                "90'lık tombala",
+                "aile oyunu",
+                "yılbaşı oyunu",
+                "çinko"
+            ]
+        },
         "plakaAvcisi": "Plaka Avcısı",
         "plakaAvcisiShort": "81 ilin plaka kodlarını eğlenerek öğren.",
         "play": "Oyna",
