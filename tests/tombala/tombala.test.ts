@@ -32,6 +32,7 @@ import {
     isRoomCode,
     normalizeRoomCode,
 } from '../../lib/tombala/rooms';
+import { TOMBALA_CARD_THEMES, cardThemeById, isTombalaCardThemeId } from '../../lib/tombala/themes';
 
 /** Small deterministic LCG so failures are reproducible. */
 function seededRng(seed: number): Rng {
@@ -207,4 +208,24 @@ test('room codes and names are cleaned and validated', () => {
     assert.equal(cleanMemberName('  Ayşe  '), 'Ayşe');
     assert.equal(cleanMemberName(''), 'Oyuncu');
     assert.ok(cleanMemberName('x'.repeat(100)).length <= 30);
+});
+
+test('colored card themes are unique and resolve safely', () => {
+    assert.ok(TOMBALA_CARD_THEMES.length >= MAX_ROOM_PLAYERS, 'enough colors for a full online table');
+    assert.equal(new Set(TOMBALA_CARD_THEMES.map((theme) => theme.id)).size, TOMBALA_CARD_THEMES.length);
+    assert.equal(new Set(TOMBALA_CARD_THEMES.map((theme) => theme.name)).size, TOMBALA_CARD_THEMES.length);
+
+    for (const theme of TOMBALA_CARD_THEMES) {
+        assert.match(theme.accent, /^#[0-9A-Fa-f]{6}$/);
+        assert.match(theme.dark, /^#[0-9A-Fa-f]{6}$/);
+        assert.match(theme.foreground, /^#[0-9A-Fa-f]{6}$/);
+        assert.equal(isTombalaCardThemeId(theme.id), true);
+        assert.equal(cardThemeById(theme.id).id, theme.id);
+    }
+
+    assert.equal(isTombalaCardThemeId('missing'), false);
+    assert.equal(isTombalaCardThemeId(null), false);
+    assert.equal(cardThemeById('missing').id, TOMBALA_CARD_THEMES[0].id);
+    assert.equal(cardThemeById(null).id, TOMBALA_CARD_THEMES[0].id);
+    assert.equal(cardThemeById('purple').id, 'purple');
 });

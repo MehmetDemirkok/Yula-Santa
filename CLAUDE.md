@@ -172,6 +172,7 @@ The code also reads these optional variables; `PLAKA_SECRET` and `OPENAI_API_KEY
 - `RESEND_API_KEY`: account e-mails (verification, password reset); without it sign-up still works but no mail is sent and `/api/auth/forgot` answers 503
 - `EMAIL_FROM`: sender, default `YulaSanta <no-reply@yulasanta.com.tr>`
 - `FEEDBACK_EMAIL`: where written feedback notes are mailed; defaults to the first `ADMIN_EMAILS` address
+- `SUPPORT_EMAIL`: where support requests are mailed; falls back to `FEEDBACK_EMAIL`, then the first `ADMIN_EMAILS` address (support mails also need `RESEND_API_KEY`)
 
 `/api/suggest-gifts` asks Gemini (`GEMINI_API_KEY`, set in Vercel for production and preview, not in `.env.local`) for five ideas and falls back to a static list; logic and the prompt live in `lib/gifts/suggest.ts`. Both callers depend on its shape: the gift tool shows AI results only when `source === 'ai'`, and `/result` shows `suggestions` as-is, so every response must carry a list. It is rate limited (`suggest-gifts`).
 

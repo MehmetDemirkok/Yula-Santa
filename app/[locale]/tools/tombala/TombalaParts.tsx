@@ -1,8 +1,11 @@
 "use client";
 
-import { Trophy } from "lucide-react";
+import type { CSSProperties, ReactNode } from "react";
+import { Sparkles, Trophy } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CARD_ROWS, TOMBALA_MIN, TOMBALA_TOTAL, completedRows, type TombalaCard } from "@/lib/tombala/logic";
+import { cardThemeCssVars, type TombalaCardTheme } from "@/lib/tombala/themes";
+import styles from "./tombala.module.css";
 
 const BOARD_NUMBERS = Array.from({ length: TOMBALA_TOTAL }, (_, i) => TOMBALA_MIN + i);
 
@@ -10,14 +13,29 @@ const BOARD_NUMBERS = Array.from({ length: TOMBALA_TOTAL }, (_, i) => TOMBALA_MI
 export function CalledNumberBoard({ called, lastNumber }: { called: number[]; lastNumber: number | null }) {
     const calledSet = new Set(called);
     return (
-        <section className="ys-card p-4 sm:p-5">
+        <section className={cn(styles.panel, "p-4 sm:p-5")}>
+            <span className={styles.panelAccent} aria-hidden="true" />
             <div className="mb-3 flex items-center justify-between gap-3">
-                <h2 className="font-heading text-headline-md text-[var(--text-primary)]">Çekilen Sayılar</h2>
-                <span className="rounded-full bg-santa-red/10 px-3 py-1 text-label-sm font-bold tabular-nums text-santa-red">
+                <div className="flex min-w-0 items-center gap-2.5">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-santa-red/10 text-santa-red">
+                        <Sparkles className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                        <h2 className="font-heading text-headline-md leading-tight text-[var(--text-primary)]">
+                            Çekilen Sayılar
+                        </h2>
+                        <p className="text-[11px] text-[var(--text-muted)]">1–90 arası tüm sayılar</p>
+                    </div>
+                </div>
+                <span className="shrink-0 rounded-full bg-santa-red/10 px-3 py-1 text-label-sm font-bold tabular-nums text-santa-red ring-1 ring-santa-red/15">
                     {called.length} / {TOMBALA_TOTAL}
                 </span>
             </div>
-            <div className="grid grid-cols-10 gap-1 sm:gap-1.5" role="list" aria-label="1'den 90'a çekilen sayılar">
+            <div
+                className={cn(styles.board, "grid grid-cols-10 gap-1 p-1.5 sm:gap-1.5 sm:p-2.5")}
+                role="list"
+                aria-label="1'den 90'a çekilen sayılar"
+            >
                 {BOARD_NUMBERS.map((num) => {
                     const isCalled = calledSet.has(num);
                     const isLast = num === lastNumber;
@@ -27,19 +45,110 @@ export function CalledNumberBoard({ called, lastNumber }: { called: number[]; la
                             role="listitem"
                             aria-label={`${num}${isCalled ? " çekildi" : ""}`}
                             className={cn(
-                                "flex h-7 items-center justify-center rounded-md text-[11px] font-bold tabular-nums transition-colors sm:h-8 sm:rounded-lg sm:text-xs",
+                                "relative flex h-7 items-center justify-center rounded-lg text-[11px] font-bold tabular-nums transition-all sm:h-8 sm:text-xs",
                                 isCalled
-                                    ? "bg-santa-red text-white shadow-sm"
-                                    : "bg-[var(--surface-2)] text-[var(--text-muted)]/70",
-                                isLast && "ring-2 ring-[#E09600] ring-offset-1 ring-offset-[var(--card-bg)]"
+                                    ? "bg-gradient-to-br from-[#D62839] to-[#96111D] text-white shadow-[0_4px_10px_-4px_rgba(182,23,34,0.75)]"
+                                    : "border border-[var(--border-light)] bg-[var(--card-bg)]/70 text-[var(--text-muted)]/65",
+                                isCalled && styles.calledCell,
+                                isLast &&
+                                    "z-10 scale-105 ring-2 ring-[#E09600] ring-offset-1 ring-offset-[var(--card-bg)] shadow-[0_0_14px_rgba(224,150,0,0.6)]"
                             )}
                         >
                             {num}
+                            {isLast && (
+                                <span
+                                    aria-hidden="true"
+                                    className="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-[#FFE08A] shadow-[0_0_6px_#FFE08A]"
+                                />
+                            )}
                         </div>
                     );
                 })}
             </div>
+            <p className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[var(--text-muted)]">
+                <span className="inline-flex items-center gap-1.5">
+                    <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-br from-[#D62839] to-[#96111D]" aria-hidden="true" />
+                    Çekilen sayı
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#E09600] ring-2 ring-[#FFE08A]" aria-hidden="true" />
+                    Son çekilen
+                </span>
+            </p>
         </section>
+    );
+}
+
+/** A colorful card option shown in the local and online card pickers. */
+export function TombalaCardOption({
+    card,
+    theme,
+    onSelect,
+    disabled = false,
+    selected = false,
+    badge,
+    ariaLabel,
+}: {
+    card: TombalaCard;
+    theme: TombalaCardTheme;
+    onSelect: () => void;
+    disabled?: boolean;
+    selected?: boolean;
+    badge?: ReactNode;
+    ariaLabel?: string;
+}) {
+    return (
+        <button
+            type="button"
+            onClick={onSelect}
+            disabled={disabled}
+            aria-pressed={selected}
+            aria-label={ariaLabel ?? `${theme.name} renkli kartı seç`}
+            className={cn(
+                styles.ticket,
+                styles.themedTicket,
+                "group block w-full cursor-pointer p-3 text-left transition-all",
+                !disabled &&
+                    "hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-santa-red focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]",
+                selected && "ring-2 ring-santa-red ring-offset-2 ring-offset-[var(--background)]",
+                disabled && !selected && "cursor-not-allowed opacity-45"
+            )}
+            style={cardThemeCssVars(theme) as CSSProperties}
+        >
+            <span className="mb-2 flex items-center justify-between gap-2">
+                <span
+                    className={cn(
+                        "inline-flex min-w-0 items-center gap-1.5 text-[11px] font-black uppercase tracking-wide",
+                        styles.themedLabel
+                    )}
+                >
+                    <span
+                        aria-hidden="true"
+                        className="h-3.5 w-3.5 shrink-0 rounded-full shadow-sm ring-2 ring-white/70"
+                        style={{ background: `linear-gradient(135deg, ${theme.accent}, ${theme.dark})` }}
+                    />
+                    <span className="truncate">{theme.name}</span>
+                </span>
+                <span className="shrink-0 text-[10px] font-bold text-[var(--text-muted)] transition-colors group-hover:text-santa-red">
+                    {badge ?? (selected ? "Seçildi" : disabled ? "Dolu" : "Seç")}
+                </span>
+            </span>
+            <span aria-hidden="true" className="grid grid-cols-9 gap-0.5 sm:gap-1">
+                {card.flatMap((row, rowIndex) =>
+                    row.map((cell, colIndex) => (
+                        <span
+                            key={`${rowIndex}-${colIndex}`}
+                            className={cn(
+                                "flex h-5 items-center justify-center rounded text-[9px] font-bold tabular-nums sm:h-6 sm:text-[10px]",
+                                cell === null ? styles.themedEmpty : styles.themedCell
+                            )}
+                        >
+                            {cell ?? ""}
+                        </span>
+                    ))
+                )}
+            </span>
+        </button>
     );
 }
 
@@ -50,12 +159,14 @@ export function TombalaCardView({
     called,
     lastNumber,
     isWinner = false,
+    theme,
 }: {
     playerName: string;
     card: TombalaCard;
     called: number[];
     lastNumber: number | null;
     isWinner?: boolean;
+    theme?: TombalaCardTheme;
 }) {
     const calledSet = new Set(called);
     const doneRows = completedRows(card, calledSet);
@@ -64,36 +175,79 @@ export function TombalaCardView({
     return (
         <article
             className={cn(
-                "ys-card p-3.5 transition-shadow sm:p-4",
-                isWinner && "ring-2 ring-[#E09600] shadow-[0_18px_40px_-22px_rgba(224,150,0,0.8)]"
+                styles.ticket,
+                theme && styles.themedTicket,
+                "p-3.5 sm:p-4",
+                isWinner && styles.ticketWinning
             )}
+            style={theme ? (cardThemeCssVars(theme) as CSSProperties) : undefined}
         >
-            <header className="mb-2.5 flex items-center justify-between gap-2">
-                <div className="flex min-w-0 items-center gap-2">
+            <header className="relative mb-3 flex items-center justify-between gap-2 border-b border-dashed border-[var(--border-medium)] pb-2.5">
+                <div className="flex min-w-0 items-center gap-2.5">
                     <span
-                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-santa-red/10 text-xs font-black text-santa-red"
+                        className={cn(
+                            "flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-heading text-sm font-black shadow-[0_6px_14px_-8px_rgba(0,0,0,0.45)] ring-2 ring-[#FFE08A]/60",
+                            theme
+                                ? styles.themedAvatar
+                                : isWinner
+                                  ? "bg-gradient-to-br from-[#F2C14E] to-[#B97A00] text-[#3B2600]"
+                                  : "bg-gradient-to-br from-[#D62839] to-[#7B0E1C] text-white"
+                        )}
                         aria-hidden="true"
                     >
                         {playerName.trim().slice(0, 1).toLocaleUpperCase("tr-TR") || "?"}
                     </span>
-                    <h3 className="truncate font-heading text-lg font-extrabold text-[var(--text-primary)]">
-                        {playerName}
-                    </h3>
+                    <div className="min-w-0">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
+                            Tombala Kartı
+                            {theme && (
+                                <>
+                                    {" · "}
+                                    <span className={styles.themedLabel}>{theme.name}</span>
+                                </>
+                            )}
+                        </p>
+                        <h3 className="truncate font-heading text-lg font-extrabold leading-tight text-[var(--text-primary)]">
+                            {playerName}
+                        </h3>
+                    </div>
                 </div>
-                <div className="flex shrink-0 items-center gap-1.5">
-                    {isWinner && <Trophy className="h-4 w-4 text-[#E09600]" aria-label="Kazanan" />}
-                    <span
-                        className={cn(
-                            "rounded-full px-2.5 py-1 text-[10px] font-black uppercase tracking-wide",
-                            doneRows.length >= CARD_ROWS
-                                ? "bg-santa-red text-white"
-                                : doneRows.length > 0
-                                  ? "bg-[#E09600]/15 text-[#8a5d00] dark:text-[#FFD166]"
-                                  : "bg-[var(--surface-2)] text-[var(--text-muted)]"
-                        )}
-                    >
-                        {stageLabel}
-                    </span>
+                <div className="flex shrink-0 flex-col items-end gap-1.5">
+                    <div className="flex items-center gap-1.5">
+                        {isWinner && <Trophy className="h-4 w-4 text-[#E09600]" aria-label="Kazanan" />}
+                        <span
+                            className={cn(
+                                "rounded-full px-2.5 py-1 text-[10px] font-black uppercase tracking-wide",
+                                doneRows.length >= CARD_ROWS
+                                    ? "bg-gradient-to-r from-[#E09600] to-[#B97A00] text-white shadow-sm"
+                                    : doneRows.length > 0
+                                      ? "bg-[#E09600]/15 text-[#8a5d00] dark:text-[#FFD166]"
+                                      : "bg-[var(--surface-2)] text-[var(--text-muted)]"
+                            )}
+                        >
+                            {doneRows.length >= CARD_ROWS ? (
+                                <span className="inline-flex items-center gap-1">
+                                    <Sparkles className="h-3 w-3" aria-hidden="true" />
+                                    {stageLabel}
+                                </span>
+                            ) : (
+                                stageLabel
+                            )}
+                        </span>
+                    </div>
+                    <div className="flex items-center gap-1" aria-hidden="true">
+                        {Array.from({ length: CARD_ROWS }, (_, rowIndex) => (
+                            <span
+                                key={rowIndex}
+                                className={cn(
+                                    "h-1.5 w-4 rounded-full transition-colors",
+                                    rowIndex < doneRows.length
+                                        ? "bg-gradient-to-r from-[#E09600] to-[#F2C14E]"
+                                        : "bg-[var(--border-medium)]"
+                                )}
+                            />
+                        ))}
+                    </div>
                 </div>
             </header>
             <div role="group" aria-label={`${playerName} kartı`} className="grid grid-cols-9 gap-1 sm:gap-1.5">
@@ -106,15 +260,27 @@ export function TombalaCardView({
                             <div
                                 key={`${rowIndex}-${colIndex}`}
                                 className={cn(
-                                    "relative flex h-9 items-center justify-center rounded-lg text-[12px] font-bold tabular-nums sm:h-10 sm:text-[13px]",
-                                    cell === null && "bg-transparent",
+                                    "relative flex h-9 items-center justify-center rounded-lg text-[12px] font-black tabular-nums transition-all sm:h-10 sm:text-[13px]",
+                                    cell === null &&
+                                        (theme
+                                            ? styles.themedEmpty
+                                            : "border border-dashed border-[var(--border-light)] bg-[var(--surface-2)]/35"),
                                     cell !== null &&
                                         !calledCell &&
-                                        "border border-[var(--border-light)] bg-[var(--surface-2)] text-[var(--text-secondary)]",
-                                    calledCell && !rowComplete && "bg-santa-red text-white shadow-sm",
+                                        (theme
+                                            ? cn(styles.themedCell, "text-[var(--text-secondary)]")
+                                            : "border border-[var(--border-medium)] bg-[var(--card-bg)] text-[var(--text-secondary)] shadow-[inset_0_-2px_0_rgba(17,24,39,0.04)]"),
+                                    calledCell &&
+                                        !rowComplete &&
+                                        (theme
+                                            ? styles.themedCalled
+                                            : "bg-gradient-to-br from-[#D62839] to-[#96111D] text-white shadow-[0_4px_10px_-4px_rgba(182,23,34,0.7)]"),
                                     calledCell &&
                                         rowComplete &&
-                                        "bg-gradient-to-br from-[#E09600] to-[#B97A00] text-white shadow-[0_2px_8px_rgba(224,150,0,0.45)]"
+                                        "bg-gradient-to-br from-[#F2C14E] to-[#B97A00] text-white shadow-[0_4px_10px_-4px_rgba(185,122,0,0.7)]",
+                                    calledCell && styles.calledCell,
+                                    isLastCell &&
+                                        "z-10 ring-2 ring-[#FFE08A] ring-offset-1 ring-offset-[var(--card-bg)]"
                                 )}
                             >
                                 {cell ?? ""}
@@ -122,8 +288,8 @@ export function TombalaCardView({
                                     <span
                                         aria-hidden="true"
                                         className={cn(
-                                            "absolute right-1 top-1 h-1.5 w-1.5 rounded-full",
-                                            rowComplete ? "bg-white" : "bg-[#FFF1C2]"
+                                            "absolute right-1 top-1 h-1.5 w-1.5 rounded-full shadow-[0_0_5px_rgba(255,224,138,0.9)]",
+                                            rowComplete ? "bg-white" : "bg-[#FFE08A]"
                                         )}
                                     />
                                 )}

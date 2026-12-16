@@ -32,6 +32,15 @@ export type RoomPlayerView = {
     isWinner: boolean;
 };
 
+/** One colorful card offered in the lobby; `takenBy` is the picker's display name. */
+export type RoomPoolOption = {
+    index: number;
+    card: TombalaCard;
+    theme: string;
+    takenBy: string | null;
+    takenByMe: boolean;
+};
+
 export type RoomView = {
     code: string;
     teamName: string;
@@ -42,6 +51,10 @@ export type RoomView = {
     drawnCount: number;
     /** Only the requesting member's card is sent to the browser. */
     myCard: TombalaCard | null;
+    myPick: number | null;
+    myTheme: string | null;
+    /** Colorful card choices while the room is in the lobby (null once playing). */
+    pool: RoomPoolOption[] | null;
     players: RoomPlayerView[];
     winners: string[];
 };
@@ -56,6 +69,7 @@ export class TombalaRoomError extends Error {
             | "already_started"
             | "full"
             | "need_players"
+            | "taken"
             | "unavailable",
         message?: string,
     ) {

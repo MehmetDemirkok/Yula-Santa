@@ -61,6 +61,7 @@ Create a `.env.local` file for local development. It is gitignored. Everything e
 | Plaka Avcısı guest cookie (optional) | `PLAKA_SECRET` |
 | AI gift suggestions (optional) | `GEMINI_API_KEY` |
 | Feedback e-mails (optional) | `RESEND_API_KEY`, and `FEEDBACK_EMAIL` (defaults to the first `ADMIN_EMAILS` address) |
+| Support form e-mails | `RESEND_API_KEY`, and `SUPPORT_EMAIL` (falls back to `FEEDBACK_EMAIL`, then the first `ADMIN_EMAILS` address) |
 | Translation script | `OPENAI_API_KEY` |
 | Ads and site verification | See [Google AdSense](#google-adsense) |
 

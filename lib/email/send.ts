@@ -19,6 +19,8 @@ export type OutgoingEmail = {
     /** `<event>/<id>`: a retry with the same key is not sent twice (Resend keeps keys for 24 hours). */
     idempotencyKey: string;
     tag: string;
+    /** Optional Reply-To address (e.g. a support requester so the owner can answer directly). */
+    replyTo?: string;
 };
 
 /** Returns true when Resend accepted the e-mail. Never throws. */
@@ -36,6 +38,7 @@ export async function sendEmail(email: OutgoingEmail): Promise<boolean> {
             body: JSON.stringify({
                 from: process.env.EMAIL_FROM || DEFAULT_FROM,
                 to: [email.to],
+                ...(email.replyTo ? { reply_to: email.replyTo } : {}),
                 subject: email.subject,
                 html: email.html,
                 text: email.text,

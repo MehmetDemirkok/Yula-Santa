@@ -14,7 +14,8 @@
             "random number generator",
             "short straw",
             "wheel of fortune",
-            "team generator"
+            "team generator",
+            "team-generator"
         ],
         "faq": {
             "title": "Frequently Asked Questions | YulaSanta",
@@ -99,7 +100,6 @@
                 "12 language support"
             ]
         },
-        "description": "Wählen Sie in Sekunden faire Gewinner aus YouTube-Kommentaren. Kostenlose Kommentar-Verlosungstools — keine Anmeldung, kein Passwort.",
         "stats": {
             "live": "Live-Zähler",
             "title": "Bisher <strong>{formatted}</strong> {count, plural, one {Auslosung} other {Auslosungen}}",
@@ -378,7 +378,22 @@
         "placeholderEmail": "email@beispiel.com",
         "placeholderPhone": "+49",
         "send": "Senden",
-        "contact": "Kontakt"
+        "contact": "Kontakt",
+        "placeholderMessage": "Schreiben Sie Ihre Nachricht hier...",
+        "optional": "Optional",
+        "close": "Schließen",
+        "sending": "Wird gesendet...",
+        "successTitle": "Ihre Nachricht ist bei uns angekommen!",
+        "successBody": "Ihre Support-Anfrage wurde erfolgreich gesendet. Wir antworten Ihnen so schnell wie möglich per E-Mail.",
+        "sendAnother": "Weitere Nachricht senden",
+        "sendError": "Ihre Nachricht konnte gerade nicht gesendet werden. Bitte versuchen Sie es gleich noch einmal.",
+        "errNameRequired": "Bitte geben Sie Ihren Vor- und Nachnamen ein.",
+        "errEmailRequired": "Bitte geben Sie Ihre E-Mail-Adresse ein.",
+        "errEmailInvalid": "Geben Sie eine gültige E-Mail-Adresse ein.",
+        "errPhoneInvalid": "Geben Sie eine gültige Telefonnummer ein oder lassen Sie das Feld leer.",
+        "errMessageRequired": "Bitte schreiben Sie Ihre Nachricht.",
+        "errMessageTooLong": "Ihre Nachricht darf höchstens 2000 Zeichen lang sein.",
+        "errTooLong": "Dieses Feld ist zu lang."
     },
     "common": {
         "loading": "Laden...",
@@ -415,7 +430,8 @@
                 "Online-Bingo",
                 "Familienspiel",
                 "Neujahrsspiel",
-                "90 Zahlen"
+                "90 Zahlen",
+                "çinko"
             ]
         },
         "plakaAvcisi": "Kennzeichen-Jäger",
@@ -432,7 +448,9 @@
                 "kennzeichen jäger",
                 "türkei kennzeichen",
                 "kennzeichen quiz",
-                "provinzen spiel"
+                "provinzen spiel",
+                "81 provinzen kennzeichen",
+                "provinz kennzeichen spiel"
             ]
         },
         "title": "Werkzeuge",
@@ -1204,8 +1222,7 @@
                 "geburtstagsgeschenke",
                 "hochzeitsgeschenke",
                 "valentinstagsgeschenke",
-                "geschenkgenerator",
-                "was kaufen"
+                "geschenkgenerator"
             ]
         },
         "related": {

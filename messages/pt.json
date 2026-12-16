@@ -14,7 +14,8 @@
             "random number generator",
             "short straw",
             "wheel of fortune",
-            "team generator"
+            "team generator",
+            "gerador de equipes"
         ],
         "faq": {
             "title": "Frequently Asked Questions | YulaSanta",
@@ -377,7 +378,22 @@
         "placeholderEmail": "email@exemplo.com",
         "placeholderPhone": "+55",
         "send": "Enviar",
-        "contact": "Contato"
+        "contact": "Contato",
+        "placeholderMessage": "Escreva sua mensagem aqui...",
+        "optional": "Opcional",
+        "close": "Fechar",
+        "sending": "Enviando...",
+        "successTitle": "Sua mensagem chegou até nós!",
+        "successBody": "Sua solicitação de suporte foi enviada com sucesso. Responderemos ao seu e-mail o mais breve possível.",
+        "sendAnother": "Enviar outra mensagem",
+        "sendError": "Não foi possível enviar sua mensagem agora. Tente novamente em instantes.",
+        "errNameRequired": "Informe seu nome completo.",
+        "errEmailRequired": "Informe seu endereço de e-mail.",
+        "errEmailInvalid": "Informe um endereço de e-mail válido.",
+        "errPhoneInvalid": "Informe um telefone válido ou deixe este campo vazio.",
+        "errMessageRequired": "Escreva sua mensagem.",
+        "errMessageTooLong": "Sua mensagem pode ter no máximo 2000 caracteres.",
+        "errTooLong": "Este campo é muito longo."
     },
     "common": {
         "loading": "Carregando...",
@@ -414,7 +430,8 @@
                 "bingo online",
                 "jogo em família",
                 "jogo de ano novo",
-                "90 números"
+                "90 números",
+                "çinko"
             ]
         },
         "plakaAvcisi": "Caçador de Placas",
@@ -431,7 +448,9 @@
                 "caçador de placas",
                 "matrículas turquia",
                 "quiz matrículas",
-                "províncias turcas"
+                "províncias turcas",
+                "placas 81 províncias",
+                "jogo códigos placas províncias"
             ]
         },
         "title": "Ferramentas",
@@ -1203,8 +1222,7 @@
                 "presentes de aniversário",
                 "presentes de casamento",
                 "presentes dia dos namorados",
-                "gerador de presentes",
-                "o que comprar"
+                "gerador de presentes"
             ]
         },
         "related": {

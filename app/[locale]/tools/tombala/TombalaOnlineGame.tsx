@@ -4,14 +4,20 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
     Check,
     Copy,
+    Crown,
     Dices,
+    Loader2,
     LogOut,
     MessageCircle,
+    Palette,
     Play,
     Plus,
     RefreshCw,
     Share2,
+    Sparkles,
     Ticket,
+    TreePine,
+    Trophy,
     Users,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
@@ -27,7 +33,9 @@ import {
     normalizeRoomCode,
     type RoomView,
 } from "@/lib/tombala/rooms";
-import { CalledNumberBoard, TombalaCardView } from "./TombalaParts";
+import { cardThemeById } from "@/lib/tombala/themes";
+import { CalledNumberBoard, TombalaCardOption, TombalaCardView } from "./TombalaParts";
+import styles from "./tombala.module.css";
 
 class ApiError extends Error {
     constructor(public code: string) {
@@ -83,6 +91,7 @@ const ERROR_MESSAGES: Record<string, string> = {
     already_started: "Bu ekipte oyun çoktan başlamış. Yeni bir ekip kurup arkadaşlarını davet edebilirsin.",
     full: `Bu ekip dolu (en fazla ${MAX_ROOM_PLAYERS} üye).`,
     need_players: `Oyunu başlatmak için en az ${MIN_ROOM_PLAYERS} üye gerekli.`,
+    taken: "Bu kart az önce başka bir oyuncu tarafından seçildi. Başka bir renk dene.",
     rate_limited: "Çok fazla istek gönderdin. Biraz bekleyip tekrar dene.",
     unavailable: "Sunucuya şu an ulaşılamıyor. Lütfen biraz sonra tekrar dene.",
 };
@@ -95,9 +104,21 @@ const sanitizeCodeInput = (value: string) =>
         .replace(/[^A-Z0-9]/g, "")
         .slice(0, ROOM_CODE_LENGTH);
 
+const INVITE_PARAM = "ekip";
+
+function inviteLink(code: string): string {
+    if (typeof window === "undefined") return "";
+    try {
+        const url = new URL(`${window.location.origin}${window.location.pathname}`);
+        url.searchParams.set(INVITE_PARAM, code);
+        return url.toString();
+    } catch {
+        return "";
+    }
+}
+
 function inviteMessage(teamName: string, code: string): string {
-    const url =
-        typeof window !== "undefined" ? `${window.location.origin}${window.location.pathname}` : "";
+    const url = inviteLink(code);
     return `Tombala ekibime katıl! Ekip: ${teamName} — Davet kodu: ${code}. ${url}`.trim();
 }
 
@@ -124,7 +145,14 @@ function ErrorAlert({ message }: { message: string | null }) {
     );
 }
 
-export default function TombalaOnlineGame() {
+export default function TombalaOnlineGame({
+    inviteCode = null,
+    onInviteHandled,
+}: {
+    /** Invite code from a shared ?ekip=CODE link; joins the lobby once on mount. */
+    inviteCode?: string | null;
+    onInviteHandled?: () => void;
+} = {}) {
     const [room, setRoom] = useState<RoomView | null>(null);
     const [teamName, setTeamName] = useState("");
     const [joinCode, setJoinCode] = useState("");
@@ -137,6 +165,7 @@ export default function TombalaOnlineGame() {
     const pollingRef = useRef(false);
     const prevStatusRef = useRef<RoomView["status"] | null>(null);
     const drawRef = useRef<() => void>(() => {});
+    const inviteAttemptedRef = useRef(false);
 
     const setActiveRoom = useCallback((next: RoomView | null) => {
         const current = roomRef.current;
@@ -170,6 +199,7 @@ export default function TombalaOnlineGame() {
 
     // Restore the team from the browser after a reload.
     useEffect(() => {
+        if (inviteCode || inviteAttemptedRef.current) return;
         let saved: string | null = null;
         try {
             saved = window.localStorage.getItem(ROOM_STORAGE_KEY);
@@ -198,7 +228,33 @@ export default function TombalaOnlineGame() {
         return () => {
             cancelled = true;
         };
-    }, [setActiveRoom]);
+    }, [inviteCode, setActiveRoom]);
+
+    // A member arriving from a shared invite link joins the lobby automatically.
+    // No cleanup cancellation here: React StrictMode runs effects twice in dev,
+    // and the single guarded request must still finish and keep its result.
+    useEffect(() => {
+        if (!inviteCode || inviteAttemptedRef.current) return;
+        inviteAttemptedRef.current = true;
+        busyRef.current = true;
+        setBusy("join");
+        setError(null);
+        void (async () => {
+            try {
+                const next = await requestRoom("/api/tombala/rooms/join", {
+                    method: "POST",
+                    body: JSON.stringify({ code: inviteCode }),
+                });
+                setActiveRoom(next);
+            } catch (joinError) {
+                setError(errorMessage(joinError instanceof ApiError ? joinError.code : "unavailable"));
+            } finally {
+                busyRef.current = false;
+                setBusy(null);
+                onInviteHandled?.();
+            }
+        })();
+    }, [inviteCode, onInviteHandled, setActiveRoom]);
 
     // Poll the shared room state while in a team.
     useEffect(() => {
@@ -309,6 +365,18 @@ export default function TombalaOnlineGame() {
         });
     };
 
+    const pickCard = (index: number) => {
+        const current = roomRef.current;
+        if (!current || current.status !== "lobby") return;
+        void perform("pick", async () => {
+            const next = await requestRoom(`/api/tombala/rooms/${current.code}/pick`, {
+                method: "POST",
+                body: JSON.stringify({ pick: index }),
+            });
+            setActiveRoom(next);
+        });
+    };
+
     const leaveTeam = () => {
         const current = roomRef.current;
         if (!current) return;
@@ -377,19 +445,33 @@ export default function TombalaOnlineGame() {
         return (
             <div className="space-y-5">
                 <ErrorAlert message={error} />
+                {busy === "join" && (
+                    <p
+                        role="status"
+                        className={cn(styles.panel, "flex items-center justify-center gap-2 px-4 py-3 text-center text-sm font-semibold text-santa-red")}
+                    >
+                        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                        Ekibe katılınıyorsun...
+                    </p>
+                )}
 
                 <div className="grid gap-5 md:grid-cols-2">
-                    <section className="ys-card p-5 sm:p-6">
-                        <div className="mb-1 flex items-center gap-2">
-                            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-santa-red/10 text-santa-red">
+                    <section className={cn(styles.panel, "p-5 sm:p-6")}>
+                        <span className={styles.panelAccent} aria-hidden="true" />
+                        <div className="mb-4 flex items-start gap-3">
+                            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#D62839] to-[#8E101B] text-white shadow-[0_8px_18px_-10px_rgba(182,23,34,0.8)] ring-1 ring-[#FFE08A]/40">
                                 <Users className="h-5 w-5" aria-hidden="true" />
                             </span>
-                            <h2 className="font-heading text-headline-md text-[var(--text-primary)]">Ekip Kur</h2>
+                            <div className="min-w-0">
+                                <h2 className="font-heading text-headline-md leading-tight text-[var(--text-primary)]">
+                                    Ekip Kur
+                                </h2>
+                                <p className="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">
+                                    Kendi ekibini oluştur, 6 karakterli davet koduyla üye arkadaşlarını bağla. Herkes
+                                    kendi cihazından kendi kartıyla oynar.
+                                </p>
+                            </div>
                         </div>
-                        <p className="mb-4 text-sm leading-relaxed text-[var(--text-secondary)]">
-                            Kendi ekibini oluştur, 6 karakterli davet koduyla üye arkadaşlarını bağla. Herkes kendi
-                            cihazından kendi kartıyla oynar.
-                        </p>
                         <label htmlFor="tombala-team-name" className="mb-2 block text-label-md text-[var(--text-secondary)]">
                             Ekip adı
                         </label>
@@ -406,22 +488,33 @@ export default function TombalaOnlineGame() {
                             className="mb-3 focus:border-santa-red/40"
                             disabled={busy !== null}
                         />
-                        <Button onClick={createTeam} disabled={busy !== null} size="lg" className="w-full">
+                        <Button
+                            onClick={createTeam}
+                            disabled={busy !== null}
+                            size="lg"
+                            className="ys-festive-cta w-full bg-gradient-to-r from-[#C91E2B] via-[#B61722] to-[#96111D] shadow-[0_14px_30px_-14px_rgba(182,23,34,0.85)] ring-1 ring-[#FFE08A]/35"
+                        >
                             <Plus className="h-5 w-5" aria-hidden="true" />
                             {busy === "create" ? "Ekip kuruluyor..." : "Ekip Kur"}
                         </Button>
                     </section>
 
-                    <section className="ys-card p-5 sm:p-6">
-                        <div className="mb-1 flex items-center gap-2">
-                            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-santa-red/10 text-santa-red">
+                    <section className={cn(styles.panel, "p-5 sm:p-6")}>
+                        <span className={styles.panelAccent} aria-hidden="true" />
+                        <div className="mb-4 flex items-start gap-3">
+                            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#F2C14E] to-[#B97A00] text-[#3B2600] shadow-[0_8px_18px_-10px_rgba(185,122,0,0.75)] ring-2 ring-white/50">
                                 <Ticket className="h-5 w-5" aria-hidden="true" />
                             </span>
-                            <h2 className="font-heading text-headline-md text-[var(--text-primary)]">Ekibe Katıl</h2>
+                            <div className="min-w-0">
+                                <h2 className="font-heading text-headline-md leading-tight text-[var(--text-primary)]">
+                                    Ekibe Katıl
+                                </h2>
+                                <p className="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">
+                                    Bir üyenin kurduğu ekibe katılmak için {ROOM_CODE_LENGTH} karakterli davet kodunu
+                                    gir.
+                                </p>
+                            </div>
                         </div>
-                        <p className="mb-4 text-sm leading-relaxed text-[var(--text-secondary)]">
-                            Bir üyenin kurduğu ekibe katılmak için {ROOM_CODE_LENGTH} karakterli davet kodunu gir.
-                        </p>
                         <label htmlFor="tombala-join-code" className="mb-2 block text-label-md text-[var(--text-secondary)]">
                             Davet kodu
                         </label>
@@ -453,8 +546,12 @@ export default function TombalaOnlineGame() {
                     </section>
                 </div>
 
-                <section className="ys-card p-5 sm:p-6">
-                    <h2 className="mb-3 font-heading text-headline-md text-[var(--text-primary)]">
+                <section className={cn(styles.panel, "p-5 sm:p-6")}>
+                    <span className={styles.panelAccent} aria-hidden="true" />
+                    <h2 className="mb-3 flex items-center gap-2 font-heading text-headline-md text-[var(--text-primary)]">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#E09600]/15 text-[#B97A00] dark:text-[#FFD166]">
+                            <TreePine className="h-4 w-4" aria-hidden="true" />
+                        </span>
                         Online ekip nasıl işler?
                     </h2>
                     <ul className="space-y-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -465,8 +562,10 @@ export default function TombalaOnlineGame() {
                             "Bir üye aynı anda yalnızca bir ekipte oynayabilir; başka ekibe geçerken eski ekipten ayrılmış sayılır. Ekipler en fazla 24 saat saklanır.",
                             "Sadece eğlence amaçlıdır: Para, bahis, ödül veya maddi kazanç yoktur. Oyun ücretsizdir ve yalnızca aile ve arkadaşlarla yılbaşı gibi özel günlerde eğlenmek içindir.",
                         ].map((item) => (
-                            <li key={item} className="flex items-start gap-2">
-                                <Check className="mt-0.5 h-4 w-4 shrink-0 text-santa-red" aria-hidden="true" />
+                            <li key={item} className="flex items-start gap-2.5">
+                                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-santa-red/10 text-santa-red">
+                                    <Check className="h-3 w-3" aria-hidden="true" />
+                                </span>
                                 <span>{item}</span>
                             </li>
                         ))}
@@ -480,33 +579,39 @@ export default function TombalaOnlineGame() {
     const isHost = myPlayer?.isHost === true;
     const called = room.called;
     const lastNumber = room.lastNumber;
+    const pool = room.status === "lobby" ? room.pool : null;
+    const pickedCount = pool?.filter((option) => option.takenBy !== null).length ?? 0;
+    const myPickedOption = pool?.find((option) => option.takenByMe) ?? null;
+    const myPickedTheme = myPickedOption ? cardThemeById(myPickedOption.theme) : null;
 
     return (
         <div className="space-y-5">
             <ErrorAlert message={error} />
 
             {/* Team header */}
-            <section className="ys-card p-4 sm:p-5">
+            <section className={cn(styles.panel, "p-4 sm:p-5")}>
+                <span className={styles.panelAccent} aria-hidden="true" />
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="min-w-0">
-                        <p className="text-label-sm font-semibold uppercase tracking-[0.16em] text-santa-red/80">
+                        <p className="inline-flex items-center gap-1.5 rounded-full bg-santa-red/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-santa-red ring-1 ring-santa-red/15">
+                            <Sparkles className="h-3 w-3" aria-hidden="true" />
                             Online Ekip ·{" "}
                             {room.status === "lobby" ? "Lobi" : room.status === "playing" ? "Oyun sürüyor" : "Oyun bitti"}
                         </p>
-                        <h2 className="truncate font-heading text-2xl font-extrabold text-[var(--text-primary)] sm:text-3xl">
+                        <h2 className="mt-2 truncate font-heading text-2xl font-extrabold text-[var(--text-primary)] sm:text-3xl">
                             {room.teamName}
                         </h2>
-                        <div className="mt-2 flex flex-wrap items-center gap-2">
-                            <span className="rounded-lg border border-[var(--border-light)] bg-[var(--surface-2)] px-2.5 py-1 font-heading text-base font-black tracking-[0.2em] text-[var(--text-primary)] tabular-nums">
+                        <div className="mt-3 flex flex-wrap items-center gap-2">
+                            <span className="inline-flex items-center rounded-xl border border-dashed border-[#E09600]/50 bg-[#E09600]/10 px-3 py-1.5 font-heading text-base font-black tracking-[0.22em] text-[var(--text-primary)] tabular-nums">
                                 {room.code}
                             </span>
                             <button
                                 type="button"
                                 onClick={copyCode}
-                                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-light)] px-3 py-1 text-[11px] font-semibold text-[var(--text-muted)] transition-colors hover:border-santa-red/40 hover:text-santa-red"
+                                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-medium)] bg-[var(--card-bg)] px-3 py-1 text-[11px] font-semibold text-[var(--text-secondary)] transition-colors hover:border-santa-red/40 hover:text-santa-red"
                             >
                                 {copied === "code" ? (
-                                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                                    <Check className="h-3.5 w-3.5 text-santa-red" aria-hidden="true" />
                                 ) : (
                                     <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                                 )}
@@ -516,10 +621,10 @@ export default function TombalaOnlineGame() {
                                 <button
                                     type="button"
                                     onClick={shareInvite}
-                                    className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-light)] px-3 py-1 text-[11px] font-semibold text-[var(--text-muted)] transition-colors hover:border-santa-red/40 hover:text-santa-red"
+                                    className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-medium)] bg-[var(--card-bg)] px-3 py-1 text-[11px] font-semibold text-[var(--text-secondary)] transition-colors hover:border-santa-red/40 hover:text-santa-red"
                                 >
                                     {copied === "invite" ? (
-                                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                                        <Check className="h-3.5 w-3.5 text-santa-red" aria-hidden="true" />
                                     ) : (
                                         <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
                                     )}
@@ -531,7 +636,7 @@ export default function TombalaOnlineGame() {
                                     href={whatsappInviteUrl(room.teamName, room.code)}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#25D366]/45 bg-[#25D366]/10 px-3 py-1 text-[11px] font-semibold text-[#128C4A] transition-colors hover:bg-[#25D366]/20 dark:text-[#4ade80]"
+                                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#25D366]/45 bg-[#25D366]/10 px-3 py-1 text-[11px] font-semibold text-[#128C4A] shadow-sm transition-colors hover:bg-[#25D366]/20 dark:text-[#4ade80]"
                                 >
                                     <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
                                     WhatsApp&apos;tan paylaş
@@ -543,31 +648,110 @@ export default function TombalaOnlineGame() {
                         type="button"
                         onClick={leaveTeam}
                         disabled={busy !== null}
-                        className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-1.5 self-start rounded-full border border-santa-red/30 px-4 py-2 text-xs font-bold text-santa-red transition-colors hover:bg-santa-red/10 disabled:pointer-events-none disabled:opacity-50 sm:self-center"
+                        className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-1.5 self-start rounded-full border border-santa-red/30 bg-[var(--card-bg)] px-4 py-2 text-xs font-bold text-santa-red transition-colors hover:bg-santa-red/10 disabled:pointer-events-none disabled:opacity-50 sm:self-center"
                     >
                         <LogOut className="h-4 w-4" aria-hidden="true" />
                         {busy === "leave" ? "Ayrılıyor..." : "Ekipten Ayrıl"}
                     </button>
                 </div>
                 {room.status === "lobby" && (
-                    <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-                        Arkadaşların {ROOM_CODE_LENGTH} karakterli kodu girip ekibe katılsın. Kurucu oyunu başlattığında
-                        her üyeye ayrı bir tombala kartı dağıtılır.
+                    <p className="mt-3 rounded-xl border border-[var(--border-light)] bg-[var(--surface-2)]/60 px-3 py-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                        Arkadaşların {ROOM_CODE_LENGTH} karakterli kodu girip ekibe katılsın. Herkes lobide renkli
+                        kartlardan kendi kartını seçer; kurucu oyunu başlattığında seçmeyenlere kalan kartlardan biri
+                        dağıtılır.
                     </p>
                 )}
             </section>
 
-            {room.status === "finished" && (
-                <section className="ys-winner-reveal animate-fade-in p-5 text-center sm:p-6" aria-live="assertive">
-                    <p className="mb-1 text-3xl" aria-hidden="true">
-                        🎉
+            {room.status === "lobby" && pool && pool.length > 0 && (
+                <section className={cn(styles.panel, "p-4 sm:p-5")}>
+                    <span className={styles.panelAccent} aria-hidden="true" />
+                    <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
+                        <div className="flex items-start gap-3">
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#D62839] to-[#8E101B] text-white shadow-[0_8px_18px_-10px_rgba(182,23,34,0.8)] ring-1 ring-[#FFE08A]/40">
+                                <Palette className="h-5 w-5" aria-hidden="true" />
+                            </span>
+                            <div>
+                                <h2 className="font-heading text-headline-md leading-tight text-[var(--text-primary)]">
+                                    Renkli Kartını Seç
+                                </h2>
+                                <p className="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">
+                                    Lobide renkli kartlardan birini seç; seçimini kurucu oyunu başlatana kadar
+                                    değiştirebilirsin.
+                                </p>
+                            </div>
+                        </div>
+                        <div className="flex shrink-0 flex-wrap items-center gap-2">
+                            {myPickedOption && myPickedTheme && (
+                                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-light)] bg-[var(--surface-2)]/70 px-2.5 py-1 text-[11px] font-semibold text-[var(--text-secondary)]">
+                                    <span
+                                        aria-hidden="true"
+                                        className="h-2.5 w-2.5 rounded-full ring-1 ring-white/70"
+                                        style={{
+                                            background: `linear-gradient(135deg, ${myPickedTheme.accent}, ${myPickedTheme.dark})`,
+                                        }}
+                                    />
+                                    Kartın: {myPickedTheme.name}
+                                </span>
+                            )}
+                            <span className="rounded-full bg-santa-red/10 px-3 py-1 text-label-sm font-bold tabular-nums text-santa-red ring-1 ring-santa-red/15">
+                                {pickedCount} / {room.players.length} seçti
+                            </span>
+                        </div>
+                    </div>
+
+                    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                        {pool.map((option) => {
+                            const theme = cardThemeById(option.theme);
+                            const takenByOther = option.takenBy !== null && !option.takenByMe;
+                            return (
+                                <TombalaCardOption
+                                    key={option.index}
+                                    card={option.card}
+                                    theme={theme}
+                                    selected={option.takenByMe}
+                                    disabled={busy !== null || option.takenBy !== null}
+                                    badge={
+                                        option.takenByMe
+                                            ? "Senin seçimin"
+                                            : takenByOther
+                                              ? `${option.takenBy} seçti`
+                                              : "Seç"
+                                    }
+                                    ariaLabel={
+                                        option.takenByMe
+                                            ? `${theme.name} renkli kart senin seçimin`
+                                            : takenByOther
+                                              ? `${theme.name} kartı ${option.takenBy} tarafından seçildi`
+                                              : `${theme.name} renkli kartı seç`
+                                    }
+                                    onSelect={() => pickCard(option.index)}
+                                />
+                            );
+                        })}
+                    </div>
+                    <p className="mt-3 flex items-start gap-1.5 text-[11px] leading-relaxed text-[var(--text-muted)]">
+                        <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#E09600]" aria-hidden="true" />
+                        Kartını seçmeyen üyelere kurucu oyunu başlattığında kalan renkli kartlardan biri otomatik
+                        dağıtılır.
                     </p>
-                    <p className="mb-1 text-label-sm font-bold uppercase tracking-[0.22em] text-white/75">Tombala!</p>
-                    <h2 className="font-heading text-3xl font-black tracking-tight sm:text-4xl">
+                </section>
+            )}
+
+            {room.status === "finished" && (
+                <section
+                    className={cn(styles.winnerBanner, "animate-fade-in p-5 text-center sm:p-6")}
+                    aria-live="assertive"
+                >
+                    <div className="relative mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-white/15 text-[#FFE08A] ring-1 ring-[#FFE08A]/50 shadow-[0_8px_20px_-10px_rgba(0,0,0,0.5)]">
+                        <Trophy className="h-6 w-6" aria-hidden="true" />
+                    </div>
+                    <p className="relative mb-1 text-label-sm font-bold uppercase tracking-[0.22em] text-[#FFE08A]">Tombala!</p>
+                    <h2 className="relative font-heading text-3xl font-black tracking-tight text-white sm:text-4xl">
                         {room.winners.length > 0 ? room.winners.join(", ") : "Tur tamamlandı"}
                     </h2>
-                    <p className="mt-1.5 text-sm text-white/85">Tüm kartı ilk tamamlayan kazanan!</p>
-                    <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                    <p className="relative mt-1.5 text-sm text-white/85">Tüm kartı ilk tamamlayan kazanan!</p>
+                    <div className="relative mt-4 flex flex-wrap items-center justify-center gap-2">
                         {isHost ? (
                             <button
                                 type="button"
@@ -579,20 +763,29 @@ export default function TombalaOnlineGame() {
                                     className={cn("h-4 w-4", busy === "start" && "animate-spin")}
                                     aria-hidden="true"
                                 />
-                                {busy === "start" ? "Hazırlanıyor..." : "Yeni Oyun"}
+                                {busy === "start" ? "Hazırlanıyor..." : "Yeni Tur"}
                             </button>
                         ) : (
-                            <p className="text-sm text-white/85">Kurucu yeni oyun başlatabilir.</p>
+                            <p className="text-sm text-white/85">Kurucu yeni turu başlatabilir.</p>
                         )}
                     </div>
+                    <p className="relative mt-2 text-xs text-white/70">
+                        Yeni turda lobide yeniden renkli kart seçimi yapılır.
+                    </p>
                 </section>
             )}
 
             {/* Team members */}
-            <section className="ys-card p-4 sm:p-5">
+            <section className={cn(styles.panel, "p-4 sm:p-5")}>
+                <span className={styles.panelAccent} aria-hidden="true" />
                 <div className="mb-3 flex items-center justify-between gap-3">
-                    <h2 className="font-heading text-headline-md text-[var(--text-primary)]">Ekip Üyeleri</h2>
-                    <span className="rounded-full bg-santa-red/10 px-3 py-1 text-label-sm font-bold tabular-nums text-santa-red">
+                    <h2 className="flex items-center gap-2 font-heading text-headline-md text-[var(--text-primary)]">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-santa-red/10 text-santa-red">
+                            <Users className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                        Ekip Üyeleri
+                    </h2>
+                    <span className="shrink-0 rounded-full bg-santa-red/10 px-3 py-1 text-label-sm font-bold tabular-nums text-santa-red ring-1 ring-santa-red/15">
                         {room.players.length} / {MAX_ROOM_PLAYERS} üye
                     </span>
                 </div>
@@ -601,17 +794,22 @@ export default function TombalaOnlineGame() {
                         <li
                             key={`${player.name}-${index}`}
                             className={cn(
-                                "flex items-center justify-between gap-2 rounded-xl border px-3 py-2",
+                                "flex items-center justify-between gap-2 rounded-xl border bg-[var(--card-bg)] px-3 py-2.5 transition-colors",
                                 player.isWinner
-                                    ? "border-[#E09600]/60 bg-[#E09600]/10"
+                                    ? "border-[#E09600]/60 bg-[#E09600]/10 shadow-[0_8px_20px_-16px_rgba(224,150,0,0.8)]"
                                     : player.isMe
                                       ? "border-santa-red/30 bg-santa-red/5"
                                       : "border-[var(--border-light)]"
                             )}
                         >
-                            <span className="flex min-w-0 items-center gap-2">
+                            <span className="flex min-w-0 items-center gap-2.5">
                                 <span
-                                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-santa-red/10 text-xs font-black text-santa-red"
+                                    className={cn(
+                                        "flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-heading text-sm font-black shadow-sm ring-2 ring-[#FFE08A]/50",
+                                        player.isWinner
+                                            ? "bg-gradient-to-br from-[#F2C14E] to-[#B97A00] text-[#3B2600]"
+                                            : "bg-gradient-to-br from-[#D62839] to-[#7B0E1C] text-white"
+                                    )}
                                     aria-hidden="true"
                                 >
                                     {player.name.trim().slice(0, 1).toLocaleUpperCase("tr-TR") || "?"}
@@ -620,7 +818,10 @@ export default function TombalaOnlineGame() {
                                     <span className="block truncate text-sm font-bold text-[var(--text-primary)]">
                                         {player.name}
                                     </span>
-                                    <span className="block text-[10px] font-semibold text-[var(--text-muted)]">
+                                    <span className="flex items-center gap-1 text-[10px] font-semibold text-[var(--text-muted)]">
+                                        {player.isHost && (
+                                            <Crown className="h-3 w-3 text-[#E09600]" aria-hidden="true" />
+                                        )}
                                         {[player.isMe ? "Sen" : null, player.isHost ? "Kurucu" : null]
                                             .filter(Boolean)
                                             .join(" · ") || "Üye"}
@@ -631,7 +832,7 @@ export default function TombalaOnlineGame() {
                                 className={cn(
                                     "shrink-0 rounded-full px-2.5 py-1 text-[10px] font-black uppercase tracking-wide",
                                     player.cinkoCount >= 3 && room.status !== "lobby"
-                                        ? "bg-santa-red text-white"
+                                        ? "bg-gradient-to-r from-[#C91E2B] to-[#8E101B] text-white ring-1 ring-[#FFE08A]/35"
                                         : room.status !== "lobby" && player.cinkoCount > 0
                                           ? "bg-[#E09600]/15 text-[#8a5d00] dark:text-[#FFD166]"
                                           : "bg-[var(--surface-2)] text-[var(--text-muted)]"
@@ -651,20 +852,30 @@ export default function TombalaOnlineGame() {
                                     onClick={startRound}
                                     disabled={busy !== null || room.players.length < MIN_ROOM_PLAYERS}
                                     size="lg"
-                                    className="w-full"
+                                    className="ys-festive-cta w-full bg-gradient-to-r from-[#C91E2B] via-[#B61722] to-[#96111D] shadow-[0_14px_30px_-14px_rgba(182,23,34,0.85)] ring-1 ring-[#FFE08A]/35"
                                 >
                                     <Play className="h-5 w-5" aria-hidden="true" />
                                     {busy === "start" ? "Başlatılıyor..." : "Oyunu Başlat"}
                                 </Button>
+                                {room.players.length >= MIN_ROOM_PLAYERS && pool && pool.length > 0 && (
+                                    <p className="flex items-center justify-center gap-1.5 text-center text-[11px] leading-relaxed text-[var(--text-muted)]">
+                                        <Palette className="h-3.5 w-3.5 shrink-0 text-[#E09600]" aria-hidden="true" />
+                                        {pickedCount >= room.players.length
+                                            ? "Tüm üyeler kartını seçti; oyunu başlatabilirsin."
+                                            : `${room.players.length - pickedCount} üye henüz kartını seçmedi; başlatırsan kalan kartlar otomatik dağıtılır.`}
+                                    </p>
+                                )}
                                 {room.players.length < MIN_ROOM_PLAYERS && (
-                                    <p className="text-center text-label-sm text-santa-red/80">
+                                    <p className="flex items-center justify-center gap-1.5 text-center text-label-sm text-santa-red/85">
+                                        <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                                         Başlamak için en az {MIN_ROOM_PLAYERS} üye gerekli. Davet kodunu arkadaşlarınla
                                         paylaş.
                                     </p>
                                 )}
                             </div>
                         ) : (
-                            <p className="mt-4 rounded-xl bg-[var(--surface-2)] px-3 py-2.5 text-center text-sm text-[var(--text-secondary)]">
+                            <p className="mt-4 flex items-center justify-center gap-2 rounded-xl border border-dashed border-[var(--border-medium)] bg-[var(--surface-2)]/60 px-3 py-3 text-center text-sm text-[var(--text-secondary)]">
+                                <Sparkles className="h-4 w-4 text-[#E09600]" aria-hidden="true" />
                                 Kurucunun oyunu başlatması bekleniyor...
                             </p>
                         )}
@@ -675,52 +886,41 @@ export default function TombalaOnlineGame() {
             {room.status !== "lobby" && (
                 <>
                     {/* Caller */}
-                    <section className="ys-card overflow-hidden shadow-xl shadow-santa-red/5">
-                        <div
-                            className="relative overflow-hidden px-4 pb-5 pt-5 sm:px-6"
-                            style={{
-                                background:
-                                    "radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--santa-red) 14%, transparent) 0%, transparent 55%), linear-gradient(180deg, var(--surface-2) 0%, var(--card-bg) 100%)",
-                            }}
-                        >
-                            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                                <div className="flex items-center gap-4">
+                    <section className={cn(styles.stage, "overflow-hidden")}>
+                        <span className={styles.panelAccent} aria-hidden="true" />
+                        <div className="relative overflow-hidden px-4 pb-5 pt-6 sm:px-6">
+                            <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#E09600]/10 blur-3xl" />
+                            <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -left-16 h-56 w-56 rounded-full bg-santa-red/10 blur-3xl" />
+                            <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+                                <div className="flex items-center gap-4 sm:gap-5">
                                     <div
-                                        className="relative flex h-24 w-24 shrink-0 items-center justify-center rounded-3xl bg-gradient-to-br from-[#D62839] via-santa-red to-[#8E101B] text-white shadow-[0_14px_30px_-12px_rgba(182,23,34,0.75)] sm:h-28 sm:w-28"
+                                        className="relative flex h-28 w-28 shrink-0 items-center justify-center sm:h-32 sm:w-32"
                                         aria-live="polite"
                                         aria-atomic="true"
                                     >
-                                        <span
-                                            aria-hidden="true"
-                                            className="absolute left-2 top-1.5 text-[10px] text-[#FFE08A]"
-                                        >
-                                            ✦
-                                        </span>
-                                        <span
-                                            aria-hidden="true"
-                                            className="absolute bottom-2 right-2 text-[10px] text-[#FFE08A]"
-                                        >
-                                            ✦
-                                        </span>
-                                        <span
+                                        <span className={styles.ballHalo} aria-hidden="true" />
+                                        <div
+                                            key={lastNumber ?? "empty"}
                                             className={cn(
-                                                "font-heading text-5xl font-black tabular-nums tracking-tight sm:text-6xl",
-                                                lastNumber !== null && "animate-fade-in"
+                                                styles.ball,
+                                                styles.ballPop,
+                                                "h-24 w-24 font-heading text-5xl font-black tabular-nums tracking-tight sm:h-28 sm:w-28 sm:text-6xl"
                                             )}
                                         >
                                             {lastNumber ?? "—"}
-                                        </span>
+                                        </div>
                                     </div>
                                     <div className="min-w-0">
-                                        <p className="text-label-sm font-semibold uppercase tracking-[0.16em] text-santa-red/80">
+                                        <p className="inline-flex items-center gap-1.5 rounded-full bg-santa-red/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-santa-red ring-1 ring-santa-red/15">
+                                            <span className="h-1.5 w-1.5 rounded-full bg-santa-red" aria-hidden="true" />
                                             {room.status === "finished"
                                                 ? "Oyun bitti"
                                                 : lastNumber === null
                                                   ? "Tombala hazır"
                                                   : "Son çekilen sayı"}
                                         </p>
-                                        <p className="mt-1 font-heading text-2xl font-extrabold tabular-nums text-[var(--text-primary)]">
-                                            {called.length} / 90
+                                        <p className="mt-2 font-heading text-2xl font-extrabold tabular-nums text-[var(--text-primary)] sm:text-3xl">
+                                            {called.length} <span className="text-[var(--text-muted)]">/ 90</span>
                                         </p>
                                         <p className="text-sm text-[var(--text-secondary)]">
                                             {90 - called.length > 0
@@ -735,7 +935,7 @@ export default function TombalaOnlineGame() {
                                         onClick={drawNumber}
                                         disabled={room.status !== "playing" || busy !== null}
                                         size="lg"
-                                        className="w-full sm:min-w-[220px] sm:w-auto"
+                                        className="ys-festive-cta w-full bg-gradient-to-r from-[#C91E2B] via-[#B61722] to-[#96111D] shadow-[0_14px_30px_-14px_rgba(182,23,34,0.85)] ring-1 ring-[#FFE08A]/35 sm:min-w-[230px] sm:w-auto"
                                     >
                                         <Dices
                                             className={cn("h-5 w-5", busy === "draw" && "animate-spin")}
@@ -751,9 +951,12 @@ export default function TombalaOnlineGame() {
                                 </div>
                             </div>
 
-                            <div className="mt-4 h-2 overflow-hidden rounded-full bg-[var(--border-light)]">
+                            <div className="relative mt-5 h-2.5 overflow-hidden rounded-full border border-[var(--border-light)] bg-[var(--surface-2)]">
                                 <div
-                                    className="h-full rounded-full bg-gradient-to-r from-santa-red to-[#E09600] transition-[width] duration-300"
+                                    className={cn(
+                                        styles.progressSheen,
+                                        "h-full rounded-full bg-gradient-to-r from-santa-red via-[#E09600] to-[#F2C14E] transition-[width] duration-500"
+                                    )}
                                     style={{ width: `${(called.length / 90) * 100}%` }}
                                 />
                             </div>
@@ -765,8 +968,12 @@ export default function TombalaOnlineGame() {
                     {room.myCard && (
                         <section aria-label="Tombala kartın">
                             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                                <h2 className="font-heading text-headline-md text-[var(--text-primary)]">Kartın</h2>
-                                <p className="text-label-sm text-[var(--text-muted)]">
+                                <h2 className="flex items-center gap-2 font-heading text-headline-md text-[var(--text-primary)]">
+                                    <Sparkles className="h-4 w-4 text-[#E09600]" aria-hidden="true" />
+                                    Kartın
+                                </h2>
+                                <p className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-light)] bg-[var(--card-bg)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-muted)]">
+                                    <span className="h-1.5 w-1.5 rounded-full bg-[#E09600]" aria-hidden="true" />
                                     Çekilen sayılar otomatik işaretlenir
                                 </p>
                             </div>
@@ -777,6 +984,7 @@ export default function TombalaOnlineGame() {
                                     called={called}
                                     lastNumber={lastNumber}
                                     isWinner={myPlayer?.isWinner === true}
+                                    theme={cardThemeById(room.myTheme)}
                                 />
                             </div>
                         </section>

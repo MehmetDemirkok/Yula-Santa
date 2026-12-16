@@ -14,6 +14,7 @@
             "random number generator",
             "short straw",
             "wheel of fortune",
+            "team generator",
             "team generator"
         ],
         "faq": {
@@ -377,7 +378,22 @@
         "placeholderEmail": "email@example.com",
         "placeholderPhone": "+1",
         "send": "Send",
-        "contact": "Contact"
+        "contact": "Contact",
+        "placeholderMessage": "Write your message here...",
+        "optional": "Optional",
+        "close": "Close",
+        "sending": "Sending...",
+        "successTitle": "Your message has reached us!",
+        "successBody": "Your support request was sent successfully. We will reply to your email address as soon as possible.",
+        "sendAnother": "Send another message",
+        "sendError": "Your message could not be sent right now. Please try again shortly.",
+        "errNameRequired": "Please enter your full name.",
+        "errEmailRequired": "Please enter your email address.",
+        "errEmailInvalid": "Enter a valid email address.",
+        "errPhoneInvalid": "Enter a valid phone number or leave this field empty.",
+        "errMessageRequired": "Please write your message.",
+        "errMessageTooLong": "Your message can be at most 2000 characters.",
+        "errTooLong": "This field is too long."
     },
     "common": {
         "loading": "Loading...",
@@ -414,7 +430,8 @@
                 "online bingo",
                 "family game",
                 "new year game",
-                "90 numbers"
+                "90 numbers",
+                "çinko"
             ]
         },
         "plakaAvcisi": "Plate Hunter",
@@ -432,7 +449,8 @@
                 "turkey plate codes",
                 "license plate quiz",
                 "turkish provinces game",
-                "plate code game"
+                "plate code game",
+                "turkish province plate quiz"
             ]
         },
         "title": "Tools",
@@ -1204,8 +1222,7 @@
                 "birthday gifts",
                 "wedding gifts",
                 "valentines day gifts",
-                "gift generator",
-                "what to buy"
+                "gift generator"
             ]
         },
         "related": {

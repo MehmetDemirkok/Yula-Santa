@@ -36,10 +36,14 @@ const MAX_REQUESTS: Record<string, number> = {
     'tombala-room-join': 20,
     'tombala-room-start': 20,
     'tombala-room-draw': 60,
+    'tombala-room-pick': 60,
     'tombala-room-leave': 20,
     feedback: 6,
     // Site-wide cap on feedback e-mails, keyed by a constant rather than an IP.
     'feedback-mail': 20,
+    support: 5,
+    // Site-wide cap on support e-mails so Resend cannot be used as a spam relay.
+    'support-mail': 15,
 };
 
 function getKey(ip: string, route: string): string {

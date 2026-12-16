@@ -378,7 +378,22 @@
         "placeholderEmail": "email@example.com",
         "placeholderPhone": "+90",
         "send": "Gönder",
-        "contact": "İletişim"
+        "contact": "İletişim",
+        "placeholderMessage": "Mesajınızı buraya yazın...",
+        "optional": "İsteğe bağlı",
+        "close": "Kapat",
+        "sending": "Gönderiliyor...",
+        "successTitle": "Mesajınız bize ulaştı!",
+        "successBody": "Destek talebiniz başarıyla gönderildi. En kısa sürede e-posta adresinizden size dönüş yapacağız.",
+        "sendAnother": "Yeni mesaj gönder",
+        "sendError": "Mesajınız şu an gönderilemedi. Lütfen biraz sonra tekrar deneyin.",
+        "errNameRequired": "Lütfen adınızı ve soyadınızı yazın.",
+        "errEmailRequired": "Lütfen e-posta adresinizi yazın.",
+        "errEmailInvalid": "Geçerli bir e-posta adresi girin.",
+        "errPhoneInvalid": "Geçerli bir telefon numarası girin veya bu alanı boş bırakın.",
+        "errMessageRequired": "Lütfen mesajınızı yazın.",
+        "errMessageTooLong": "Mesajınız en fazla 2000 karakter olabilir.",
+        "errTooLong": "Bu alan çok uzun."
     },
     "common": {
         "loading": "Yükleniyor...",

@@ -14,7 +14,8 @@
             "random number generator",
             "short straw",
             "wheel of fortune",
-            "team generator"
+            "team generator",
+            "generador de equipos"
         ],
         "faq": {
             "title": "Frequently Asked Questions | YulaSanta",
@@ -99,7 +100,6 @@
         "heroSubtitle": "Elige ganadores justos de los comentarios en segundos — gratis, sin registro, sin contraseña.",
         "youtubeGiveaway": "Sorteo de YouTube",
         "namePickerDesc": "Elige ganadores justos de cualquier lista",
-        "description": "Elige ganadores justos de comentarios de YouTube en segundos. Herramientas gratis — sin registro, sin contraseña.",
         "stats": {
             "live": "Contador en vivo",
             "title": "<strong>{formatted}</strong> {count, plural, one {sorteo realizado} other {sorteos realizados}} hasta hoy",
@@ -378,7 +378,22 @@
         "placeholderEmail": "email@ejemplo.com",
         "placeholderPhone": "+34",
         "send": "Enviar",
-        "contact": "Contacto"
+        "contact": "Contacto",
+        "placeholderMessage": "Escribe tu mensaje aquí...",
+        "optional": "Opcional",
+        "close": "Cerrar",
+        "sending": "Enviando...",
+        "successTitle": "¡Tu mensaje nos ha llegado!",
+        "successBody": "Tu solicitud de soporte se envió correctamente. Te responderemos a tu correo electrónico lo antes posible.",
+        "sendAnother": "Enviar otro mensaje",
+        "sendError": "No se pudo enviar tu mensaje en este momento. Inténtalo de nuevo en unos instantes.",
+        "errNameRequired": "Introduce tu nombre y apellidos.",
+        "errEmailRequired": "Introduce tu dirección de correo electrónico.",
+        "errEmailInvalid": "Introduce un correo electrónico válido.",
+        "errPhoneInvalid": "Introduce un teléfono válido o deja este campo vacío.",
+        "errMessageRequired": "Escribe tu mensaje.",
+        "errMessageTooLong": "Tu mensaje puede tener como máximo 2000 caracteres.",
+        "errTooLong": "Este campo es demasiado largo."
     },
     "common": {
         "loading": "Cargando...",
@@ -415,7 +430,8 @@
                 "bingo online",
                 "juego familiar",
                 "juego de año nuevo",
-                "90 números"
+                "90 números",
+                "çinko"
             ]
         },
         "plakaAvcisi": "Cazador de Placas",
@@ -432,7 +448,9 @@
                 "cazador de placas",
                 "matrículas turquía",
                 "quiz matrículas",
-                "provincias turcas"
+                "provincias turcas",
+                "placas 81 provincias",
+                "juego códigos placas provincias"
             ]
         },
         "title": "Herramientas",
@@ -1204,8 +1222,7 @@
                 "regalos de cumpleaños",
                 "regalos de boda",
                 "regalos de san valentin",
-                "generador de regalos",
-                "qué comprar"
+                "generador de regalos"
             ]
         },
         "related": {

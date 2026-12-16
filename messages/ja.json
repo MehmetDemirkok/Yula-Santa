@@ -14,7 +14,8 @@
             "random number generator",
             "short straw",
             "wheel of fortune",
-            "team generator"
+            "team generator",
+            "チームジェネレーター"
         ],
         "faq": {
             "title": "Frequently Asked Questions | YulaSanta",
@@ -377,7 +378,22 @@
         "placeholderEmail": "email@example.com",
         "placeholderPhone": "+81",
         "send": "送信",
-        "contact": "連絡先"
+        "contact": "連絡先",
+        "placeholderMessage": "メッセージをここに入力してください...",
+        "optional": "任意",
+        "close": "閉じる",
+        "sending": "送信中...",
+        "successTitle": "メッセージを受け付けました！",
+        "successBody": "サポートリクエストを送信しました。できるだけ早くメールアドレス宛にご返信します。",
+        "sendAnother": "別のメッセージを送る",
+        "sendError": "現在メッセージを送信できません。しばらくしてからもう一度お試しください。",
+        "errNameRequired": "お名前（フルネーム）を入力してください。",
+        "errEmailRequired": "メールアドレスを入力してください。",
+        "errEmailInvalid": "有効なメールアドレスを入力してください。",
+        "errPhoneInvalid": "有効な電話番号を入力するか、空欄のままにしてください。",
+        "errMessageRequired": "メッセージを入力してください。",
+        "errMessageTooLong": "メッセージは2000文字以内で入力してください。",
+        "errTooLong": "この項目は長すぎます。"
     },
     "common": {
         "loading": "読み込み中...",
@@ -414,7 +430,8 @@
                 "ビンゴ オンライン",
                 "家族ゲーム",
                 "年末年始 ゲーム",
-                "90数字"
+                "90数字",
+                "çinko"
             ]
         },
         "plakaAvcisi": "プレートハンター",
@@ -431,7 +448,9 @@
                 "プレートハンター",
                 "トルコ ナンバープレート",
                 "プレートクイズ",
-                "トルコ 県"
+                "トルコ 県",
+                "81県ナンバープレート",
+                "県ナンバープレートクイズ"
             ]
         },
         "title": "ツール",
@@ -1181,8 +1200,7 @@
                 "誕生日プレゼント",
                 "結婚祝い",
                 "バレンタインデーのギフト",
-                "ギフトジェネレーター",
-                "何を買うか"
+                "ギフトジェネレーター"
             ]
         },
         "wheelOfFortuneMeta": {

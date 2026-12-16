@@ -4,11 +4,16 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
     Check,
     Dices,
+    Gift,
     Minus,
+    Palette,
     RotateCcw,
     Share2,
     Shuffle,
+    Sparkles,
     Timer,
+    TreePine,
+    Trophy,
     UserPlus,
     Users,
 } from "lucide-react";
@@ -19,7 +24,9 @@ import { celebrate } from "@/lib/celebrate";
 import { trackDraw, trackShare } from "@/lib/analytics/client";
 import { SITE_SHARE_SUFFIX } from "@/lib/constants";
 import { cn } from "@/lib/utils";
-import { CalledNumberBoard, TombalaCardView } from "./TombalaParts";
+import { CalledNumberBoard, TombalaCardOption, TombalaCardView } from "./TombalaParts";
+import styles from "./tombala.module.css";
+import { TOMBALA_CARD_THEMES, cardThemeById, type TombalaCardTheme, type TombalaCardThemeId } from "@/lib/tombala/themes";
 import {
     CARD_ROWS,
     MAX_PLAYERS,
@@ -32,8 +39,9 @@ import {
     type TombalaCard,
 } from "@/lib/tombala/logic";
 
-type Phase = "setup" | "playing" | "finished";
-type Player = { id: string; name: string; card: TombalaCard };
+type Phase = "setup" | "choose" | "playing" | "finished";
+type Player = { id: string; name: string; card: TombalaCard; themeId: TombalaCardThemeId };
+type CardOption = { id: string; card: TombalaCard; theme: TombalaCardTheme };
 type FeedItem = { id: number; kind: "cinko" | "tombala"; name: string; line: number };
 
 const DEFAULT_PLAYER_COUNT = 4;
@@ -48,7 +56,7 @@ function nextDefaultName(list: string[]): string {
 }
 
 const HOW_STEPS = [
-    "Kartları dağıtın: her oyuncuya 3 satır × 9 sütunluk, 15 sayılı bir kart verilir.",
+    "Kart seçimi: her oyuncu sırayla renkli kartlar arasından kendi kartını seçer. Her kartta 3 satır × 9 sütun ve 15 sayı bulunur.",
     "\"Sayı Çek\" düğmesine basın ya da boşluk tuşunu kullanın. 1–90 arası sayılar torbadan rastgele çekilir.",
     "Kartlarda çekilen sayılar otomatik işaretlenir. Bir satırdaki 5 sayıyı tamamlayan oyuncu \"Çinko!\" yapar.",
     "Üç satırın tamamını (15 sayı) ilk tamamlayan \"Tombala\" yapar ve oyunu kazanır.",
@@ -64,16 +72,37 @@ export default function TombalaLocalGame() {
     const [feed, setFeed] = useState<FeedItem[]>([]);
     const [winners, setWinners] = useState<{ id: string; name: string }[]>([]);
     const [copied, setCopied] = useState(false);
+    const [draftNames, setDraftNames] = useState<string[]>([]);
+    const [cardOptions, setCardOptions] = useState<CardOption[]>([]);
+    const [picks, setPicks] = useState<string[]>([]);
     const feedIdRef = useRef(0);
     const drawRef = useRef<() => void>(() => {});
 
-    const dealFor = useCallback((nameList: string[]) => {
-        const cards = generateCards(nameList.length);
-        const dealt: Player[] = nameList.map((name, index) => ({
-            id: `player-${index}`,
-            name: name.trim() || `Oyuncu ${index + 1}`,
-            card: cards[index],
+    const startSelection = useCallback((nameList: string[]) => {
+        const normalized = nameList.map((name, index) => name.trim() || `Oyuncu ${index + 1}`);
+        const optionCount = Math.min(TOMBALA_CARD_THEMES.length, Math.max(6, normalized.length + 2));
+        const cards = generateCards(optionCount);
+        const options: CardOption[] = cards.map((card, index) => ({
+            id: `option-${index}`,
+            card,
+            theme: TOMBALA_CARD_THEMES[index % TOMBALA_CARD_THEMES.length],
         }));
+        setDraftNames(normalized);
+        setCardOptions(options);
+        setPicks([]);
+        setAutoDraw(false);
+        setCopied(false);
+        setPhase("choose");
+    }, []);
+
+    const finishSelection = (optionIds: string[]) => {
+        if (optionIds.length !== draftNames.length) return;
+        const chosen = optionIds.map((id) => cardOptions.find((option) => option.id === id));
+        if (chosen.some((option) => !option)) return;
+        const dealt: Player[] = draftNames.map((name, index) => {
+            const option = chosen[index]!;
+            return { id: `player-${index}`, name, card: option.card, themeId: option.theme.id };
+        });
         setPlayers(dealt);
         setPool(createNumberPool());
         setCalled([]);
@@ -82,13 +111,32 @@ export default function TombalaLocalGame() {
         setAutoDraw(false);
         setCopied(false);
         setPhase("playing");
-    }, []);
+    };
 
-    const startFromSetup = () => dealFor(names);
-    const newRound = () => dealFor(players.map((player) => player.name));
+    const startFromSetup = () => startSelection(names);
+    const newRound = () =>
+        startSelection(players.length > 0 ? players.map((player) => player.name) : draftNames);
     const backToSetup = () => {
+        if (draftNames.length > 0) setNames(draftNames);
         setAutoDraw(false);
         setPhase("setup");
+    };
+
+    const chooseCard = (optionId: string) => {
+        if (picks.includes(optionId) || picks.length >= draftNames.length) return;
+        const nextPicks = [...picks, optionId];
+        if (nextPicks.length >= draftNames.length) {
+            finishSelection(nextPicks);
+        } else {
+            setPicks(nextPicks);
+        }
+    };
+
+    const randomDeal = () => {
+        const available = cardOptions.filter((option) => !picks.includes(option.id));
+        const needed = draftNames.length - picks.length;
+        if (available.length < needed) return;
+        finishSelection([...picks, ...available.slice(0, needed).map((option) => option.id)]);
     };
 
     const drawNext = useCallback(() => {
@@ -194,21 +242,146 @@ export default function TombalaLocalGame() {
         }
     };
 
+    const availableOptions = cardOptions.filter((option) => !picks.includes(option.id));
+    const currentPlayerName = draftNames[picks.length] ?? "";
+
+    if (phase === "choose") {
+        return (
+            <div className="mx-auto max-w-4xl space-y-5">
+                <section className={cn(styles.panel, "p-5 sm:p-7")}>
+                    <span className={styles.panelAccent} aria-hidden="true" />
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                        <div className="flex items-start gap-3">
+                            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#D62839] to-[#8E101B] text-white shadow-[0_8px_18px_-10px_rgba(182,23,34,0.8)] ring-1 ring-[#FFE08A]/40">
+                                <Palette className="h-5 w-5" aria-hidden="true" />
+                            </span>
+                            <div>
+                                <h2 className="font-heading text-headline-md text-[var(--text-primary)]">
+                                    Renkli Kartını Seç
+                                </h2>
+                                <p className="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">
+                                    Her oyuncu sırayla renkli kartlardan kendi kartını seçer. Rengini ve sayılarını
+                                    beğendiğin kartı seçebilirsin.
+                                </p>
+                            </div>
+                        </div>
+                        <span className="shrink-0 rounded-full bg-santa-red/10 px-3 py-1 text-label-sm font-bold tabular-nums text-santa-red ring-1 ring-santa-red/15">
+                            {picks.length} / {draftNames.length} seçildi
+                        </span>
+                    </div>
+
+                    <div className="mt-4 flex flex-wrap items-center gap-2">
+                        {draftNames.map((name, index) => {
+                            const pickedOption = picks[index]
+                                ? cardOptions.find((option) => option.id === picks[index])
+                                : null;
+                            const done = Boolean(pickedOption);
+                            const current = index === picks.length && !done;
+                            return (
+                                <span
+                                    key={`${name}-${index}`}
+                                    className={cn(
+                                        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold",
+                                        current
+                                            ? "border-santa-red/45 bg-santa-red/10 text-santa-red shadow-sm"
+                                            : done
+                                              ? "border-[var(--border-light)] bg-[var(--surface-2)]/70 text-[var(--text-secondary)]"
+                                              : "border-[var(--border-light)] text-[var(--text-muted)]"
+                                    )}
+                                >
+                                    {pickedOption ? (
+                                        <span
+                                            aria-hidden="true"
+                                            className="h-2.5 w-2.5 rounded-full ring-1 ring-white/70"
+                                            style={{
+                                                background: `linear-gradient(135deg, ${pickedOption.theme.accent}, ${pickedOption.theme.dark})`,
+                                            }}
+                                        />
+                                    ) : (
+                                        <span
+                                            className="flex h-4 w-4 items-center justify-center rounded-full bg-santa-red/10 text-[9px] font-black text-santa-red"
+                                            aria-hidden="true"
+                                        >
+                                            {index + 1}
+                                        </span>
+                                    )}
+                                    {name}
+                                    {done && <Check className="h-3 w-3 text-santa-red" aria-hidden="true" />}
+                                </span>
+                            );
+                        })}
+                    </div>
+
+                    <div className="mt-5 flex flex-wrap items-center gap-1.5 rounded-2xl border border-santa-red/20 bg-santa-red/5 px-4 py-3 text-sm font-bold text-[var(--text-primary)]">
+                        <Sparkles className="h-4 w-4 text-[#E09600]" aria-hidden="true" />
+                        Sıra: <span className="text-santa-red">{currentPlayerName}</span>
+                        <span className="font-medium text-[var(--text-secondary)]">— bir kart seç</span>
+                    </div>
+
+                    <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                        {availableOptions.map((option) => (
+                            <TombalaCardOption
+                                key={option.id}
+                                card={option.card}
+                                theme={option.theme}
+                                onSelect={() => chooseCard(option.id)}
+                                ariaLabel={`${currentPlayerName} için ${option.theme.name} renkli kartı seç`}
+                            />
+                        ))}
+                    </div>
+
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-dashed border-[var(--border-light)] pt-4">
+                        <button
+                            type="button"
+                            onClick={randomDeal}
+                            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-medium)] bg-[var(--card-bg)] px-3.5 py-2 text-label-sm font-semibold text-[var(--text-secondary)] transition-colors hover:border-santa-red/40 hover:text-santa-red"
+                        >
+                            <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
+                            Rastgele Dağıt
+                        </button>
+                        <button
+                            type="button"
+                            onClick={backToSetup}
+                            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-medium)] bg-[var(--card-bg)] px-3.5 py-2 text-label-sm font-semibold text-[var(--text-secondary)] transition-colors hover:border-santa-red/40 hover:text-santa-red"
+                        >
+                            <Users className="h-3.5 w-3.5" aria-hidden="true" />
+                            Oyuncuları Değiştir
+                        </button>
+                    </div>
+                </section>
+            </div>
+        );
+    }
+
     return phase === "setup" ? (
                     <div className="mx-auto max-w-3xl space-y-5">
-                        <section className="ys-card overflow-hidden shadow-xl shadow-santa-red/5">
-                            <div className="border-b border-[var(--border-light)] px-5 py-4 sm:px-7">
-                                <h2 className="font-heading text-headline-md text-[var(--text-primary)]">Oyuncular</h2>
-                                <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                                    Aynı ekranda {MIN_PLAYERS}–{MAX_PLAYERS} üye oynayabilir. Her oyuncuya rastgele bir kart dağıtılır. Bu mod ekipsizdir; oyun sadece üyelere açıktır.
-                                </p>
+                        <section className={cn(styles.panel, "shadow-xl shadow-santa-red/5")}>
+                            <span className={styles.panelAccent} aria-hidden="true" />
+                            <div className="flex items-start gap-3 border-b border-dashed border-[var(--border-light)] px-5 py-4 sm:px-7">
+                                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#D62839] to-[#8E101B] text-white shadow-[0_8px_18px_-10px_rgba(182,23,34,0.8)] ring-1 ring-[#FFE08A]/40">
+                                    <Users className="h-5 w-5" aria-hidden="true" />
+                                </span>
+                                <div className="min-w-0">
+                                    <h2 className="flex items-center gap-2 font-heading text-headline-md text-[var(--text-primary)]">
+                                        Oyuncular
+                                        <Sparkles className="h-4 w-4 text-[#E09600]" aria-hidden="true" />
+                                    </h2>
+                                    <p className="mt-1 text-sm text-[var(--text-secondary)]">
+                                        Aynı ekranda {MIN_PLAYERS}–{MAX_PLAYERS} üye oynayabilir. Her oyuncu sırayla
+                                        renkli kartlardan kendi kartını seçer. Bu mod ekipsizdir; oyun sadece üyelere
+                                        açıktır.
+                                    </p>
+                                </div>
                             </div>
                             <div className="space-y-4 p-5 sm:p-7">
                                 <div className="space-y-2.5">
                                     {names.map((name, index) => (
-                                        <div key={index} className="flex items-center gap-2 sm:gap-3">
+                                        <div
+                                            key={index}
+                                            className="flex items-center gap-2 rounded-2xl border border-transparent px-0.5 py-0.5 transition-colors hover:border-[var(--border-light)] hover:bg-[var(--surface-2)]/50 sm:gap-3"
+                                        >
                                             <span
-                                                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-santa-red/10 font-heading text-sm font-extrabold text-santa-red"
+                                                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#D62839] to-[#8E101B] font-heading text-sm font-extrabold text-white shadow-[0_6px_14px_-8px_rgba(142,16,27,0.85)] ring-2 ring-[#FFE08A]/55"
                                                 aria-hidden="true"
                                             >
                                                 {index + 1}
@@ -232,7 +405,7 @@ export default function TombalaLocalGame() {
                                                 type="button"
                                                 onClick={() => removePlayer(index)}
                                                 disabled={names.length <= MIN_PLAYERS}
-                                                className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[var(--border-light)] text-[var(--text-muted)] transition-colors hover:border-santa-red/40 hover:text-santa-red disabled:pointer-events-none disabled:opacity-35"
+                                                className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[var(--border-light)] bg-[var(--card-bg)] text-[var(--text-muted)] transition-colors hover:border-santa-red/40 hover:bg-santa-red/5 hover:text-santa-red disabled:pointer-events-none disabled:opacity-35"
                                                 aria-label={`${name.trim() || `Oyuncu ${index + 1}`} adlı oyuncuyu kaldır`}
                                             >
                                                 <Minus className="h-4 w-4" aria-hidden="true" />
@@ -246,30 +419,48 @@ export default function TombalaLocalGame() {
                                         type="button"
                                         onClick={addPlayer}
                                         disabled={names.length >= MAX_PLAYERS}
-                                        className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-light)] px-3.5 py-2 text-label-sm font-semibold text-[var(--text-secondary)] transition-colors hover:border-santa-red/40 hover:text-santa-red disabled:pointer-events-none disabled:opacity-40"
+                                        className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-dashed border-[var(--border-medium)] bg-[var(--card-bg)] px-3.5 py-2 text-label-sm font-semibold text-[var(--text-secondary)] transition-colors hover:border-santa-red/50 hover:bg-santa-red/5 hover:text-santa-red disabled:pointer-events-none disabled:opacity-40"
                                     >
                                         <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
                                         Oyuncu Ekle
                                     </button>
-                                    <p className="text-label-sm text-[var(--text-muted)]">{names.length} oyuncu</p>
+                                    <p className="inline-flex items-center gap-1.5 text-label-sm font-semibold text-[var(--text-muted)]">
+                                        <Users className="h-3.5 w-3.5 text-santa-red/70" aria-hidden="true" />
+                                        {names.length} oyuncu
+                                    </p>
                                 </div>
 
-                                <Button onClick={startFromSetup} size="lg" className="w-full">
+                                <Button
+                                    onClick={startFromSetup}
+                                    size="lg"
+                                    className="ys-festive-cta w-full bg-gradient-to-r from-[#C91E2B] via-[#B61722] to-[#96111D] shadow-[0_14px_30px_-14px_rgba(182,23,34,0.85)] ring-1 ring-[#FFE08A]/35"
+                                >
                                     <Shuffle className="h-5 w-5" aria-hidden="true" />
-                                    Kartları Dağıt ve Başla
+                                    Kart Seçimine Geç
                                 </Button>
                             </div>
                         </section>
 
                         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                            <section className="ys-card p-6">
-                                <h2 className="mb-4 font-heading text-headline-md text-[var(--text-primary)]">
+                            <section className={cn(styles.panel, "p-6")}>
+                                <span className={styles.panelAccent} aria-hidden="true" />
+                                <h2 className="mb-4 flex items-center gap-2 font-heading text-headline-md text-[var(--text-primary)]">
+                                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-santa-red/10 text-santa-red">
+                                        <Dices className="h-4 w-4" aria-hidden="true" />
+                                    </span>
                                     Nasıl oynanır?
                                 </h2>
                                 <ol className="space-y-3">
                                     {HOW_STEPS.map((step, i) => (
                                         <li key={i} className="flex gap-3 text-[var(--text-secondary)]">
-                                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-santa-red/10 text-sm font-bold text-santa-red">
+                                            <span
+                                                className={cn(
+                                                    "flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-heading text-xs font-black text-white shadow-sm",
+                                                    i === HOW_STEPS.length - 1
+                                                        ? "bg-gradient-to-br from-[#F2C14E] to-[#B97A00] text-[#3B2600] ring-1 ring-[#FFE08A]"
+                                                        : "bg-gradient-to-br from-[#D62839] to-[#8E101B] ring-1 ring-[#FFE08A]/35"
+                                                )}
+                                            >
                                                 {i + 1}
                                             </span>
                                             <span className="pt-0.5 text-body-md leading-relaxed">{step}</span>
@@ -278,8 +469,12 @@ export default function TombalaLocalGame() {
                                 </ol>
                             </section>
 
-                            <section className="ys-card p-6">
-                                <h2 className="mb-3 font-heading text-headline-md text-[var(--text-primary)]">
+                            <section className={cn(styles.panel, "p-6")}>
+                                <span className={styles.panelAccent} aria-hidden="true" />
+                                <h2 className="mb-3 flex items-center gap-2 font-heading text-headline-md text-[var(--text-primary)]">
+                                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#E09600]/15 text-[#B97A00] dark:text-[#FFD166]">
+                                        <TreePine className="h-4 w-4" aria-hidden="true" />
+                                    </span>
                                     Tombala Hakkında
                                 </h2>
                                 <p className="text-body-md leading-relaxed text-[var(--text-secondary)]">
@@ -293,10 +488,13 @@ export default function TombalaLocalGame() {
                                     (crypto.getRandomValues) oluşturulur. Her sayı yalnızca bir kez çekilir, isimler
                                     cihazınızdan çıkmaz.
                                 </p>
-                                <p className="mt-3 rounded-xl border border-[#E09600]/40 bg-[#E09600]/10 px-3 py-2.5 text-label-sm leading-relaxed text-[var(--text-secondary)]">
-                                    <strong>Yalnızca eğlence amaçlıdır:</strong> Para, bahis, ödül veya herhangi bir
-                                    maddi kazanç yoktur. Oyun ücretsizdir ve yalnızca aile ve arkadaşlarınızla yılbaşı
-                                    gibi özel günlerde eğlenmeniz için hazırlanmıştır.
+                                <p className="mt-3 flex items-start gap-2 rounded-xl border border-[#E09600]/40 bg-[#E09600]/10 px-3 py-2.5 text-label-sm leading-relaxed text-[var(--text-secondary)]">
+                                    <Gift className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#B97A00] dark:text-[#FFD166]" aria-hidden="true" />
+                                    <span>
+                                        <strong>Yalnızca eğlence amaçlıdır:</strong> Para, bahis, ödül veya herhangi bir
+                                        maddi kazanç yoktur. Oyun ücretsizdir ve yalnızca aile ve arkadaşlarınızla yılbaşı
+                                        gibi özel günlerde eğlenmeniz için hazırlanmıştır.
+                                    </span>
                                 </p>
                             </section>
                         </div>
@@ -305,22 +503,22 @@ export default function TombalaLocalGame() {
                     <div className="space-y-5">
                         {phase === "finished" && winners.length > 0 && (
                             <section
-                                className="ys-winner-reveal animate-fade-in p-5 text-center sm:p-6"
+                                className={cn(styles.winnerBanner, "animate-fade-in p-5 text-center sm:p-6")}
                                 aria-live="assertive"
                             >
-                                <p className="mb-1 text-3xl" aria-hidden="true">
-                                    🎉
-                                </p>
-                                <p className="mb-1 text-label-sm font-bold uppercase tracking-[0.22em] text-white/75">
+                                <div className="relative mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-white/15 text-[#FFE08A] ring-1 ring-[#FFE08A]/50 shadow-[0_8px_20px_-10px_rgba(0,0,0,0.5)]">
+                                    <Trophy className="h-6 w-6" aria-hidden="true" />
+                                </div>
+                                <p className="relative mb-1 text-label-sm font-bold uppercase tracking-[0.22em] text-[#FFE08A]">
                                     Tombala!
                                 </p>
-                                <h2 className="font-heading text-3xl font-black tracking-tight sm:text-4xl">
+                                <h2 className="relative font-heading text-3xl font-black tracking-tight text-white sm:text-4xl">
                                     {winners.map((winner) => winner.name).join(", ")}
                                 </h2>
-                                <p className="mt-1.5 text-sm text-white/85">
+                                <p className="relative mt-1.5 text-sm text-white/85">
                                     Tüm kartı ilk tamamlayan kazanan!
                                 </p>
-                                <div className="mt-4 flex flex-wrap justify-center gap-2">
+                                <div className="relative mt-4 flex flex-wrap justify-center gap-2">
                                     <button
                                         type="button"
                                         onClick={newRound}
@@ -332,7 +530,7 @@ export default function TombalaLocalGame() {
                                     <button
                                         type="button"
                                         onClick={shareResult}
-                                        className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-white/15 px-4 py-2 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/25"
+                                        className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/15 px-4 py-2 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/25"
                                     >
                                         {copied ? (
                                             <Check className="h-4 w-4" aria-hidden="true" />
@@ -346,46 +544,42 @@ export default function TombalaLocalGame() {
                         )}
 
                         {/* Caller */}
-                        <section className="ys-card overflow-hidden shadow-xl shadow-santa-red/5">
-                            <div
-                                className="relative overflow-hidden px-4 pb-5 pt-5 sm:px-6"
-                                style={{
-                                    background:
-                                        "radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--santa-red) 14%, transparent) 0%, transparent 55%), linear-gradient(180deg, var(--surface-2) 0%, var(--card-bg) 100%)",
-                                }}
-                            >
-                                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                                    <div className="flex items-center gap-4">
+                        <section className={cn(styles.stage, "overflow-hidden")}>
+                            <span className={styles.panelAccent} aria-hidden="true" />
+                            <div className="relative overflow-hidden px-4 pb-5 pt-6 sm:px-6">
+                                <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#E09600]/10 blur-3xl" />
+                                <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -left-16 h-56 w-56 rounded-full bg-santa-red/10 blur-3xl" />
+                                <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+                                    <div className="flex items-center gap-4 sm:gap-5">
                                         <div
-                                            className="relative flex h-24 w-24 shrink-0 items-center justify-center rounded-3xl bg-gradient-to-br from-[#D62839] via-santa-red to-[#8E101B] text-white shadow-[0_14px_30px_-12px_rgba(182,23,34,0.75)] sm:h-28 sm:w-28"
+                                            className="relative flex h-28 w-28 shrink-0 items-center justify-center sm:h-32 sm:w-32"
                                             aria-live="polite"
                                             aria-atomic="true"
                                         >
-                                            <span aria-hidden="true" className="absolute left-2 top-1.5 text-[10px] text-[#FFE08A]">
-                                                ✦
-                                            </span>
-                                            <span aria-hidden="true" className="absolute bottom-2 right-2 text-[10px] text-[#FFE08A]">
-                                                ✦
-                                            </span>
-                                            <span
+                                            <span className={styles.ballHalo} aria-hidden="true" />
+                                            <div
+                                                key={lastNumber ?? "empty"}
                                                 className={cn(
-                                                    "font-heading text-5xl font-black tabular-nums tracking-tight sm:text-6xl",
-                                                    lastNumber !== null && "animate-fade-in"
+                                                    styles.ball,
+                                                    styles.ballPop,
+                                                    "h-24 w-24 font-heading text-5xl font-black tabular-nums tracking-tight sm:h-28 sm:w-28 sm:text-6xl"
                                                 )}
                                             >
                                                 {lastNumber ?? "—"}
-                                            </span>
+                                            </div>
                                         </div>
                                         <div className="min-w-0">
-                                            <p className="text-label-sm font-semibold uppercase tracking-[0.16em] text-santa-red/80">
+                                            <p className="inline-flex items-center gap-1.5 rounded-full bg-santa-red/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-santa-red ring-1 ring-santa-red/15">
+                                                <span className="h-1.5 w-1.5 rounded-full bg-santa-red" aria-hidden="true" />
                                                 {phase === "finished"
                                                     ? "Oyun bitti"
                                                     : lastNumber === null
                                                       ? "Tombala hazır"
                                                       : "Son çekilen sayı"}
                                             </p>
-                                            <p className="mt-1 font-heading text-2xl font-extrabold tabular-nums text-[var(--text-primary)]">
-                                                {called.length} / {TOMBALA_TOTAL}
+                                            <p className="mt-2 font-heading text-2xl font-extrabold tabular-nums text-[var(--text-primary)] sm:text-3xl">
+                                                {called.length}{" "}
+                                                <span className="text-[var(--text-muted)]">/ {TOMBALA_TOTAL}</span>
                                             </p>
                                             <p className="text-sm text-[var(--text-secondary)]">
                                                 {remainingCount > 0
@@ -400,7 +594,7 @@ export default function TombalaLocalGame() {
                                             onClick={drawNext}
                                             disabled={phase !== "playing" || autoDraw}
                                             size="lg"
-                                            className="w-full sm:min-w-[220px] sm:w-auto"
+                                            className="ys-festive-cta w-full bg-gradient-to-r from-[#C91E2B] via-[#B61722] to-[#96111D] shadow-[0_14px_30px_-14px_rgba(182,23,34,0.85)] ring-1 ring-[#FFE08A]/35 sm:min-w-[230px] sm:w-auto"
                                         >
                                             <Dices
                                                 className={cn("h-5 w-5", autoDraw && "animate-spin")}
@@ -419,8 +613,8 @@ export default function TombalaLocalGame() {
                                                 className={cn(
                                                     "inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors disabled:pointer-events-none disabled:opacity-40",
                                                     autoDraw
-                                                        ? "border-santa-red/40 bg-santa-red/10 text-santa-red"
-                                                        : "border-[var(--border-light)] text-[var(--text-muted)] hover:border-santa-red/40 hover:text-santa-red"
+                                                        ? "border-[#E09600]/60 bg-[#E09600]/15 text-[#8a5d00] shadow-sm dark:text-[#FFD166]"
+                                                        : "border-[var(--border-medium)] bg-[var(--card-bg)] text-[var(--text-secondary)] hover:border-santa-red/40 hover:text-santa-red"
                                                 )}
                                             >
                                                 <Timer className="h-3.5 w-3.5" aria-hidden="true" />
@@ -429,7 +623,7 @@ export default function TombalaLocalGame() {
                                             <button
                                                 type="button"
                                                 onClick={newRound}
-                                                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-light)] px-3 py-1.5 text-[11px] font-semibold text-[var(--text-muted)] transition-colors hover:border-santa-red/40 hover:text-santa-red"
+                                                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-medium)] bg-[var(--card-bg)] px-3 py-1.5 text-[11px] font-semibold text-[var(--text-secondary)] transition-colors hover:border-santa-red/40 hover:text-santa-red"
                                             >
                                                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                                                 Yeni Kartlar
@@ -437,7 +631,7 @@ export default function TombalaLocalGame() {
                                             <button
                                                 type="button"
                                                 onClick={backToSetup}
-                                                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-light)] px-3 py-1.5 text-[11px] font-semibold text-[var(--text-muted)] transition-colors hover:border-santa-red/40 hover:text-santa-red"
+                                                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-medium)] bg-[var(--card-bg)] px-3 py-1.5 text-[11px] font-semibold text-[var(--text-secondary)] transition-colors hover:border-santa-red/40 hover:text-santa-red"
                                             >
                                                 <Users className="h-3.5 w-3.5" aria-hidden="true" />
                                                 Oyuncuları Değiştir
@@ -451,23 +645,26 @@ export default function TombalaLocalGame() {
                                     </div>
                                 </div>
 
-                                <div className="mt-4 h-2 overflow-hidden rounded-full bg-[var(--border-light)]">
+                                <div className="relative mt-5 h-2.5 overflow-hidden rounded-full border border-[var(--border-light)] bg-[var(--surface-2)]">
                                     <div
-                                        className="h-full rounded-full bg-gradient-to-r from-santa-red to-[#E09600] transition-[width] duration-300"
+                                        className={cn(
+                                            styles.progressSheen,
+                                            "h-full rounded-full bg-gradient-to-r from-santa-red via-[#E09600] to-[#F2C14E] transition-[width] duration-500"
+                                        )}
                                         style={{ width: `${(called.length / TOMBALA_TOTAL) * 100}%` }}
                                     />
                                 </div>
 
                                 {feed.length > 0 && (
-                                    <ul className="mt-3 flex flex-wrap gap-1.5" aria-live="polite">
+                                    <ul className="relative mt-3 flex flex-wrap gap-1.5" aria-live="polite">
                                         {feed.slice(0, 4).map((item) => (
                                             <li
                                                 key={item.id}
                                                 className={cn(
-                                                    "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold",
+                                                    "animate-fade-in inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold",
                                                     item.kind === "tombala"
-                                                        ? "bg-santa-red text-white"
-                                                        : "bg-[#E09600]/15 text-[#8a5d00] dark:text-[#FFD166]"
+                                                        ? "bg-gradient-to-r from-[#C91E2B] to-[#8E101B] text-white shadow-sm ring-1 ring-[#FFE08A]/35"
+                                                        : "border border-[#E09600]/35 bg-[#E09600]/15 text-[#8a5d00] dark:text-[#FFD166]"
                                                 )}
                                             >
                                                 {item.kind === "tombala" ? "🏆" : "✨"} {item.name}:{" "}
@@ -484,8 +681,12 @@ export default function TombalaLocalGame() {
                         {/* Player cards */}
                         <section aria-label="Tombala kartları">
                             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                                <h2 className="font-heading text-headline-md text-[var(--text-primary)]">Kartlar</h2>
-                                <p className="text-label-sm text-[var(--text-muted)]">
+                                <h2 className="flex items-center gap-2 font-heading text-headline-md text-[var(--text-primary)]">
+                                    <Sparkles className="h-4 w-4 text-[#E09600]" aria-hidden="true" />
+                                    Kartlar
+                                </h2>
+                                <p className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-light)] bg-[var(--card-bg)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-muted)]">
+                                    <span className="h-1.5 w-1.5 rounded-full bg-[#E09600]" aria-hidden="true" />
                                     Çekilen sayılar otomatik işaretlenir
                                 </p>
                             </div>
@@ -498,6 +699,7 @@ export default function TombalaLocalGame() {
                                         called={called}
                                         lastNumber={lastNumber}
                                         isWinner={phase === "finished" && winnerIds.has(player.id)}
+                                        theme={cardThemeById(player.themeId)}
                                     />
                                 ))}
                             </div>

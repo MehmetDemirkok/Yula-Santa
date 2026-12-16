@@ -14,7 +14,8 @@
             "random number generator",
             "short straw",
             "wheel of fortune",
-            "team generator"
+            "team generator",
+            "generatore di squadre"
         ],
         "faq": {
             "title": "Frequently Asked Questions | YulaSanta",
@@ -377,7 +378,22 @@
         "placeholderEmail": "email@esempio.com",
         "placeholderPhone": "+39",
         "send": "Invia",
-        "contact": "Contatto"
+        "contact": "Contatto",
+        "placeholderMessage": "Scrivi qui il tuo messaggio...",
+        "optional": "Facoltativo",
+        "close": "Chiudi",
+        "sending": "Invio...",
+        "successTitle": "Il tuo messaggio ci è arrivato!",
+        "successBody": "La tua richiesta di supporto è stata inviata correttamente. Ti risponderemo via e-mail il prima possibile.",
+        "sendAnother": "Invia un altro messaggio",
+        "sendError": "Non è stato possibile inviare il messaggio in questo momento. Riprova tra poco.",
+        "errNameRequired": "Inserisci nome e cognome.",
+        "errEmailRequired": "Inserisci il tuo indirizzo e-mail.",
+        "errEmailInvalid": "Inserisci un indirizzo e-mail valido.",
+        "errPhoneInvalid": "Inserisci un numero di telefono valido o lascia vuoto questo campo.",
+        "errMessageRequired": "Scrivi il tuo messaggio.",
+        "errMessageTooLong": "Il tuo messaggio può contenere al massimo 2000 caratteri.",
+        "errTooLong": "Questo campo è troppo lungo."
     },
     "common": {
         "loading": "Caricamento...",
@@ -414,7 +430,8 @@
                 "bingo online",
                 "gioco per famiglie",
                 "gioco di capodanno",
-                "90 numeri"
+                "90 numeri",
+                "çinko"
             ]
         },
         "plakaAvcisi": "Cacciatore di Targhe",
@@ -431,7 +448,9 @@
                 "cacciatore di targhe",
                 "targhe turchia",
                 "quiz targhe",
-                "province turche"
+                "province turche",
+                "targhe 81 province",
+                "gioco codici targhe province"
             ]
         },
         "title": "Strumenti",
@@ -1203,8 +1222,7 @@
                 "regali compleanno",
                 "regali matrimonio",
                 "regali san valentino",
-                "generatore regali",
-                "cosa comprare"
+                "generatore regali"
             ]
         },
         "related": {

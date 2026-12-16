@@ -14,7 +14,8 @@
             "random number generator",
             "short straw",
             "wheel of fortune",
-            "team generator"
+            "team generator",
+            "팀 생성기"
         ],
         "faq": {
             "title": "Frequently Asked Questions | YulaSanta",
@@ -377,7 +378,22 @@
         "placeholderEmail": "email@example.com",
         "placeholderPhone": "+82",
         "send": "전송하기",
-        "contact": "연락처"
+        "contact": "연락처",
+        "placeholderMessage": "메시지를 여기에 입력하세요...",
+        "optional": "선택 사항",
+        "close": "닫기",
+        "sending": "보내는 중...",
+        "successTitle": "메시지가 전달되었습니다!",
+        "successBody": "지원 요청이 성공적으로 전송되었습니다. 최대한 빠르게 이메일로 답변드리겠습니다.",
+        "sendAnother": "새 메시지 보내기",
+        "sendError": "지금은 메시지를 보낼 수 없습니다. 잠시 후 다시 시도해 주세요.",
+        "errNameRequired": "성함(풀네임)을 입력해 주세요.",
+        "errEmailRequired": "이메일 주소를 입력해 주세요.",
+        "errEmailInvalid": "올바른 이메일 주소를 입력해 주세요.",
+        "errPhoneInvalid": "올바른 전화번호를 입력하거나 이 항목을 비워 두세요.",
+        "errMessageRequired": "메시지 내용을 입력해 주세요.",
+        "errMessageTooLong": "메시지는 최대 2000자까지 입력할 수 있습니다.",
+        "errTooLong": "이 항목이 너무 깁니다."
     },
     "common": {
         "loading": "불러오는 중...",
@@ -414,7 +430,8 @@
                 "온라인 빙고",
                 "가족 게임",
                 "새해 게임",
-                "90숫자"
+                "90숫자",
+                "친코"
             ]
         },
         "plakaAvcisi": "번호판 헌터",
@@ -431,7 +448,9 @@
                 "번호판 헌터",
                 "튀르키예 번호판",
                 "번호판 퀴즈",
-                "튀르키예 주"
+                "튀르키예 주",
+                "81개 주 번호판",
+                "주 번호판 퀴즈"
             ]
         },
         "title": "도구",
@@ -1181,8 +1200,7 @@
                 "생일 선물",
                 "결혼 선물",
                 "발렌타인데이 선물",
-                "선물 생성기",
-                "무엇을 살까"
+                "선물 생성기"
             ]
         },
         "wheelOfFortuneMeta": {

@@ -12,16 +12,22 @@
 import fs from 'fs';
 import path from 'path';
 
-function flattenKeys(obj: Record<string, any>, prefix = ''): string[] {
+function flattenKeys(value: unknown, prefix = ''): string[] {
     const keys: string[] = [];
-    for (const [k, v] of Object.entries(obj)) {
-        const full = prefix ? `${prefix}.${k}` : k;
-        if (v !== null && typeof v === 'object' && !Array.isArray(v)) {
-            keys.push(...flattenKeys(v, full));
-        } else {
-            keys.push(full);
-        }
+    if (Array.isArray(value)) {
+        value.forEach((item, index) => {
+            keys.push(...flattenKeys(item, prefix ? `${prefix}.${index}` : `${index}`));
+        });
+        return keys;
     }
+    if (value !== null && typeof value === 'object') {
+        for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+            const full = prefix ? `${prefix}.${k}` : k;
+            keys.push(...flattenKeys(v, full));
+        }
+        return keys;
+    }
+    keys.push(prefix);
     return keys;
 }
 
@@ -41,6 +47,7 @@ const langs = fs
     .sort();
 
 let totalMissing = 0;
+let totalExtra = 0;
 
 console.log(`\n🔍 i18n Key Check — referans: ${refLang}.json (${refKeys.size} key)\n`);
 
@@ -60,15 +67,20 @@ for (const lang of langs) {
         for (const k of extra) {
             console.log(`        FAZLA: ${k}`);
         }
-        totalMissing += missing.length;
+        if (missing.length > 0) totalMissing += missing.length;
+        if (extra.length > 0) totalExtra += extra.length;
     }
 }
 
 console.log('');
 
-if (totalMissing > 0 && !reportOnly) {
-    console.error(`❌ Toplam ${totalMissing} eksik key bulundu. Çevirileri senkronize edin:\n   npx tsx scripts/generate-translations.ts <dil> --sync\n`);
+if ((totalMissing > 0 || totalExtra > 0) && !reportOnly) {
+    console.error(
+        `❌ Toplam ${totalMissing} eksik ve ${totalExtra} fazla anahtar bulundu. Çevirileri senkronize edin:\n   npx tsx scripts/generate-translations.ts <dil> --sync\n`,
+    );
     process.exit(1);
-} else if (totalMissing === 0) {
+} else if (totalMissing > 0 || totalExtra > 0) {
+    console.log('ℹ️ --fix modu: yalnızca rapor, çıkış kodu 0.\n');
+} else {
     console.log('✅ Tüm diller senkronize!\n');
 }

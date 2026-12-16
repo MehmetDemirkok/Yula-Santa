@@ -37,6 +37,7 @@ const ERROR_STATUS: Record<string, number> = {
     already_started: 409,
     full: 409,
     need_players: 400,
+    taken: 409,
 };
 
 export function tombalaRoomErrorResponse(error: unknown): NextResponse {

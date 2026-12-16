@@ -615,7 +615,7 @@ export const TOOL_GUIDES: Record<GuideKey, Record<(typeof GUIDE_LOCALES)[number]
                 {
                     heading: 'Kartlar ve sayılar nasıl hazırlanıyor?',
                     paragraphs: [
-                        'Her oyuncuya 3 satır ve 9 sütundan oluşan bir kart dağıtılır. Kartta 15 sayı bulunur: her satırda 5 sayı vardır, geri kalan hücreler boştur. Sütunlar 1–9, 10–19, 20–29 ... 80–90 aralıklarını kapsar; böylece 1–90 arası tüm sayılar dokuz sütuna eksiksiz dağılır. Kartlar ve çekilecek sayı sırası kriptografik rastgelelikle oluşturulur ve her sayı yalnızca bir kez çekilir.',
+                        'Her oyuncuya 3 satır ve 9 sütundan oluşan bir kart dağıtılır. Kartta 15 sayı bulunur: her satırda 5 sayı vardır, geri kalan hücreler boştur. Sütunlar 1–9, 10–19, 20–29 ... 80–90 aralıklarını kapsar; böylece 1–90 arası tüm sayılar dokuz sütuna eksiksiz dağılır. Tek cihaz modunda her oyuncu sırayla renkli kartlar arasından kendi kartını seçer; online ekipte her üye lobide renkli kartlardan birini seçer. Kartlar ve çekilecek sayı sırası kriptografik rastgelelikle oluşturulur ve her sayı yalnızca bir kez çekilir.',
                     ],
                 },
                 {
@@ -630,8 +630,8 @@ export const TOOL_GUIDES: Record<GuideKey, Record<(typeof GUIDE_LOCALES)[number]
                         'Tombala yalnızca üyelerimize açıktır; oyunu başlatmak için ücretsiz bir hesapla (Google ya da e-posta ve şifre) giriş yapmanız gerekir. Giriş yaptıktan sonra iki mod arasından seçim yapabilirsiniz:',
                     ],
                     bullets: [
-                        'Tek Cihaz (Ekipsiz): 1–8 üye aynı ekranda sırayla oynar; kartlar ve isimler tarayıcıda kalır, sunucuya gönderilmez.',
-                        'Online Ekip: Bir üye ekip kurar ve 6 karakterli davet kodu alır. En fazla 8 üye bu kodla ekibe katılır, herkes kendi cihazından kendi kartıyla oynar. Kurucu oyunu başlattığında herkese ayrı kart dağıtılır ve ekipteki herkes sayı çekebilir.',
+                        'Tek Cihaz (Ekipsiz): 1–8 üye aynı ekranda sırayla oynar; her oyuncu renkli kartlar arasından kendi kartını seçer. Kartlar ve isimler tarayıcıda kalır, sunucuya gönderilmez.',
+                        'Online Ekip: Bir üye ekip kurar ve 6 karakterli davet kodu alır. En fazla 8 üye bu kodla ekibe katılır, herkes kendi cihazından oynar. Her üye lobide renkli kartlardan birini seçer; kurucu oyunu başlattığında seçmeyenlere kalan kartlardan biri dağıtılır ve ekipteki herkes sayı çekebilir. Oyun bitince kurucu yeni turda lobiye dönüp yeni renkli kart havuzu açar.',
                         'Bir üye aynı anda yalnızca bir ekipte oynayabilir. Ekip adı, üye görünen adları, kartlar ve çekilen sayılar ekip arkadaşlarına gösterilmek üzere geçici olarak saklanır; ekipten ayrılınca üyelik kaldırılır, kullanılmayan ekipler en fazla 24 saat sonra silinir ve hesap silinince tüm ekip kayıtları kaldırılır.',
                     ],
                 },
@@ -656,7 +656,7 @@ export const TOOL_GUIDES: Record<GuideKey, Record<(typeof GUIDE_LOCALES)[number]
                 {
                     heading: 'How are the cards and numbers prepared?',
                     paragraphs: [
-                        'Each player receives a 3 × 9 card with 15 numbers: five numbers on each row and four empty cells. The columns cover 1–9, 10–19, 20–29 and so on up to 80–90, so every number from 1 to 90 belongs to exactly one column. Cards and the draw order are prepared with cryptographic randomness, and each number is drawn only once.',
+                        'Each player receives a 3 × 9 card with 15 numbers: five numbers on each row and four empty cells. The columns cover 1–9, 10–19, 20–29 and so on up to 80–90, so every number from 1 to 90 belongs to exactly one column. In single-device mode each player takes turns picking their card from the colorful choices; in an online team each member picks one of the colorful cards in the lobby. Cards and the draw order are prepared with cryptographic randomness, and each number is drawn only once.',
                     ],
                 },
                 {
@@ -671,8 +671,8 @@ export const TOOL_GUIDES: Record<GuideKey, Record<(typeof GUIDE_LOCALES)[number]
                         'Tombala is open to members only; to start playing you need to sign in with a free account (Google or email and password). After signing in you can choose between two modes:',
                     ],
                     bullets: [
-                        'Single device (no team): 1–8 members play in turn on one screen; cards and names stay in the browser and are never sent to the server.',
-                        'Online team: a member creates a team and gets a 6-character invite code. Up to 8 members join with that code and each plays on their own device with their own card. When the host starts the round, everyone gets a separate card and any member can draw numbers.',
+                        'Single device (no team): 1–8 members play in turn on one screen; each player picks their own card from the colorful choices. Cards and names stay in the browser and are never sent to the server.',
+                        'Online team: a member creates a team and gets a 6-character invite code. Up to 8 members join with that code and each plays on their own device. Each member picks one of the colorful cards in the lobby; when the host starts the round, anyone who has not picked gets one of the remaining cards and any member can draw numbers. When a round ends, the host returns to the lobby with a fresh colorful card pool for the next round.',
                         'A member can be in only one team at a time. The team name, members’ display names, cards and called numbers are stored temporarily to show to teammates; leaving removes your membership, inactive teams are deleted after at most 24 hours, and deleting your account removes all your team records.',
                     ],
                 },

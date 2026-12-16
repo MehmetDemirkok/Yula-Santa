@@ -14,7 +14,8 @@
             "random number generator",
             "short straw",
             "wheel of fortune",
-            "team generator"
+            "team generator",
+            "团队生成器"
         ],
         "faq": {
             "title": "Frequently Asked Questions | YulaSanta",
@@ -377,7 +378,22 @@
         "placeholderEmail": "email@example.com",
         "placeholderPhone": "+86",
         "send": "发送",
-        "contact": "联系方式"
+        "contact": "联系方式",
+        "placeholderMessage": "请在此输入您的留言...",
+        "optional": "选填",
+        "close": "关闭",
+        "sending": "发送中...",
+        "successTitle": "我们已收到您的消息！",
+        "successBody": "您的支持请求已成功发送。我们会尽快回复到您的邮箱。",
+        "sendAnother": "再发一条消息",
+        "sendError": "目前无法发送您的消息，请稍后再试。",
+        "errNameRequired": "请输入您的姓名。",
+        "errEmailRequired": "请输入您的邮箱地址。",
+        "errEmailInvalid": "请输入有效的邮箱地址。",
+        "errPhoneInvalid": "请输入有效的电话号码，或留空。",
+        "errMessageRequired": "请填写您的留言。",
+        "errMessageTooLong": "留言最多 2000 个字符。",
+        "errTooLong": "此字段过长。"
     },
     "common": {
         "loading": "加载中...",
@@ -414,7 +430,8 @@
                 "在线宾果",
                 "家庭游戏",
                 "新年游戏",
-                "90数字"
+                "90数字",
+                "çinko"
             ]
         },
         "plakaAvcisi": "车牌猎人",
@@ -431,7 +448,9 @@
                 "车牌猎人",
                 "土耳其车牌",
                 "车牌问答",
-                "土耳其省份"
+                "土耳其省份",
+                "81省车牌",
+                "省车牌代码游戏"
             ]
         },
         "title": "工具",
@@ -1181,8 +1200,7 @@
                 "生日礼物",
                 "结婚礼物",
                 "情人节礼物",
-                "礼物生成器",
-                "买什么"
+                "礼物生成器"
             ]
         },
         "wheelOfFortuneMeta": {
