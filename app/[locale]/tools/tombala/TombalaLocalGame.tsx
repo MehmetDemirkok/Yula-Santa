@@ -416,13 +416,17 @@ export default function TombalaLocalGame({ onPlayingChange }: { onPlayingChange?
                                         <Sparkles className="h-4 w-4 text-[#E09600]" aria-hidden="true" />
                                     </h2>
                                     <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                                        Aynı ekranda {MIN_PLAYERS}–{MAX_PLAYERS} üye oynayabilir. Her oyuncu sırayla
-                                        renkli kartlardan kendi kartını seçer. Bu mod ekipsizdir; oyun sadece üyelere
-                                        açıktır.
+                                        Aynı ekranda {MIN_PLAYERS}–{MAX_PLAYERS} kişi oynayabilir. Aşağıdaki alanlara
+                                        oyuncu isimlerini yazın; sonra herkes sırayla renkli kartlardan kendi kartını
+                                        seçer.
                                     </p>
                                 </div>
                             </div>
                             <div className="space-y-4 p-5 sm:p-7">
+                                <p className="flex items-center gap-2 rounded-xl border border-santa-red/20 bg-santa-red/5 px-3 py-2 text-sm font-semibold text-[var(--text-primary)]">
+                                    <Sparkles className="h-4 w-4 shrink-0 text-[#E09600]" aria-hidden="true" />
+                                    Oyuncu isimlerini doldur, ardından kart seçimine geç.
+                                </p>
                                 <div className="space-y-2.5">
                                     {names.map((name, index) => (
                                         <div
