@@ -148,10 +148,12 @@ function ErrorAlert({ message }: { message: string | null }) {
 export default function TombalaOnlineGame({
     inviteCode = null,
     onInviteHandled,
+    onPlayingChange,
 }: {
     /** Invite code from a shared ?ekip=CODE link; joins the lobby once on mount. */
     inviteCode?: string | null;
     onInviteHandled?: () => void;
+    onPlayingChange?: (playing: boolean) => void;
 } = {}) {
     const [room, setRoom] = useState<RoomView | null>(null);
     const [teamName, setTeamName] = useState("");
@@ -166,6 +168,25 @@ export default function TombalaOnlineGame({
     const prevStatusRef = useRef<RoomView["status"] | null>(null);
     const drawRef = useRef<() => void>(() => {});
     const inviteAttemptedRef = useRef(false);
+    const playRef = useRef<HTMLDivElement | null>(null);
+    const lastSeenStatusRef = useRef<RoomView["status"] | null>(null);
+
+    const inRound = room?.status === "playing" || room?.status === "finished";
+
+    useEffect(() => {
+        onPlayingChange?.(inRound);
+    }, [inRound, onPlayingChange]);
+
+    useEffect(() => () => onPlayingChange?.(false), [onPlayingChange]);
+
+    // Bring the board and card into view when a round starts or the lobby closes.
+    useEffect(() => {
+        const status = room?.status ?? null;
+        if (status === "playing" && lastSeenStatusRef.current !== "playing") {
+            playRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        lastSeenStatusRef.current = status;
+    }, [room?.status]);
 
     const setActiveRoom = useCallback((next: RoomView | null) => {
         const current = roomRef.current;
@@ -775,6 +796,120 @@ export default function TombalaOnlineGame({
                 </section>
             )}
 
+            {room.status !== "lobby" && (
+                <div
+                    ref={playRef}
+                    className="grid scroll-mt-24 gap-4 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start"
+                >
+                    <div className="space-y-4 lg:sticky lg:top-20">
+                    {/* Caller */}
+                    <section className={cn(styles.stage, "overflow-hidden")}>
+                        <span className={styles.panelAccent} aria-hidden="true" />
+                        <div className="relative overflow-hidden px-4 pb-5 pt-6 sm:px-6 lg:pb-4 lg:pt-4">
+                            <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#E09600]/10 blur-3xl" />
+                            <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -left-16 h-56 w-56 rounded-full bg-santa-red/10 blur-3xl" />
+                            <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between lg:gap-3">
+                                <div className="flex items-center gap-4 sm:gap-5 lg:gap-3">
+                                    <div
+                                        className="relative flex h-28 w-28 shrink-0 items-center justify-center sm:h-32 sm:w-32 lg:h-20 lg:w-20"
+                                        aria-live="polite"
+                                        aria-atomic="true"
+                                    >
+                                        <span className={styles.ballHalo} aria-hidden="true" />
+                                        <div
+                                            key={lastNumber ?? "empty"}
+                                            className={cn(
+                                                styles.ball,
+                                                styles.ballPop,
+                                                "h-24 w-24 font-heading text-5xl font-black tabular-nums tracking-tight sm:h-28 sm:w-28 sm:text-6xl lg:h-16 lg:w-16 lg:text-3xl"
+                                            )}
+                                        >
+                                            {lastNumber ?? "—"}
+                                        </div>
+                                    </div>
+                                    <div className="min-w-0">
+                                        <p className="inline-flex items-center gap-1.5 rounded-full bg-santa-red/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-santa-red ring-1 ring-santa-red/15">
+                                            <span className="h-1.5 w-1.5 rounded-full bg-santa-red" aria-hidden="true" />
+                                            {room.status === "finished"
+                                                ? "Oyun bitti"
+                                                : lastNumber === null
+                                                  ? "Tombala hazır"
+                                                  : "Son çekilen sayı"}
+                                        </p>
+                                        <p className="mt-2 font-heading text-2xl font-extrabold tabular-nums text-[var(--text-primary)] sm:text-3xl">
+                                            {called.length} <span className="text-[var(--text-muted)]">/ 90</span>
+                                        </p>
+                                        <p className="text-sm text-[var(--text-secondary)]">
+                                            {90 - called.length > 0
+                                                ? `Torbada ${90 - called.length} sayı kaldı`
+                                                : "Torba boşaldı"}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div className="flex flex-col gap-2 sm:items-end">
+                                    <Button
+                                        onClick={drawNumber}
+                                        disabled={room.status !== "playing" || busy !== null}
+                                        size="lg"
+                                        className="ys-festive-cta w-full bg-gradient-to-r from-[#C91E2B] via-[#B61722] to-[#96111D] shadow-[0_14px_30px_-14px_rgba(182,23,34,0.85)] ring-1 ring-[#FFE08A]/35 sm:min-w-[230px] sm:w-auto"
+                                    >
+                                        <Dices
+                                            className={cn("h-5 w-5", busy === "draw" && "animate-spin")}
+                                            aria-hidden="true"
+                                        />
+                                        {busy === "draw" ? "Çekiliyor..." : "Sayı Çek"}
+                                    </Button>
+                                    {room.status === "playing" && (
+                                        <p className="text-center text-[11px] text-[var(--text-muted)] sm:text-end">
+                                            Ekipteki herkes sayı çekebilir. Boşluk tuşu da çalışır.
+                                        </p>
+                                    )}
+                                </div>
+                            </div>
+
+                            <div className="relative mt-5 h-2.5 overflow-hidden rounded-full border border-[var(--border-light)] bg-[var(--surface-2)] lg:mt-3">
+                                <div
+                                    className={cn(
+                                        styles.progressSheen,
+                                        "h-full rounded-full bg-gradient-to-r from-santa-red via-[#E09600] to-[#F2C14E] transition-[width] duration-500"
+                                    )}
+                                    style={{ width: `${(called.length / 90) * 100}%` }}
+                                />
+                            </div>
+                        </div>
+                    </section>
+
+                    <CalledNumberBoard called={called} lastNumber={lastNumber} />
+                    </div>
+
+                    {room.myCard && (
+                        <section aria-label="Tombala kartın" className="min-w-0">
+                            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                                <h2 className="flex items-center gap-2 font-heading text-headline-md text-[var(--text-primary)]">
+                                    <Sparkles className="h-4 w-4 text-[#E09600]" aria-hidden="true" />
+                                    Kartın
+                                </h2>
+                                <p className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-light)] bg-[var(--card-bg)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-muted)]">
+                                    <span className="h-1.5 w-1.5 rounded-full bg-[#E09600]" aria-hidden="true" />
+                                    Çekilen sayılar otomatik işaretlenir
+                                </p>
+                            </div>
+                            <div className="mx-auto w-full max-w-xl lg:mx-0 lg:max-w-none">
+                                <TombalaCardView
+                                    playerName={myPlayer?.name ?? "Sen"}
+                                    card={room.myCard}
+                                    called={called}
+                                    lastNumber={lastNumber}
+                                    isWinner={myPlayer?.isWinner === true}
+                                    theme={cardThemeById(room.myTheme)}
+                                />
+                            </div>
+                        </section>
+                    )}
+                </div>
+            )}
+
             {/* Team members */}
             <section className={cn(styles.panel, "p-4 sm:p-5")}>
                 <span className={styles.panelAccent} aria-hidden="true" />
@@ -883,114 +1018,6 @@ export default function TombalaOnlineGame({
                 )}
             </section>
 
-            {room.status !== "lobby" && (
-                <>
-                    {/* Caller */}
-                    <section className={cn(styles.stage, "overflow-hidden")}>
-                        <span className={styles.panelAccent} aria-hidden="true" />
-                        <div className="relative overflow-hidden px-4 pb-5 pt-6 sm:px-6">
-                            <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#E09600]/10 blur-3xl" />
-                            <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -left-16 h-56 w-56 rounded-full bg-santa-red/10 blur-3xl" />
-                            <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-                                <div className="flex items-center gap-4 sm:gap-5">
-                                    <div
-                                        className="relative flex h-28 w-28 shrink-0 items-center justify-center sm:h-32 sm:w-32"
-                                        aria-live="polite"
-                                        aria-atomic="true"
-                                    >
-                                        <span className={styles.ballHalo} aria-hidden="true" />
-                                        <div
-                                            key={lastNumber ?? "empty"}
-                                            className={cn(
-                                                styles.ball,
-                                                styles.ballPop,
-                                                "h-24 w-24 font-heading text-5xl font-black tabular-nums tracking-tight sm:h-28 sm:w-28 sm:text-6xl"
-                                            )}
-                                        >
-                                            {lastNumber ?? "—"}
-                                        </div>
-                                    </div>
-                                    <div className="min-w-0">
-                                        <p className="inline-flex items-center gap-1.5 rounded-full bg-santa-red/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-santa-red ring-1 ring-santa-red/15">
-                                            <span className="h-1.5 w-1.5 rounded-full bg-santa-red" aria-hidden="true" />
-                                            {room.status === "finished"
-                                                ? "Oyun bitti"
-                                                : lastNumber === null
-                                                  ? "Tombala hazır"
-                                                  : "Son çekilen sayı"}
-                                        </p>
-                                        <p className="mt-2 font-heading text-2xl font-extrabold tabular-nums text-[var(--text-primary)] sm:text-3xl">
-                                            {called.length} <span className="text-[var(--text-muted)]">/ 90</span>
-                                        </p>
-                                        <p className="text-sm text-[var(--text-secondary)]">
-                                            {90 - called.length > 0
-                                                ? `Torbada ${90 - called.length} sayı kaldı`
-                                                : "Torba boşaldı"}
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div className="flex flex-col gap-2 sm:items-end">
-                                    <Button
-                                        onClick={drawNumber}
-                                        disabled={room.status !== "playing" || busy !== null}
-                                        size="lg"
-                                        className="ys-festive-cta w-full bg-gradient-to-r from-[#C91E2B] via-[#B61722] to-[#96111D] shadow-[0_14px_30px_-14px_rgba(182,23,34,0.85)] ring-1 ring-[#FFE08A]/35 sm:min-w-[230px] sm:w-auto"
-                                    >
-                                        <Dices
-                                            className={cn("h-5 w-5", busy === "draw" && "animate-spin")}
-                                            aria-hidden="true"
-                                        />
-                                        {busy === "draw" ? "Çekiliyor..." : "Sayı Çek"}
-                                    </Button>
-                                    {room.status === "playing" && (
-                                        <p className="text-center text-[11px] text-[var(--text-muted)] sm:text-end">
-                                            Ekipteki herkes sayı çekebilir. Boşluk tuşu da çalışır.
-                                        </p>
-                                    )}
-                                </div>
-                            </div>
-
-                            <div className="relative mt-5 h-2.5 overflow-hidden rounded-full border border-[var(--border-light)] bg-[var(--surface-2)]">
-                                <div
-                                    className={cn(
-                                        styles.progressSheen,
-                                        "h-full rounded-full bg-gradient-to-r from-santa-red via-[#E09600] to-[#F2C14E] transition-[width] duration-500"
-                                    )}
-                                    style={{ width: `${(called.length / 90) * 100}%` }}
-                                />
-                            </div>
-                        </div>
-                    </section>
-
-                    <CalledNumberBoard called={called} lastNumber={lastNumber} />
-
-                    {room.myCard && (
-                        <section aria-label="Tombala kartın">
-                            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                                <h2 className="flex items-center gap-2 font-heading text-headline-md text-[var(--text-primary)]">
-                                    <Sparkles className="h-4 w-4 text-[#E09600]" aria-hidden="true" />
-                                    Kartın
-                                </h2>
-                                <p className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-light)] bg-[var(--card-bg)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-muted)]">
-                                    <span className="h-1.5 w-1.5 rounded-full bg-[#E09600]" aria-hidden="true" />
-                                    Çekilen sayılar otomatik işaretlenir
-                                </p>
-                            </div>
-                            <div className="mx-auto max-w-xl">
-                                <TombalaCardView
-                                    playerName={myPlayer?.name ?? "Sen"}
-                                    card={room.myCard}
-                                    called={called}
-                                    lastNumber={lastNumber}
-                                    isWinner={myPlayer?.isWinner === true}
-                                    theme={cardThemeById(room.myTheme)}
-                                />
-                            </div>
-                        </section>
-                    )}
-                </>
-            )}
         </div>
     );
 }

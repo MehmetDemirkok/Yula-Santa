@@ -62,7 +62,7 @@ const HOW_STEPS = [
     "Üç satırın tamamını (15 sayı) ilk tamamlayan \"Tombala\" yapar ve oyunu kazanır.",
 ];
 
-export default function TombalaLocalGame() {
+export default function TombalaLocalGame({ onPlayingChange }: { onPlayingChange?: (playing: boolean) => void } = {}) {
     const [phase, setPhase] = useState<Phase>("setup");
     const [names, setNames] = useState<string[]>(() => defaultNames(DEFAULT_PLAYER_COUNT));
     const [players, setPlayers] = useState<Player[]>([]);
@@ -77,6 +77,21 @@ export default function TombalaLocalGame() {
     const [picks, setPicks] = useState<string[]>([]);
     const feedIdRef = useRef(0);
     const drawRef = useRef<() => void>(() => {});
+    const playRef = useRef<HTMLDivElement | null>(null);
+
+    const inRound = phase === "playing" || phase === "finished";
+
+    useEffect(() => {
+        onPlayingChange?.(inRound);
+    }, [inRound, onPlayingChange]);
+
+    useEffect(() => () => onPlayingChange?.(false), [onPlayingChange]);
+
+    // Bring the board and cards into view as soon as a round starts.
+    useEffect(() => {
+        if (phase !== "playing") return;
+        playRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, [phase]);
 
     const startSelection = useCallback((nameList: string[]) => {
         const normalized = nameList.map((name, index) => name.trim() || `Oyuncu ${index + 1}`);
@@ -543,16 +558,22 @@ export default function TombalaLocalGame() {
                             </section>
                         )}
 
+                        {/* Board and cards share one screen on desktop; the board stays pinned while cards scroll. */}
+                        <div
+                            ref={playRef}
+                            className="grid scroll-mt-24 gap-4 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start"
+                        >
+                        <div className="space-y-4 lg:sticky lg:top-20">
                         {/* Caller */}
                         <section className={cn(styles.stage, "overflow-hidden")}>
                             <span className={styles.panelAccent} aria-hidden="true" />
-                            <div className="relative overflow-hidden px-4 pb-5 pt-6 sm:px-6">
+                            <div className="relative overflow-hidden px-4 pb-5 pt-6 sm:px-6 lg:pb-4 lg:pt-4">
                                 <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#E09600]/10 blur-3xl" />
                                 <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -left-16 h-56 w-56 rounded-full bg-santa-red/10 blur-3xl" />
-                                <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-                                    <div className="flex items-center gap-4 sm:gap-5">
+                                <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between lg:gap-3">
+                                    <div className="flex items-center gap-4 sm:gap-5 lg:gap-3">
                                         <div
-                                            className="relative flex h-28 w-28 shrink-0 items-center justify-center sm:h-32 sm:w-32"
+                                            className="relative flex h-28 w-28 shrink-0 items-center justify-center sm:h-32 sm:w-32 lg:h-20 lg:w-20"
                                             aria-live="polite"
                                             aria-atomic="true"
                                         >
@@ -562,7 +583,7 @@ export default function TombalaLocalGame() {
                                                 className={cn(
                                                     styles.ball,
                                                     styles.ballPop,
-                                                    "h-24 w-24 font-heading text-5xl font-black tabular-nums tracking-tight sm:h-28 sm:w-28 sm:text-6xl"
+                                                    "h-24 w-24 font-heading text-5xl font-black tabular-nums tracking-tight sm:h-28 sm:w-28 sm:text-6xl lg:h-16 lg:w-16 lg:text-3xl"
                                                 )}
                                             >
                                                 {lastNumber ?? "—"}
@@ -645,7 +666,7 @@ export default function TombalaLocalGame() {
                                     </div>
                                 </div>
 
-                                <div className="relative mt-5 h-2.5 overflow-hidden rounded-full border border-[var(--border-light)] bg-[var(--surface-2)]">
+                                <div className="relative mt-5 h-2.5 overflow-hidden rounded-full border border-[var(--border-light)] bg-[var(--surface-2)] lg:mt-3">
                                     <div
                                         className={cn(
                                             styles.progressSheen,
@@ -677,9 +698,10 @@ export default function TombalaLocalGame() {
                         </section>
 
                         <CalledNumberBoard called={called} lastNumber={lastNumber} />
+                        </div>
 
                         {/* Player cards */}
-                        <section aria-label="Tombala kartları">
+                        <section aria-label="Tombala kartları" className="min-w-0">
                             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                                 <h2 className="flex items-center gap-2 font-heading text-headline-md text-[var(--text-primary)]">
                                     <Sparkles className="h-4 w-4 text-[#E09600]" aria-hidden="true" />
@@ -690,7 +712,7 @@ export default function TombalaLocalGame() {
                                     Çekilen sayılar otomatik işaretlenir
                                 </p>
                             </div>
-                            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                                 {players.map((player) => (
                                     <TombalaCardView
                                         key={player.id}
@@ -704,6 +726,7 @@ export default function TombalaLocalGame() {
                                 ))}
                             </div>
                         </section>
+                        </div>
                     </div>
                 );
 }

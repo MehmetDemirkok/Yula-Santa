@@ -13,15 +13,15 @@ const BOARD_NUMBERS = Array.from({ length: TOMBALA_TOTAL }, (_, i) => TOMBALA_MI
 export function CalledNumberBoard({ called, lastNumber }: { called: number[]; lastNumber: number | null }) {
     const calledSet = new Set(called);
     return (
-        <section className={cn(styles.panel, "p-4 sm:p-5")}>
+        <section className={cn(styles.panel, "p-3 sm:p-4")}>
             <span className={styles.panelAccent} aria-hidden="true" />
-            <div className="mb-3 flex items-center justify-between gap-3">
+            <div className="mb-2.5 flex items-center justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-2.5">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-santa-red/10 text-santa-red">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-santa-red/10 text-santa-red">
                         <Sparkles className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
-                        <h2 className="font-heading text-headline-md leading-tight text-[var(--text-primary)]">
+                        <h2 className="font-heading text-lg font-extrabold leading-tight text-[var(--text-primary)]">
                             Çekilen Sayılar
                         </h2>
                         <p className="text-[11px] text-[var(--text-muted)]">1–90 arası tüm sayılar</p>
@@ -65,7 +65,7 @@ export function CalledNumberBoard({ called, lastNumber }: { called: number[]; la
                     );
                 })}
             </div>
-            <p className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[var(--text-muted)]">
+            <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[var(--text-muted)]">
                 <span className="inline-flex items-center gap-1.5">
                     <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-br from-[#D62839] to-[#96111D]" aria-hidden="true" />
                     Çekilen sayı

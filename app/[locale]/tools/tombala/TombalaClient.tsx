@@ -32,8 +32,12 @@ export default function TombalaClient() {
     const [handledInvite, setHandledInvite] = useState<string | null>(null);
     const inviteCode = urlInviteCode && urlInviteCode !== handledInvite ? urlInviteCode : null;
     const [modeChoice, setModeChoice] = useState<GameMode | null>(null);
+    const [playing, setPlaying] = useState(false);
     const mode: GameMode = modeChoice ?? (inviteCode ? "online" : "local");
-    const setMode = (next: GameMode) => setModeChoice(next);
+    const setMode = (next: GameMode) => {
+        setPlaying(false);
+        setModeChoice(next);
+    };
     const authenticated = status === "authenticated" && Boolean(session?.user);
 
     const clearInviteParam = useCallback(() => {
@@ -73,37 +77,51 @@ export default function TombalaClient() {
                 <Sparkles className={cn(styles.twinkle, "absolute right-[12%] top-16 hidden h-4 w-4 text-[#E09600]/50 sm:block")} style={{ animationDelay: "0.5s" }} />
             </div>
 
-            <div className="relative mx-auto max-w-5xl">
-                <header className={cn(styles.hero, "mb-4 px-5 pb-6 pt-5 sm:px-8 sm:pb-8 sm:pt-7")}>
+            <div className={cn("relative mx-auto transition-[max-width]", playing ? "max-w-7xl" : "max-w-5xl")}>
+                <header
+                    className={cn(
+                        styles.hero,
+                        playing
+                            ? "mb-3 px-5 py-3.5 sm:px-6 sm:py-4"
+                            : "mb-4 px-5 pb-6 pt-5 sm:px-8 sm:pb-8 sm:pt-7"
+                    )}
+                >
                     <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[10px]">
                         <svg viewBox="0 0 400 14" preserveAspectRatio="none" className="h-full w-full fill-white/85 dark:fill-white/15">
                             <path d="M0 0H400V4C385 11 372 11 358 6C345 2 332 3 318 8C302 13 288 12 272 6C258 1 244 3 230 8C214 13 198 11 184 5C170 1 156 3 142 9C128 13 112 12 98 6C84 1 70 3 56 8C40 13 24 12 12 7C7 5 3 4 0 4Z" />
                         </svg>
                     </div>
                     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-                        <div className={cn(styles.heroGlow, "-right-12 -top-20 h-60 w-60 bg-[#FFE08A]/25")} />
-                        <div className={cn(styles.heroGlow, "-bottom-28 left-1/3 h-64 w-64 bg-[#4F46E5]/30")} />
-                        <div className="absolute right-7 top-1/2 hidden -translate-y-1/2 items-center gap-3 lg:flex">
-                            <span className={cn(styles.ball, styles.floaty, "h-16 w-16 font-heading text-xl font-black")} style={{ animationDelay: "0.15s" }}>
-                                7
-                            </span>
-                            <span className={cn(styles.ball, styles.floaty, "mt-9 h-20 w-20 font-heading text-2xl font-black")} style={{ animationDelay: "0.85s" }}>
-                                24
-                            </span>
-                            <span className={cn(styles.ball, styles.goldBall, styles.floaty, "h-14 w-14 font-heading text-lg font-black")} style={{ animationDelay: "1.45s" }}>
-                                90
-                            </span>
-                        </div>
-                        <Sparkles className={cn(styles.twinkle, "absolute left-[44%] top-8 h-4 w-4 text-[#FFE08A]")} />
-                        <Sparkles className={cn(styles.twinkle, "absolute bottom-9 left-[55%] h-3 w-3 text-[#FFE08A]/80")} style={{ animationDelay: "0.8s" }} />
-                        <Sparkles className={cn(styles.twinkle, "absolute left-[70%] top-20 hidden h-3 w-3 text-[#FFE08A]/70 sm:block")} style={{ animationDelay: "1.4s" }} />
+                        {!playing && (
+                            <>
+                                <div className={cn(styles.heroGlow, "-right-12 -top-20 h-60 w-60 bg-[#FFE08A]/25")} />
+                                <div className={cn(styles.heroGlow, "-bottom-28 left-1/3 h-64 w-64 bg-[#4F46E5]/30")} />
+                                <div className="absolute right-7 top-1/2 hidden -translate-y-1/2 items-center gap-3 lg:flex">
+                                    <span className={cn(styles.ball, styles.floaty, "h-16 w-16 font-heading text-xl font-black")} style={{ animationDelay: "0.15s" }}>
+                                        7
+                                    </span>
+                                    <span className={cn(styles.ball, styles.floaty, "mt-9 h-20 w-20 font-heading text-2xl font-black")} style={{ animationDelay: "0.85s" }}>
+                                        24
+                                    </span>
+                                    <span className={cn(styles.ball, styles.goldBall, styles.floaty, "h-14 w-14 font-heading text-lg font-black")} style={{ animationDelay: "1.45s" }}>
+                                        90
+                                    </span>
+                                </div>
+                                <Sparkles className={cn(styles.twinkle, "absolute left-[44%] top-8 h-4 w-4 text-[#FFE08A]")} />
+                                <Sparkles className={cn(styles.twinkle, "absolute bottom-9 left-[55%] h-3 w-3 text-[#FFE08A]/80")} style={{ animationDelay: "0.8s" }} />
+                                <Sparkles className={cn(styles.twinkle, "absolute left-[70%] top-20 hidden h-3 w-3 text-[#FFE08A]/70 sm:block")} style={{ animationDelay: "1.4s" }} />
+                            </>
+                        )}
                     </div>
 
-                    <div className="relative z-10 lg:pr-56">
+                    <div className={cn("relative z-10", !playing && "lg:pr-56")}>
                         <div className="flex items-start gap-3 sm:gap-4">
                             <Link
                                 href={localePath(locale, "/tools")}
-                                className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/10 text-white shadow-sm backdrop-blur transition-all hover:scale-105 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFE08A]"
+                                className={cn(
+                                    "flex shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/10 text-white shadow-sm backdrop-blur transition-all hover:scale-105 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFE08A]",
+                                    playing ? "h-10 w-10" : "mt-1 h-11 w-11"
+                                )}
                                 aria-label="Araçlara dön"
                             >
                                 <ArrowLeft className="h-5 w-5" aria-hidden="true" />
@@ -113,48 +131,73 @@ export default function TombalaClient() {
                                     <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                                     YulaSanta · Yılbaşı Tombalası
                                 </p>
-                                <h1 className="mt-1 font-heading text-[2.5rem] font-black leading-none tracking-tight text-white drop-shadow-[0_2px_12px_rgba(45,0,8,0.35)] sm:text-5xl">
+                                <h1
+                                    className={cn(
+                                        "mt-1 font-heading font-black leading-none tracking-tight text-white drop-shadow-[0_2px_12px_rgba(45,0,8,0.35)]",
+                                        playing ? "text-2xl sm:text-3xl" : "text-[2.5rem] sm:text-5xl"
+                                    )}
+                                >
                                     Tombala
                                 </h1>
-                                <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
-                                    Üyelere özel, ailece oynanan ücretsiz tombala — ekipsiz tek cihazda ya da online
-                                    ekiple. Kartını al, çinkoyu yakala, tombala ile kazan!
-                                </p>
-                                <div className="mt-4 flex flex-wrap gap-1.5 sm:gap-2">
-                                    {[
-                                        { icon: ShieldCheck, label: "Üyelere özel" },
-                                        { icon: TreePine, label: "1–90 sayı" },
-                                        { icon: Users, label: "2–8 oyuncu" },
-                                        { icon: Gift, label: "Ücretsiz" },
-                                    ].map((chip) => (
-                                        <span
-                                            key={chip.label}
-                                            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/90 backdrop-blur-sm sm:text-xs"
-                                        >
-                                            <chip.icon className="h-3.5 w-3.5 text-[#FFE08A]" aria-hidden="true" />
-                                            {chip.label}
-                                        </span>
-                                    ))}
-                                </div>
+                                {!playing && (
+                                    <>
+                                        <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
+                                            Üyelere özel, ailece oynanan ücretsiz tombala — ekipsiz tek cihazda ya da
+                                            online ekiple. Kartını al, çinkoyu yakala, tombala ile kazan!
+                                        </p>
+                                        <div className="mt-4 flex flex-wrap gap-1.5 sm:gap-2">
+                                            {[
+                                                { icon: ShieldCheck, label: "Üyelere özel" },
+                                                { icon: TreePine, label: "1–90 sayı" },
+                                                { icon: Users, label: "2–8 oyuncu" },
+                                                { icon: Gift, label: "Ücretsiz" },
+                                            ].map((chip) => (
+                                                <span
+                                                    key={chip.label}
+                                                    className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/90 backdrop-blur-sm sm:text-xs"
+                                                >
+                                                    <chip.icon className="h-3.5 w-3.5 text-[#FFE08A]" aria-hidden="true" />
+                                                    {chip.label}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    </>
+                                )}
                             </div>
                         </div>
                     </div>
                 </header>
 
                 {/* Legal / entertainment notice: always visible */}
-                <div className="mb-5 flex items-start gap-3 rounded-2xl border border-[#E09600]/45 bg-gradient-to-r from-[#E09600]/14 via-[#E09600]/7 to-transparent px-4 py-3.5 text-sm leading-relaxed text-[var(--text-primary)] shadow-[0_10px_26px_-22px_rgba(224,150,0,0.85)]">
+                <div
+                    className={cn(
+                        "flex items-start rounded-2xl border border-[#E09600]/45 bg-gradient-to-r from-[#E09600]/14 via-[#E09600]/7 to-transparent text-[var(--text-primary)] shadow-[0_10px_26px_-22px_rgba(224,150,0,0.85)]",
+                        playing
+                            ? "mb-3 items-center gap-2 px-3 py-2 text-xs leading-snug sm:gap-2.5"
+                            : "mb-5 gap-3 px-4 py-3.5 text-sm leading-relaxed"
+                    )}
+                >
                     <span
-                        className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#E09600]/15 text-[#B97A00] dark:text-[#FFD166]"
+                        className={cn(
+                            "flex shrink-0 items-center justify-center rounded-full bg-[#E09600]/15 text-[#B97A00] dark:text-[#FFD166]",
+                            playing ? "h-6 w-6" : "mt-0.5 h-7 w-7"
+                        )}
                         aria-hidden="true"
                     >
-                        <Gift className="h-4 w-4" />
+                        <Gift className={playing ? "h-3.5 w-3.5" : "h-4 w-4"} />
                     </span>
-                    <p>
-                        <strong>Sadece eğlence amaçlıdır.</strong> Tombala yalnızca aile ve arkadaşlarınızla yılbaşı
-                        gibi özel günlerde ücretsiz vakit geçirmeniz için yapılmıştır. Bu oyunda{" "}
-                        <strong>para, bahis, ödül veya herhangi bir maddi kazanç yoktur</strong>; oyun ücretsizdir,
-                        hiçbir ödeme alınmaz ve oyundan kazanç sağlanamaz.
-                    </p>
+                    {playing ? (
+                        <p>
+                            <strong>Sadece eğlence amaçlıdır.</strong> Para, bahis, ödül veya maddi kazanç yoktur.
+                        </p>
+                    ) : (
+                        <p>
+                            <strong>Sadece eğlence amaçlıdır.</strong> Tombala yalnızca aile ve arkadaşlarınızla yılbaşı
+                            gibi özel günlerde ücretsiz vakit geçirmeniz için yapılmıştır. Bu oyunda{" "}
+                            <strong>para, bahis, ödül veya herhangi bir maddi kazanç yoktur</strong>; oyun ücretsizdir,
+                            hiçbir ödeme alınmaz ve oyundan kazanç sağlanamaz.
+                        </p>
+                    )}
                 </div>
 
                 {status === "loading" ? (
@@ -229,7 +272,7 @@ export default function TombalaClient() {
                 ) : (
                     <>
                         <div
-                            className={cn(styles.panel, "mb-5 grid grid-cols-2 gap-2 p-1.5")}
+                            className={cn(styles.panel, "grid grid-cols-2 gap-2 p-1.5", playing ? "mb-3" : "mb-5")}
                             role="tablist"
                             aria-label="Oyun modu"
                         >
@@ -306,9 +349,13 @@ export default function TombalaClient() {
                         </div>
 
                         {mode === "local" ? (
-                            <TombalaLocalGame />
+                            <TombalaLocalGame onPlayingChange={setPlaying} />
                         ) : (
-                            <TombalaOnlineGame inviteCode={inviteCode} onInviteHandled={clearInviteParam} />
+                            <TombalaOnlineGame
+                                inviteCode={inviteCode}
+                                onInviteHandled={clearInviteParam}
+                                onPlayingChange={setPlaying}
+                            />
                         )}
                     </>
                 )}
