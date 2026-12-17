@@ -173,15 +173,18 @@ export default function TombalaClient() {
                                 aria-label={soundOn ? "Sesi kapat" : "Sesi aç"}
                                 title={soundOn ? "Sesi kapat" : "Sesi aç"}
                                 className={cn(
-                                    "relative z-20 flex shrink-0 cursor-pointer items-center justify-center rounded-2xl border border-white/20 bg-white/10 text-white shadow-sm backdrop-blur transition-all hover:scale-105 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFE08A]",
-                                    playing ? "h-10 w-10" : "h-11 w-11"
+                                    "relative z-20 flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 text-white shadow-sm backdrop-blur transition-all hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFE08A]",
+                                    playing ? "h-10" : "h-11"
                                 )}
                             >
                                 {soundOn ? (
-                                    <Volume2 className="h-5 w-5" aria-hidden="true" />
+                                    <Volume2 className="h-4 w-4" aria-hidden="true" />
                                 ) : (
-                                    <VolumeX className="h-5 w-5" aria-hidden="true" />
+                                    <VolumeX className="h-4 w-4" aria-hidden="true" />
                                 )}
+                                <span className="hidden text-xs font-semibold sm:inline">
+                                    {soundOn ? "Ses açık" : "Ses kapalı"}
+                                </span>
                             </button>
                         </div>
                     </div>
@@ -368,13 +371,20 @@ export default function TombalaClient() {
                         </div>
 
                         {mode === "local" ? (
-                            <TombalaLocalGame onPlayingChange={setPlaying} playSound={playSound} />
+                            <TombalaLocalGame
+                                onPlayingChange={setPlaying}
+                                playSound={playSound}
+                                soundOn={soundOn}
+                                onToggleSound={toggleSound}
+                            />
                         ) : (
                             <TombalaOnlineGame
                                 inviteCode={inviteCode}
                                 onInviteHandled={clearInviteParam}
                                 onPlayingChange={setPlaying}
                                 playSound={playSound}
+                                soundOn={soundOn}
+                                onToggleSound={toggleSound}
                             />
                         )}
                     </>

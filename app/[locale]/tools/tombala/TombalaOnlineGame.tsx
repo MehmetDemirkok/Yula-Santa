@@ -19,6 +19,8 @@ import {
     TreePine,
     Trophy,
     Users,
+    Volume2,
+    VolumeX,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -157,12 +159,16 @@ export default function TombalaOnlineGame({
     onInviteHandled,
     onPlayingChange,
     playSound,
+    soundOn = true,
+    onToggleSound,
 }: {
     /** Invite code from a shared ?ekip=CODE link; joins the lobby once on mount. */
     inviteCode?: string | null;
     onInviteHandled?: () => void;
     onPlayingChange?: (playing: boolean) => void;
     playSound?: (name: TombalaSoundName) => void;
+    soundOn?: boolean;
+    onToggleSound?: () => void;
 } = {}) {
     const [room, setRoom] = useState<RoomView | null>(null);
     const [teamName, setTeamName] = useState("");
@@ -917,11 +923,29 @@ export default function TombalaOnlineGame({
                                         />
                                         {busy === "draw" ? "Çekiliyor..." : "Sayı Çek"}
                                     </Button>
-                                    {room.status === "playing" && (
-                                        <p className="text-center text-[11px] text-[var(--text-muted)] sm:text-end">
-                                            Ekipteki herkes sayı çekebilir. Boşluk tuşu da çalışır.
-                                        </p>
-                                    )}
+                                    <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-end">
+                                        {onToggleSound && (
+                                            <button
+                                                type="button"
+                                                onClick={onToggleSound}
+                                                aria-pressed={soundOn}
+                                                aria-label={soundOn ? "Sesi kapat" : "Sesi aç"}
+                                                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-medium)] bg-[var(--card-bg)] px-3 py-1.5 text-[11px] font-semibold text-[var(--text-secondary)] transition-colors hover:border-santa-red/40 hover:text-santa-red"
+                                            >
+                                                {soundOn ? (
+                                                    <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+                                                ) : (
+                                                    <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+                                                )}
+                                                Ses {soundOn ? "açık" : "kapalı"}
+                                            </button>
+                                        )}
+                                        {room.status === "playing" && (
+                                            <p className="text-center text-[11px] text-[var(--text-muted)] sm:text-end">
+                                                Ekipteki herkes sayı çekebilir. Boşluk tuşu da çalışır.
+                                            </p>
+                                        )}
+                                    </div>
                                 </div>
                             </div>
 

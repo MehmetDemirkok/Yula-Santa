@@ -16,6 +16,8 @@ import {
     Trophy,
     UserPlus,
     Users,
+    Volume2,
+    VolumeX,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -72,9 +74,13 @@ const HOW_STEPS = [
 export default function TombalaLocalGame({
     onPlayingChange,
     playSound,
+    soundOn = true,
+    onToggleSound,
 }: {
     onPlayingChange?: (playing: boolean) => void;
     playSound?: (name: TombalaSoundName) => void;
+    soundOn?: boolean;
+    onToggleSound?: () => void;
 } = {}) {
     const [phase, setPhase] = useState<Phase>("setup");
     const [names, setNames] = useState<string[]>(() => defaultNames(DEFAULT_PLAYER_COUNT));
@@ -695,6 +701,22 @@ export default function TombalaLocalGame({
                                                 <Timer className="h-3.5 w-3.5" aria-hidden="true" />
                                                 Otomatik çek (4 sn): {autoDraw ? "Açık" : "Kapalı"}
                                             </button>
+                                            {onToggleSound && (
+                                                <button
+                                                    type="button"
+                                                    onClick={onToggleSound}
+                                                    aria-pressed={soundOn}
+                                                    aria-label={soundOn ? "Sesi kapat" : "Sesi aç"}
+                                                    className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-medium)] bg-[var(--card-bg)] px-3 py-1.5 text-[11px] font-semibold text-[var(--text-secondary)] transition-colors hover:border-santa-red/40 hover:text-santa-red"
+                                                >
+                                                    {soundOn ? (
+                                                        <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+                                                    ) : (
+                                                        <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+                                                    )}
+                                                    Ses {soundOn ? "açık" : "kapalı"}
+                                                </button>
+                                            )}
                                             <button
                                                 type="button"
                                                 onClick={newRound}
