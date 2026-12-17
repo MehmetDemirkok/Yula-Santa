@@ -34,7 +34,13 @@ import {
     type RoomView,
 } from "@/lib/tombala/rooms";
 import { cardThemeById } from "@/lib/tombala/themes";
-import { CalledNumberBoard, TombalaCardOption, TombalaCardView } from "./TombalaParts";
+import {
+    CalledNumberBoard,
+    TombalaCardOption,
+    TombalaCardView,
+    TombalaMomentOverlay,
+    type TombalaMoment,
+} from "./TombalaParts";
 import styles from "./tombala.module.css";
 
 class ApiError extends Error {
@@ -161,6 +167,8 @@ export default function TombalaOnlineGame({
     const [busy, setBusy] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
     const [copied, setCopied] = useState<"code" | "invite" | null>(null);
+    const [moments, setMoments] = useState<TombalaMoment[]>([]);
+    const momentIdRef = useRef(0);
 
     const roomRef = useRef<RoomView | null>(null);
     const busyRef = useRef(false);
@@ -178,6 +186,10 @@ export default function TombalaOnlineGame({
     }, [inRound, onPlayingChange]);
 
     useEffect(() => () => onPlayingChange?.(false), [onPlayingChange]);
+
+    const dismissMoment = useCallback((id: number) => {
+        setMoments((prev) => (prev[0]?.id === id ? prev.slice(1) : prev));
+    }, []);
 
     // Bring the board and card into view when a round starts or the lobby closes.
     useEffect(() => {
@@ -202,6 +214,40 @@ export default function TombalaOnlineGame({
             /* storage unavailable */
         }
         if (next) {
+            if (current && current.code === next.code && current.revision !== next.revision) {
+                const newMoments: TombalaMoment[] = [];
+                if (next.status === "finished" && previous !== "finished") {
+                    const names =
+                        next.winners.length > 0
+                            ? next.winners
+                            : next.players.filter((player) => player.isWinner).map((player) => player.name);
+                    if (names.length > 0) {
+                        newMoments.push({ id: ++momentIdRef.current, kind: "tombala", names });
+                    }
+                } else if (next.status === "playing") {
+                    next.players.forEach((player, index) => {
+                        if (player.isWinner || player.cinkoCount <= 0 || player.cinkoCount >= 3) return;
+                        const byIndex = current.players[index];
+                        const previousPlayer =
+                            byIndex && byIndex.name === player.name
+                                ? byIndex
+                                : current.players.find((candidate) => candidate.name === player.name);
+                        if (!previousPlayer || player.cinkoCount <= previousPlayer.cinkoCount) return;
+                        newMoments.push({
+                            id: ++momentIdRef.current,
+                            kind: "cinko",
+                            names: [player.name],
+                            line: player.cinkoCount,
+                        });
+                    });
+                }
+                if (newMoments.length > 0) {
+                    setMoments((queue) => [...queue, ...newMoments]);
+                }
+            }
+            if (next.status === "lobby") {
+                setMoments([]);
+            }
             if (previous === "playing" && next.status === "finished") {
                 celebrate({ duration: 3000 });
                 const me = next.players.find((player) => player.isMe);
@@ -215,6 +261,7 @@ export default function TombalaOnlineGame({
             prevStatusRef.current = next.status;
         } else {
             prevStatusRef.current = null;
+            setMoments([]);
         }
     }, []);
 
@@ -607,6 +654,7 @@ export default function TombalaOnlineGame({
 
     return (
         <div className="space-y-5">
+            <TombalaMomentOverlay moment={moments[0] ?? null} onDone={dismissMoment} />
             <ErrorAlert message={error} />
 
             {/* Team header */}

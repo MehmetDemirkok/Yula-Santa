@@ -24,7 +24,13 @@ import { celebrate } from "@/lib/celebrate";
 import { trackDraw, trackShare } from "@/lib/analytics/client";
 import { SITE_SHARE_SUFFIX } from "@/lib/constants";
 import { cn } from "@/lib/utils";
-import { CalledNumberBoard, TombalaCardOption, TombalaCardView } from "./TombalaParts";
+import {
+    CalledNumberBoard,
+    TombalaCardOption,
+    TombalaCardView,
+    TombalaMomentOverlay,
+    type TombalaMoment,
+} from "./TombalaParts";
 import styles from "./tombala.module.css";
 import { TOMBALA_CARD_THEMES, cardThemeById, type TombalaCardTheme, type TombalaCardThemeId } from "@/lib/tombala/themes";
 import {
@@ -75,6 +81,8 @@ export default function TombalaLocalGame({ onPlayingChange }: { onPlayingChange?
     const [draftNames, setDraftNames] = useState<string[]>([]);
     const [cardOptions, setCardOptions] = useState<CardOption[]>([]);
     const [picks, setPicks] = useState<string[]>([]);
+    const [moments, setMoments] = useState<TombalaMoment[]>([]);
+    const momentIdRef = useRef(0);
     const feedIdRef = useRef(0);
     const drawRef = useRef<() => void>(() => {});
     const playRef = useRef<HTMLDivElement | null>(null);
@@ -86,6 +94,10 @@ export default function TombalaLocalGame({ onPlayingChange }: { onPlayingChange?
     }, [inRound, onPlayingChange]);
 
     useEffect(() => () => onPlayingChange?.(false), [onPlayingChange]);
+
+    const dismissMoment = useCallback((id: number) => {
+        setMoments((prev) => (prev[0]?.id === id ? prev.slice(1) : prev));
+    }, []);
 
     // Bring the board and cards into view as soon as a round starts.
     useEffect(() => {
@@ -107,6 +119,7 @@ export default function TombalaLocalGame({ onPlayingChange }: { onPlayingChange?
         setPicks([]);
         setAutoDraw(false);
         setCopied(false);
+        setMoments([]);
         setPhase("choose");
     }, []);
 
@@ -125,6 +138,7 @@ export default function TombalaLocalGame({ onPlayingChange }: { onPlayingChange?
         setWinners([]);
         setAutoDraw(false);
         setCopied(false);
+        setMoments([]);
         setPhase("playing");
     };
 
@@ -134,6 +148,7 @@ export default function TombalaLocalGame({ onPlayingChange }: { onPlayingChange?
     const backToSetup = () => {
         if (draftNames.length > 0) setNames(draftNames);
         setAutoDraw(false);
+        setMoments([]);
         setPhase("setup");
     };
 
@@ -183,6 +198,25 @@ export default function TombalaLocalGame({ onPlayingChange }: { onPlayingChange?
         setCalled(nextCalled);
         if (events.length > 0) {
             setFeed((prev) => [...events.slice().reverse(), ...prev].slice(0, 8));
+        }
+
+        const newMoments: TombalaMoment[] = events
+            .filter((event) => event.kind === "cinko")
+            .map((event) => ({
+                id: ++momentIdRef.current,
+                kind: "cinko",
+                names: [event.name],
+                line: event.line,
+            }));
+        if (nextWinners.length > 0) {
+            newMoments.push({
+                id: ++momentIdRef.current,
+                kind: "tombala",
+                names: nextWinners.map((winner) => winner.name),
+            });
+        }
+        if (newMoments.length > 0) {
+            setMoments((prev) => [...prev, ...newMoments]);
         }
 
         if (nextWinners.length > 0) {
@@ -516,6 +550,8 @@ export default function TombalaLocalGame({ onPlayingChange }: { onPlayingChange?
                     </div>
                 ) : (
                     <div className="space-y-5">
+                        <TombalaMomentOverlay moment={moments[0] ?? null} onDone={dismissMoment} />
+
                         {phase === "finished" && winners.length > 0 && (
                             <section
                                 className={cn(styles.winnerBanner, "animate-fade-in p-5 text-center sm:p-6")}

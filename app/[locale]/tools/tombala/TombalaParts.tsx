@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties, ReactNode } from "react";
+import { useEffect, type CSSProperties, type ReactNode } from "react";
 import { Sparkles, Trophy } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CARD_ROWS, TOMBALA_MIN, TOMBALA_TOTAL, completedRows, type TombalaCard } from "@/lib/tombala/logic";
@@ -8,6 +8,135 @@ import { cardThemeCssVars, type TombalaCardTheme } from "@/lib/tombala/themes";
 import styles from "./tombala.module.css";
 
 const BOARD_NUMBERS = Array.from({ length: TOMBALA_TOTAL }, (_, i) => TOMBALA_MIN + i);
+
+export type TombalaMoment = {
+    id: number;
+    kind: "cinko" | "tombala";
+    names: string[];
+    /** Completed row count (1–2) for çinko moments. */
+    line?: number;
+};
+
+const MOMENT_COLORS = ["#FFE08A", "#F2C14E", "#E09600", "#D62839", "#FFFFFF", "#4ADE80"];
+
+const CINKO_PARTICLES = Array.from({ length: 16 }, (_, i) => ({
+    angle: (360 / 16) * i + (i % 2 === 0 ? 10 : -8),
+    distance: 120 + (i % 4) * 34,
+    delay: `${(i % 5) * 40}ms`,
+    color: MOMENT_COLORS[i % MOMENT_COLORS.length],
+    size: 5 + (i % 3) * 2,
+}));
+
+const TOMBALA_PARTICLES = Array.from({ length: 34 }, (_, i) => ({
+    angle: (360 / 34) * i + (i % 3 === 0 ? 9 : -6),
+    distance: 170 + (i % 6) * 46,
+    delay: `${(i % 7) * 35}ms`,
+    color: MOMENT_COLORS[i % MOMENT_COLORS.length],
+    size: 6 + (i % 4) * 3,
+}));
+
+/**
+ * Full-screen celebratory moment for çinko and tombala.
+ * Renders one queued moment at a time and calls `onDone` after its animation.
+ */
+export function TombalaMomentOverlay({
+    moment,
+    onDone,
+}: {
+    moment: TombalaMoment | null;
+    onDone: (id: number) => void;
+}) {
+    useEffect(() => {
+        if (!moment) return;
+        const duration = moment.kind === "tombala" ? 4200 : 2400;
+        const timer = window.setTimeout(() => onDone(moment.id), duration);
+        return () => window.clearTimeout(timer);
+    }, [moment, onDone]);
+
+    if (!moment) return null;
+
+    if (moment.kind === "tombala") {
+        return (
+            <div
+                key={moment.id}
+                className={cn(styles.momentOverlay, styles.tombalaMoment)}
+                role="alert"
+                aria-live="assertive"
+            >
+                <div className={styles.tombalaRays} aria-hidden="true" />
+                <div className={styles.tombalaBurst} aria-hidden="true">
+                    <span className={styles.momentRing} />
+                    <span className={styles.momentRing} style={{ "--delay": "220ms" } as CSSProperties} />
+                    <span className={styles.momentRing} style={{ "--delay": "440ms" } as CSSProperties} />
+                    {TOMBALA_PARTICLES.map((particle, index) => (
+                        <span
+                            key={index}
+                            className={styles.tombalaParticle}
+                            style={
+                                {
+                                    "--angle": `${particle.angle}deg`,
+                                    "--distance": `${particle.distance}px`,
+                                    "--delay": particle.delay,
+                                    "--particle-color": particle.color,
+                                    "--particle-size": `${particle.size}px`,
+                                } as CSSProperties
+                            }
+                        />
+                    ))}
+                </div>
+                <div className={cn(styles.momentCard, styles.tombalaCard)}>
+                    <p className="font-heading text-5xl font-black tracking-tight text-[#FFE08A] drop-shadow-[0_4px_18px_rgba(224,150,0,0.75)] sm:text-7xl">
+                        TOMBALA!
+                    </p>
+                    <p className="mt-2 font-heading text-3xl font-black leading-tight text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.55)] sm:text-5xl">
+                        {moment.names.join(" & ")}
+                    </p>
+                    <p className="mt-3 text-sm font-semibold text-white/90 sm:text-base">
+                        Tüm kartı tamamladı, oyunu kazandı!
+                    </p>
+                </div>
+            </div>
+        );
+    }
+
+    return (
+        <div
+            key={moment.id}
+            className={cn(styles.momentOverlay, styles.cinkoMoment)}
+            role="status"
+            aria-live="assertive"
+        >
+            <div className={styles.cinkoBurst} aria-hidden="true">
+                {CINKO_PARTICLES.map((particle, index) => (
+                    <span
+                        key={index}
+                        className={styles.cinkoParticle}
+                        style={
+                            {
+                                "--angle": `${particle.angle}deg`,
+                                "--distance": `${particle.distance}px`,
+                                "--delay": particle.delay,
+                                "--particle-color": particle.color,
+                                "--particle-size": `${particle.size}px`,
+                            } as CSSProperties
+                        }
+                    />
+                ))}
+            </div>
+            <div className={cn(styles.momentCard, styles.cinkoCard)}>
+                <p className="font-heading text-2xl font-black tracking-tight text-[#B97A00] sm:text-3xl">
+                    ✨ ÇİNKO! ✨
+                </p>
+                <p className="mt-1 font-heading text-3xl font-black leading-tight text-[#3B2600] sm:text-4xl">
+                    {moment.names.join(" & ")}
+                </p>
+                <p className="mt-1.5 text-sm font-semibold text-[#7a4f00]">
+                    {moment.line ? `${moment.line}. satır tamamlandı` : "Bir satırı tamamladı"}
+                </p>
+            </div>
+        </div>
+    );
+}
 
 /** 1–90 board shared by the single-device and online team games. */
 export function CalledNumberBoard({ called, lastNumber }: { called: number[]; lastNumber: number | null }) {

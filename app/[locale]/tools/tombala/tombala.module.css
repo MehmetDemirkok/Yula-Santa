@@ -273,6 +273,204 @@
     box-shadow: 0 4px 10px -4px var(--card-accent-glow) !important;
 }
 
+/* ── Çinko & Tombala moment overlays ──────────────────────────────────── */
+.momentOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 1rem;
+    pointer-events: none;
+}
+
+.cinkoMoment {
+    background: radial-gradient(circle at 50% 45%, rgba(224, 150, 0, 0.24) 0%, transparent 52%);
+    animation: momentBackdrop 2.4s ease both;
+}
+
+.tombalaMoment {
+    background:
+        radial-gradient(circle at 50% 45%, rgba(255, 224, 138, 0.32) 0%, transparent 46%),
+        radial-gradient(circle at 50% 50%, rgba(150, 17, 29, 0.88) 0%, rgba(20, 3, 8, 0.9) 72%);
+    animation: momentBackdrop 4.2s ease both;
+}
+
+.momentCard {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.cinkoCard {
+    min-width: min(20rem, 90vw);
+    border: 2px solid #f2c14e;
+    border-radius: 1.5rem;
+    padding: 1.25rem 2rem 1.35rem;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.75) 0%, transparent 55%),
+        linear-gradient(160deg, #fff7df 0%, #ffe8ae 55%, #ffd97a 100%);
+    box-shadow:
+        0 0 0 6px rgba(255, 224, 138, 0.26),
+        0 24px 60px -18px rgba(185, 122, 0, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    animation:
+        cinkoCardPop 0.55s cubic-bezier(0.18, 1.35, 0.35, 1) both,
+        cinkoCardFloat 1.8s ease-in-out 0.55s infinite;
+}
+
+.tombalaCard {
+    max-width: min(40rem, 92vw);
+    padding: 1.5rem 2rem;
+    animation: tombalaCardPop 0.7s cubic-bezier(0.16, 1.5, 0.3, 1) both;
+}
+
+.cinkoBurst,
+.tombalaBurst {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.tombalaRays {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(170vmax, 1400px);
+    height: min(170vmax, 1400px);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 224, 138, 0.3) 0deg 7deg,
+        transparent 7deg 22deg
+    );
+    mask-image: radial-gradient(circle, transparent 10%, black 26%, transparent 68%);
+    animation: raysSpin 8s linear infinite;
+}
+
+.momentRing {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 130px;
+    height: 130px;
+    margin: -65px 0 0 -65px;
+    border: 3px solid rgba(255, 224, 138, 0.85);
+    border-radius: 9999px;
+    opacity: 0;
+    animation: ringExpand 1.25s ease-out both;
+    animation-delay: var(--delay, 0ms);
+}
+
+.cinkoParticle,
+.tombalaParticle {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--particle-size, 8px);
+    height: var(--particle-size, 8px);
+    margin: calc(var(--particle-size, 8px) / -2) 0 0 calc(var(--particle-size, 8px) / -2);
+    border-radius: 9999px;
+    background: var(--particle-color, #ffe08a);
+    box-shadow: 0 0 12px var(--particle-color, #ffe08a);
+    opacity: 0;
+    animation: particleBurst 1.35s cubic-bezier(0.12, 0.8, 0.2, 1) both;
+    animation-delay: var(--delay, 0ms);
+}
+
+@keyframes momentBackdrop {
+    0% {
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    82% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes cinkoCardPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.55) translateY(28px) rotate(-4deg);
+    }
+    65% {
+        opacity: 1;
+        transform: scale(1.07) translateY(-6px) rotate(1.5deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0) rotate(0deg);
+    }
+}
+
+@keyframes cinkoCardFloat {
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-7px) rotate(0.6deg);
+    }
+}
+
+@keyframes tombalaCardPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.35) rotate(-6deg);
+    }
+    58% {
+        opacity: 1;
+        transform: scale(1.12) rotate(2deg);
+    }
+    78% {
+        transform: scale(0.97) rotate(-1deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes raysSpin {
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+@keyframes ringExpand {
+    0% {
+        opacity: 0.95;
+        transform: scale(0.2);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(9);
+    }
+}
+
+@keyframes particleBurst {
+    0% {
+        opacity: 1;
+        transform: rotate(var(--angle, 0deg)) translateY(0) scale(0.35);
+    }
+    55% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: rotate(var(--angle, 0deg)) translateY(calc(-1 * var(--distance, 180px))) rotate(200deg) scale(1);
+    }
+}
+
 /* ── Motion ───────────────────────────────────────────────────────────── */
 .floaty {
     animation: floaty 5.5s ease-in-out infinite;
@@ -367,7 +565,15 @@
     .twinkle,
     .spinSlow,
     .calledCell,
-    .ticketWinning::after {
+    .ticketWinning::after,
+    .cinkoMoment,
+    .tombalaMoment,
+    .cinkoCard,
+    .tombalaCard,
+    .tombalaRays,
+    .momentRing,
+    .cinkoParticle,
+    .tombalaParticle {
         animation: none !important;
     }
 }
