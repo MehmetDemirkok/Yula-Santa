@@ -33,6 +33,7 @@ import {
     normalizeRoomCode,
     type RoomView,
 } from "@/lib/tombala/rooms";
+import type { TombalaSoundName } from "@/lib/tombala/audio";
 import { cardThemeById } from "@/lib/tombala/themes";
 import {
     CalledNumberBoard,
@@ -155,11 +156,13 @@ export default function TombalaOnlineGame({
     inviteCode = null,
     onInviteHandled,
     onPlayingChange,
+    playSound,
 }: {
     /** Invite code from a shared ?ekip=CODE link; joins the lobby once on mount. */
     inviteCode?: string | null;
     onInviteHandled?: () => void;
     onPlayingChange?: (playing: boolean) => void;
+    playSound?: (name: TombalaSoundName) => void;
 } = {}) {
     const [room, setRoom] = useState<RoomView | null>(null);
     const [teamName, setTeamName] = useState("");
@@ -215,6 +218,7 @@ export default function TombalaOnlineGame({
         }
         if (next) {
             if (current && current.code === next.code && current.revision !== next.revision) {
+                if (next.called.length > current.called.length) playSound?.("draw");
                 const newMoments: TombalaMoment[] = [];
                 if (next.status === "finished" && previous !== "finished") {
                     const names =
@@ -263,7 +267,7 @@ export default function TombalaOnlineGame({
             prevStatusRef.current = null;
             setMoments([]);
         }
-    }, []);
+    }, [playSound]);
 
     // Restore the team from the browser after a reload.
     useEffect(() => {
@@ -436,6 +440,7 @@ export default function TombalaOnlineGame({
     const pickCard = (index: number) => {
         const current = roomRef.current;
         if (!current || current.status !== "lobby") return;
+        playSound?.("select");
         void perform("pick", async () => {
             const next = await requestRoom(`/api/tombala/rooms/${current.code}/pick`, {
                 method: "POST",
@@ -654,7 +659,11 @@ export default function TombalaOnlineGame({
 
     return (
         <div className="space-y-5">
-            <TombalaMomentOverlay moment={moments[0] ?? null} onDone={dismissMoment} />
+            <TombalaMomentOverlay
+                moment={moments[0] ?? null}
+                onDone={dismissMoment}
+                playSound={playSound}
+            />
             <ErrorAlert message={error} />
 
             {/* Team header */}

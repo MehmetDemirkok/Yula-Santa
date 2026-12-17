@@ -4,7 +4,7 @@ import { useCallback, useState } from "react";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { useLocale } from "next-intl";
-import { ArrowLeft, Gift, Loader2, Lock, LogIn, ShieldCheck, Smartphone, Snowflake, Sparkles, TreePine, UserPlus, Users } from "lucide-react";
+import { ArrowLeft, Gift, Loader2, Lock, LogIn, ShieldCheck, Smartphone, Snowflake, Sparkles, TreePine, UserPlus, Users, Volume2, VolumeX } from "lucide-react";
 import { localePath } from "@/lib/localePath";
 import { loginHref } from "@/lib/auth/redirect";
 import { useQueryParam } from "@/components/auth/useQueryParam";
@@ -12,6 +12,7 @@ import { normalizeRoomCode } from "@/lib/tombala/rooms";
 import { cn } from "@/lib/utils";
 import TombalaLocalGame from "./TombalaLocalGame";
 import TombalaOnlineGame from "./TombalaOnlineGame";
+import { useTombalaSound } from "./useTombalaSound";
 import styles from "./tombala.module.css";
 
 type GameMode = "local" | "online";
@@ -27,6 +28,7 @@ const MEMBER_BENEFITS = [
 export default function TombalaClient() {
     const locale = useLocale();
     const { data: session, status } = useSession();
+    const { soundOn, toggle: toggleSound, play: playSound } = useTombalaSound();
     const rawInvite = useQueryParam(INVITE_PARAM);
     const urlInviteCode = normalizeRoomCode(rawInvite);
     const [handledInvite, setHandledInvite] = useState<string | null>(null);
@@ -164,6 +166,23 @@ export default function TombalaClient() {
                                     </>
                                 )}
                             </div>
+                            <button
+                                type="button"
+                                onClick={toggleSound}
+                                aria-pressed={soundOn}
+                                aria-label={soundOn ? "Sesi kapat" : "Sesi aç"}
+                                title={soundOn ? "Sesi kapat" : "Sesi aç"}
+                                className={cn(
+                                    "relative z-20 flex shrink-0 cursor-pointer items-center justify-center rounded-2xl border border-white/20 bg-white/10 text-white shadow-sm backdrop-blur transition-all hover:scale-105 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFE08A]",
+                                    playing ? "h-10 w-10" : "h-11 w-11"
+                                )}
+                            >
+                                {soundOn ? (
+                                    <Volume2 className="h-5 w-5" aria-hidden="true" />
+                                ) : (
+                                    <VolumeX className="h-5 w-5" aria-hidden="true" />
+                                )}
+                            </button>
                         </div>
                     </div>
                 </header>
@@ -349,12 +368,13 @@ export default function TombalaClient() {
                         </div>
 
                         {mode === "local" ? (
-                            <TombalaLocalGame onPlayingChange={setPlaying} />
+                            <TombalaLocalGame onPlayingChange={setPlaying} playSound={playSound} />
                         ) : (
                             <TombalaOnlineGame
                                 inviteCode={inviteCode}
                                 onInviteHandled={clearInviteParam}
                                 onPlayingChange={setPlaying}
+                                playSound={playSound}
                             />
                         )}
                     </>

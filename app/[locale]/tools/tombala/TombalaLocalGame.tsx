@@ -32,6 +32,7 @@ import {
     type TombalaMoment,
 } from "./TombalaParts";
 import styles from "./tombala.module.css";
+import type { TombalaSoundName } from "@/lib/tombala/audio";
 import { TOMBALA_CARD_THEMES, cardThemeById, type TombalaCardTheme, type TombalaCardThemeId } from "@/lib/tombala/themes";
 import {
     CARD_ROWS,
@@ -68,7 +69,13 @@ const HOW_STEPS = [
     "Üç satırın tamamını (15 sayı) ilk tamamlayan \"Tombala\" yapar ve oyunu kazanır.",
 ];
 
-export default function TombalaLocalGame({ onPlayingChange }: { onPlayingChange?: (playing: boolean) => void } = {}) {
+export default function TombalaLocalGame({
+    onPlayingChange,
+    playSound,
+}: {
+    onPlayingChange?: (playing: boolean) => void;
+    playSound?: (name: TombalaSoundName) => void;
+} = {}) {
     const [phase, setPhase] = useState<Phase>("setup");
     const [names, setNames] = useState<string[]>(() => defaultNames(DEFAULT_PLAYER_COUNT));
     const [players, setPlayers] = useState<Player[]>([]);
@@ -154,6 +161,7 @@ export default function TombalaLocalGame({ onPlayingChange }: { onPlayingChange?
 
     const chooseCard = (optionId: string) => {
         if (picks.includes(optionId) || picks.length >= draftNames.length) return;
+        playSound?.("select");
         const nextPicks = [...picks, optionId];
         if (nextPicks.length >= draftNames.length) {
             finishSelection(nextPicks);
@@ -166,6 +174,7 @@ export default function TombalaLocalGame({ onPlayingChange }: { onPlayingChange?
         const available = cardOptions.filter((option) => !picks.includes(option.id));
         const needed = draftNames.length - picks.length;
         if (available.length < needed) return;
+        playSound?.("select");
         finishSelection([...picks, ...available.slice(0, needed).map((option) => option.id)]);
     };
 
@@ -175,6 +184,7 @@ export default function TombalaLocalGame({ onPlayingChange }: { onPlayingChange?
         if (!result) return;
 
         const { number, remaining } = result;
+        playSound?.("draw");
         const nextCalled = [...called, number];
         const nextCalledSet = new Set(nextCalled);
         const prevCalledSet = new Set(called);
@@ -229,7 +239,7 @@ export default function TombalaLocalGame({ onPlayingChange }: { onPlayingChange?
                 navigator.vibrate([40, 60, 40]);
             }
         }
-    }, [called, phase, players, pool]);
+    }, [called, phase, players, pool, playSound]);
 
     useEffect(() => {
         drawRef.current = drawNext;
@@ -554,7 +564,11 @@ export default function TombalaLocalGame({ onPlayingChange }: { onPlayingChange?
                     </div>
                 ) : (
                     <div className="space-y-5">
-                        <TombalaMomentOverlay moment={moments[0] ?? null} onDone={dismissMoment} />
+                        <TombalaMomentOverlay
+                            moment={moments[0] ?? null}
+                            onDone={dismissMoment}
+                            playSound={playSound}
+                        />
 
                         {phase === "finished" && winners.length > 0 && (
                             <section

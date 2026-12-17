@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { Sparkles, Trophy } from "lucide-react";
 import { cn } from "@/lib/utils";
+import type { TombalaSoundName } from "@/lib/tombala/audio";
 import { CARD_ROWS, TOMBALA_MIN, TOMBALA_TOTAL, completedRows, type TombalaCard } from "@/lib/tombala/logic";
 import { cardThemeCssVars, type TombalaCardTheme } from "@/lib/tombala/themes";
 import styles from "./tombala.module.css";
@@ -42,12 +43,21 @@ const TOMBALA_PARTICLES = Array.from({ length: 34 }, (_, i) => ({
 export function TombalaMomentOverlay({
     moment,
     onDone,
+    playSound,
 }: {
     moment: TombalaMoment | null;
     onDone: (id: number) => void;
+    playSound?: (name: TombalaSoundName) => void;
 }) {
+    const playSoundRef = useRef(playSound);
+
+    useEffect(() => {
+        playSoundRef.current = playSound;
+    }, [playSound]);
+
     useEffect(() => {
         if (!moment) return;
+        playSoundRef.current?.(moment.kind === "tombala" ? "tombala" : "cinko");
         const duration = moment.kind === "tombala" ? 4200 : 2400;
         const timer = window.setTimeout(() => onDone(moment.id), duration);
         return () => window.clearTimeout(timer);
