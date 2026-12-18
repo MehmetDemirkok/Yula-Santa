@@ -26,6 +26,21 @@ const SUBTITLE: Record<string, string> = {
     zh: "输入名单，通过公平透明的抽奖即时选出获奖者和候补。",
 };
 
+const PLACEHOLDER: Record<string, string> = {
+    tr: "İsim ekle",
+    en: "Add a name",
+    de: "Namen hinzufügen",
+    fr: "Ajouter un nom",
+    es: "Añadir un nombre",
+    it: "Aggiungi un nome",
+    pt: "Adicionar um nome",
+    ru: "Добавить имя",
+    ar: "أضف اسماً",
+    ja: "名前を追加",
+    ko: "이름 추가",
+    zh: "添加姓名",
+};
+
 export default function RaffleClient() {
     const { locale } = useLanguage();
 
@@ -37,7 +52,7 @@ export default function RaffleClient() {
             accentBox="bg-gradient-to-tr from-santa-red to-red-500"
             accentButton="bg-santa-red hover:bg-red-700"
             accentGlow="bg-red-200 dark:bg-red-500/20"
-            placeholder={locale === "tr" ? "İsim ekle" : "Add a name"}
+            placeholder={PLACEHOLDER[locale] || PLACEHOLDER.en}
             storageKey="generic_raffle_draft"
             shareSuffix="🎰 www.yulasanta.com.tr"
         />

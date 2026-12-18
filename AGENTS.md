@@ -18,7 +18,7 @@ Full architecture notes live in `CLAUDE.md`; design tokens in `design.md` — re
 
 - Locale routing: pages live under `app/[locale]/`. `tr` (default) has **no** URL prefix (`localePrefix: 'as-needed'`), others are `/en/...`. `proxy.ts` (Next 16's renamed middleware) disables Accept-Language redirects. Build links with `lib/localePath.ts`, never hand-roll `/tr/...`.
 - i18n source of truth is `messages/tr.json`. Add keys there first, then run `i18n:check`.
-- Two i18n APIs coexist: new pages use next-intl `useTranslations()` directly; `lib/i18n/LanguageContext.tsx` is a legacy `useLanguage()` wrapper still used by `LanguageSelector`, `CookieConsent`, `RaffleBoard`, and the `result`/`raffle`/`youtube`/`tiktok` client pages. `lib/i18n/translations.ts` holds only locale constants/types, not strings.
+- Two i18n APIs coexist: new pages use next-intl `useTranslations()` directly; `lib/i18n/LanguageContext.tsx` is a legacy `useLanguage()` wrapper still used by `LanguageSelector`, `CookieConsent`, and the `result`/`raffle`/`youtube`/`tiktok` client pages. `lib/i18n/translations.ts` holds only locale constants/types, not strings.
 - `README.md` is the short public overview: features, commands, env variables, and AdSense setup. For architecture details, use `CLAUDE.md` and the code.
 - SEO pattern: each route folder = server `page.tsx` (metadata) + client `*Client.tsx`. Keep that split.
 - `@/*` path alias maps to the repo root.

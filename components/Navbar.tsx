@@ -114,6 +114,15 @@ export function Navbar() {
     }, [pathname]);
 
     const toolLinks = [
+        // Temporary: moved from primaryLinks while the New Year theme is on.
+        // Put it back in primaryLinks when the New Year theme is turned off.
+        {
+            name: t("footer.namePicker"),
+            description: t("home.namePickerDesc"),
+            icon: Trophy,
+            href: localePath(locale, "/raffle"),
+            color: "bg-amber-500",
+        },
         {
             name: t("tools.tombala"),
             description: t("tools.tombalaShort"),
@@ -188,12 +197,6 @@ export function Navbar() {
             active: pathname?.includes("/secret-santa"),
         },
         {
-            name: t("footer.namePicker"),
-            href: localePath(locale, "/raffle"),
-            icon: Trophy,
-            active: pathname?.includes("/raffle"),
-        },
-        {
             name: t("tools.giftSuggestions"),
             href: localePath(locale, "/tools/gift-suggestions"),
             icon: PartyPopper,
@@ -202,9 +205,11 @@ export function Navbar() {
     ];
 
     const gameActive = pathname?.includes("/oyun/plaka-avcisi");
+    const raffleActive = pathname?.includes("/raffle");
     const toolsActive =
         (pathname?.includes("/tools") && !pathname?.includes("/tools/gift-suggestions")) ||
-        gameActive;
+        gameActive ||
+        raffleActive;
 
     return (
         <>

@@ -16,6 +16,7 @@ import {
     Trophy,
     Sparkles,
     Aperture,
+    Ticket,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
@@ -41,12 +42,24 @@ export default function HomeClientPage() {
     // Every tool appears exactly once on the page: the main draws first, the rest below.
     const mainDraws = [
         {
+            title: t("tools.tombala"),
+            desc: t("tools.tombalaShort"),
+            icon: Ticket,
+            href: localePath(locale, "/tools/tombala"),
+            iconBg: "bg-red-600 text-white",
+            highlight: false,
+            isNew: true,
+            badge: t("tools.new"),
+        },
+        {
             title: t("home.youtubeGiveaway"),
             desc: t("giveaway.youtubeDesc"),
             icon: Youtube,
             href: localePath(locale, "/youtube"),
             iconBg: "bg-red-600 text-white",
             highlight: false,
+            isNew: false,
+            badge: "",
         },
         {
             title: t("home.secretDraw").replace(" 🎄", ""),
@@ -55,6 +68,8 @@ export default function HomeClientPage() {
             href: localePath(locale, "/secret-santa"),
             iconBg: "bg-santa-red text-white",
             highlight: seasonal,
+            isNew: false,
+            badge: "",
         },
         {
             title: t("footer.namePicker"),
@@ -63,6 +78,8 @@ export default function HomeClientPage() {
             href: localePath(locale, "/raffle"),
             iconBg: "bg-amber-500 text-white",
             highlight: false,
+            isNew: false,
+            badge: "",
         },
     ];
 
@@ -90,12 +107,26 @@ export default function HomeClientPage() {
 
                 <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-4 px-4 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-x-12">
                     <div>
-                        {seasonal && (
-                            <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--gold)_40%,transparent)] bg-[color-mix(in_srgb,var(--santa-red)_10%,transparent)] px-3 py-1 text-xs font-bold tracking-wide text-santa-red lg:mb-4">
-                                <span className="text-gold" aria-hidden>✦</span>
-                                <span>{t("home.happyNewYear")}</span>
-                            </div>
-                        )}
+                        <div className="mb-2 flex flex-wrap items-center gap-2 lg:mb-4">
+                            {seasonal && (
+                                <div className="inline-flex items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--gold)_40%,transparent)] bg-[color-mix(in_srgb,var(--santa-red)_10%,transparent)] px-3 py-1 text-xs font-bold tracking-wide text-santa-red">
+                                    <span className="text-gold" aria-hidden>✦</span>
+                                    <span>{t("home.happyNewYear")}</span>
+                                </div>
+                            )}
+                            <Link
+                                href={localePath(locale, "/tools/tombala")}
+                                title={t("tools.tombalaShort")}
+                                className="group inline-flex items-center gap-1.5 rounded-full border border-santa-red/25 bg-[var(--card-bg)] px-2 py-1 text-xs font-bold tracking-wide text-foreground shadow-sm transition-all hover:border-santa-red/50 hover:bg-santa-red/5"
+                            >
+                                <span className="inline-flex items-center gap-1 rounded-full bg-santa-red px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
+                                    <Sparkles className="h-3 w-3" aria-hidden="true" />
+                                    {t("tools.new")}
+                                </span>
+                                <span className="font-heading text-[13px] font-extrabold text-foreground">{t("tools.tombala")}</span>
+                                <ArrowRight className="h-3.5 w-3.5 text-santa-red transition-transform group-hover:translate-x-0.5 rtl:rotate-180" aria-hidden="true" />
+                            </Link>
+                        </div>
                         <h1 className="font-heading text-[26px] font-extrabold leading-tight tracking-tight text-foreground sm:text-headline-lg lg:text-4xl xl:text-display-lg">
                             {t("home.heroTitle")}
                         </h1>
@@ -183,7 +214,9 @@ export default function HomeClientPage() {
                                     seasonal && "pt-4 sm:pt-5 lg:pt-6",
                                     item.highlight
                                         ? "border-[color-mix(in_srgb,var(--gold)_55%,transparent)]"
-                                        : "border-[var(--card-border)]"
+                                        : item.isNew
+                                            ? "border-santa-red/35 shadow-[0_10px_28px_-20px_rgba(182,23,34,0.55)] hover:border-santa-red/55"
+                                            : "border-[var(--card-border)]"
                                 )}
                             >
                                 {seasonal && <SnowCap />}
@@ -192,7 +225,14 @@ export default function HomeClientPage() {
                                     <div className={cn("flex h-10 w-10 items-center justify-center rounded-xl lg:h-12 lg:w-12", item.iconBg)}>
                                         <item.icon className="h-5 w-5 lg:h-6 lg:w-6" />
                                     </div>
-                                    <ArrowRight className="h-4 w-4 text-[var(--text-muted)] transition-transform group-hover:translate-x-0.5 rtl:rotate-180" aria-hidden="true" />
+                                    <div className="flex items-center gap-1.5">
+                                        {item.badge ? (
+                                            <span className="inline-flex items-center rounded-full bg-santa-red px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-white shadow-sm">
+                                                {item.badge}
+                                            </span>
+                                        ) : null}
+                                        <ArrowRight className="h-4 w-4 text-[var(--text-muted)] transition-transform group-hover:translate-x-0.5 rtl:rotate-180" aria-hidden="true" />
+                                    </div>
                                 </div>
                                 <h3 className="font-heading text-sm font-bold leading-tight text-foreground sm:text-base lg:text-lg">
                                     {item.title}

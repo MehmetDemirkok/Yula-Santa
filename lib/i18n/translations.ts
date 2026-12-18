@@ -111,11 +111,17 @@ export interface Translation {
         fetching: string;
         linkInputPlaceholder: string;
         addParticipant: string;
+        singleAdd: string;
+        bulkHint: string;
+        bulkPlaceholder: string;
         bulkAdd: string;
         clearAll: string;
+        remove: string;
         results: string;
+        drawing: string;
         winners: string;
         backups: string;
+        needMoreNames: string;
         youtubeTitle: string;
         youtubeDesc: string;
         requireSubscription: string;
