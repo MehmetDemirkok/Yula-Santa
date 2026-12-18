@@ -42,6 +42,7 @@ import {
     TombalaCardOption,
     TombalaCardView,
     TombalaMomentOverlay,
+    scrollPlayAreaIntoView,
     type TombalaMoment,
 } from "./TombalaParts";
 import styles from "./tombala.module.css";
@@ -203,10 +204,11 @@ export default function TombalaOnlineGame({
     // Bring the board and card into view when a round starts or the lobby closes.
     useEffect(() => {
         const status = room?.status ?? null;
-        if (status === "playing" && lastSeenStatusRef.current !== "playing") {
-            playRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
+        const started = status === "playing" && lastSeenStatusRef.current !== "playing";
         lastSeenStatusRef.current = status;
+        if (!started) return;
+        const timer = window.setTimeout(() => scrollPlayAreaIntoView(playRef.current), 80);
+        return () => window.clearTimeout(timer);
     }, [room?.status]);
 
     const setActiveRoom = useCallback((next: RoomView | null) => {
@@ -862,19 +864,19 @@ export default function TombalaOnlineGame({
             {room.status !== "lobby" && (
                 <div
                     ref={playRef}
-                    className="grid scroll-mt-24 gap-4 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start"
+                    className="grid scroll-mt-[72px] gap-2.5 sm:scroll-mt-24 sm:gap-4 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start"
                 >
-                    <div className="space-y-4 lg:sticky lg:top-20">
+                    <div className="shrink-0 space-y-2.5 sm:space-y-4 lg:sticky lg:top-20">
                     {/* Caller */}
                     <section className={cn(styles.stage, "overflow-hidden")}>
                         <span className={styles.panelAccent} aria-hidden="true" />
-                        <div className="relative overflow-hidden px-4 pb-5 pt-6 sm:px-6 lg:pb-4 lg:pt-4">
+                        <div className="relative overflow-hidden px-3 pb-3 pt-3 sm:px-6 sm:pb-5 sm:pt-6 lg:pb-4 lg:pt-4">
                             <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#E09600]/10 blur-3xl" />
                             <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -left-16 h-56 w-56 rounded-full bg-santa-red/10 blur-3xl" />
-                            <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between lg:gap-3">
-                                <div className="flex items-center gap-4 sm:gap-5 lg:gap-3">
+                            <div className="relative flex flex-wrap items-center gap-x-3 gap-y-2 sm:flex-nowrap sm:flex-row sm:justify-between sm:gap-5 lg:gap-3">
+                                <div className="flex min-w-0 flex-1 items-center gap-3 sm:shrink-0 sm:flex-initial sm:gap-5 lg:gap-3">
                                     <div
-                                        className="relative flex h-28 w-28 shrink-0 items-center justify-center sm:h-32 sm:w-32 lg:h-20 lg:w-20"
+                                        className="relative flex h-[68px] w-[68px] shrink-0 items-center justify-center sm:h-32 sm:w-32 lg:h-20 lg:w-20"
                                         aria-live="polite"
                                         aria-atomic="true"
                                     >
@@ -884,14 +886,14 @@ export default function TombalaOnlineGame({
                                             className={cn(
                                                 styles.ball,
                                                 styles.ballPop,
-                                                "h-24 w-24 font-heading text-5xl font-black tabular-nums tracking-tight sm:h-28 sm:w-28 sm:text-6xl lg:h-16 lg:w-16 lg:text-3xl"
+                                                "h-[56px] w-[56px] font-heading text-[26px] font-black leading-none tabular-nums tracking-tight sm:h-28 sm:w-28 sm:text-6xl lg:h-16 lg:w-16 lg:text-3xl"
                                             )}
                                         >
                                             {lastNumber ?? "—"}
                                         </div>
                                     </div>
                                     <div className="min-w-0">
-                                        <p className="inline-flex items-center gap-1.5 rounded-full bg-santa-red/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-santa-red ring-1 ring-santa-red/15">
+                                        <p className="inline-flex items-center gap-1.5 rounded-full bg-santa-red/10 px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.14em] text-santa-red ring-1 ring-santa-red/15 sm:px-2.5 sm:py-1 sm:text-[10px] sm:tracking-[0.16em]">
                                             <span className="h-1.5 w-1.5 rounded-full bg-santa-red" aria-hidden="true" />
                                             {room.status === "finished"
                                                 ? "Oyun bitti"
@@ -899,10 +901,10 @@ export default function TombalaOnlineGame({
                                                   ? "Tombala hazır"
                                                   : "Son çekilen sayı"}
                                         </p>
-                                        <p className="mt-2 font-heading text-2xl font-extrabold tabular-nums text-[var(--text-primary)] sm:text-3xl">
+                                        <p className="mt-0.5 font-heading text-lg font-extrabold leading-tight tabular-nums text-[var(--text-primary)] sm:mt-2 sm:text-3xl">
                                             {called.length} <span className="text-[var(--text-muted)]">/ 90</span>
                                         </p>
-                                        <p className="text-sm text-[var(--text-secondary)]">
+                                        <p className="text-[11px] leading-tight text-[var(--text-secondary)] sm:text-sm">
                                             {90 - called.length > 0
                                                 ? `Torbada ${90 - called.length} sayı kaldı`
                                                 : "Torba boşaldı"}
@@ -910,27 +912,27 @@ export default function TombalaOnlineGame({
                                     </div>
                                 </div>
 
-                                <div className="flex flex-col gap-2 sm:items-end">
+                                <div className="contents sm:flex sm:flex-col sm:items-end sm:gap-2">
                                     <Button
                                         onClick={drawNumber}
                                         disabled={room.status !== "playing" || busy !== null}
                                         size="lg"
-                                        className="ys-festive-cta w-full bg-gradient-to-r from-[#C91E2B] via-[#B61722] to-[#96111D] shadow-[0_14px_30px_-14px_rgba(182,23,34,0.85)] ring-1 ring-[#FFE08A]/35 sm:min-w-[230px] sm:w-auto"
+                                        className="ys-festive-cta ml-auto h-[48px] w-auto shrink-0 bg-gradient-to-r from-[#C91E2B] via-[#B61722] to-[#96111D] px-3 py-0 text-sm shadow-[0_14px_30px_-14px_rgba(182,23,34,0.85)] ring-1 ring-[#FFE08A]/35 sm:ml-0 sm:h-auto sm:min-w-[230px] sm:w-auto sm:px-10 sm:py-4 sm:text-lg"
                                     >
                                         <Dices
-                                            className={cn("h-5 w-5", busy === "draw" && "animate-spin")}
+                                            className={cn("h-5 w-5 shrink-0", busy === "draw" && "animate-spin")}
                                             aria-hidden="true"
                                         />
                                         {busy === "draw" ? "Çekiliyor..." : "Sayı Çek"}
                                     </Button>
-                                    <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-end">
+                                    <div className={cn("flex w-full flex-nowrap items-center justify-start gap-1.5 overflow-x-auto pb-0.5 sm:w-auto sm:flex-wrap sm:justify-end sm:gap-2 sm:overflow-visible sm:pb-0", styles.noScrollbar)}>
                                         {onToggleSound && (
                                             <button
                                                 type="button"
                                                 onClick={onToggleSound}
                                                 aria-pressed={soundOn}
                                                 aria-label={soundOn ? "Sesi kapat" : "Sesi aç"}
-                                                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-medium)] bg-[var(--card-bg)] px-3 py-1.5 text-[11px] font-semibold text-[var(--text-secondary)] transition-colors hover:border-santa-red/40 hover:text-santa-red"
+                                                className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border-medium)] bg-[var(--card-bg)] px-2.5 py-1.5 text-[10px] font-semibold text-[var(--text-secondary)] transition-colors hover:border-santa-red/40 hover:text-santa-red sm:px-3 sm:text-[11px]"
                                             >
                                                 {soundOn ? (
                                                     <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -941,7 +943,7 @@ export default function TombalaOnlineGame({
                                             </button>
                                         )}
                                         {room.status === "playing" && (
-                                            <p className="text-center text-[11px] text-[var(--text-muted)] sm:text-end">
+                                            <p className="hidden text-center text-[11px] text-[var(--text-muted)] sm:block sm:text-end">
                                                 Ekipteki herkes sayı çekebilir. Boşluk tuşu da çalışır.
                                             </p>
                                         )}
@@ -949,7 +951,7 @@ export default function TombalaOnlineGame({
                                 </div>
                             </div>
 
-                            <div className="relative mt-5 h-2.5 overflow-hidden rounded-full border border-[var(--border-light)] bg-[var(--surface-2)] lg:mt-3">
+                            <div className="relative mt-2.5 h-1.5 overflow-hidden rounded-full border border-[var(--border-light)] bg-[var(--surface-2)] sm:mt-5 sm:h-2.5 lg:mt-3">
                                 <div
                                     className={cn(
                                         styles.progressSheen,
@@ -966,12 +968,12 @@ export default function TombalaOnlineGame({
 
                     {room.myCard && (
                         <section aria-label="Tombala kartın" className="min-w-0">
-                            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                                <h2 className="flex items-center gap-2 font-heading text-headline-md text-[var(--text-primary)]">
+                            <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 sm:mb-3">
+                                <h2 className="flex items-center gap-2 font-heading text-lg text-[var(--text-primary)] sm:text-headline-md">
                                     <Sparkles className="h-4 w-4 text-[#E09600]" aria-hidden="true" />
                                     Kartın
                                 </h2>
-                                <p className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-light)] bg-[var(--card-bg)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-muted)]">
+                                <p className="hidden items-center gap-1.5 rounded-full border border-[var(--border-light)] bg-[var(--card-bg)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-muted)] sm:inline-flex">
                                     <span className="h-1.5 w-1.5 rounded-full bg-[#E09600]" aria-hidden="true" />
                                     Çekilen sayılar otomatik işaretlenir
                                 </p>

@@ -18,6 +18,20 @@ export type TombalaMoment = {
     line?: number;
 };
 
+/**
+ * Scrolls the play area to the top of the viewport without relying on
+ * scrollIntoView(): the page shell has overflow-hidden, which makes
+ * scrollIntoView scroll that ancestor instead of the window on mobile.
+ */
+export function scrollPlayAreaIntoView(el: HTMLElement | null) {
+    if (!el || typeof window === "undefined") return;
+    const compact = window.matchMedia("(max-width: 639px)").matches;
+    const offset = compact ? 72 : 96;
+    const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset);
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
+}
+
 const MOMENT_COLORS = ["#FFE08A", "#F2C14E", "#E09600", "#D62839", "#FFFFFF", "#4ADE80"];
 
 const CINKO_PARTICLES = Array.from({ length: 16 }, (_, i) => ({
@@ -152,26 +166,26 @@ export function TombalaMomentOverlay({
 export function CalledNumberBoard({ called, lastNumber }: { called: number[]; lastNumber: number | null }) {
     const calledSet = new Set(called);
     return (
-        <section className={cn(styles.panel, "p-3 sm:p-4")}>
+        <section className={cn(styles.panel, "p-2 sm:p-4")}>
             <span className={styles.panelAccent} aria-hidden="true" />
-            <div className="mb-2.5 flex items-center justify-between gap-3">
-                <div className="flex min-w-0 items-center gap-2.5">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-santa-red/10 text-santa-red">
-                        <Sparkles className="h-4 w-4" aria-hidden="true" />
+            <div className="mb-1.5 flex items-center justify-between gap-2 sm:mb-2.5 sm:gap-3">
+                <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-santa-red/10 text-santa-red sm:h-8 sm:w-8">
+                        <Sparkles className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
-                        <h2 className="font-heading text-lg font-extrabold leading-tight text-[var(--text-primary)]">
+                        <h2 className="font-heading text-sm font-extrabold leading-tight text-[var(--text-primary)] sm:text-lg">
                             Çekilen Sayılar
                         </h2>
-                        <p className="text-[11px] text-[var(--text-muted)]">1–90 arası tüm sayılar</p>
+                        <p className="hidden text-[11px] text-[var(--text-muted)] sm:block">1–90 arası tüm sayılar</p>
                     </div>
                 </div>
-                <span className="shrink-0 rounded-full bg-santa-red/10 px-3 py-1 text-label-sm font-bold tabular-nums text-santa-red ring-1 ring-santa-red/15">
+                <span className="shrink-0 rounded-full bg-santa-red/10 px-2 py-0.5 text-[10px] font-bold tabular-nums text-santa-red ring-1 ring-santa-red/15 sm:px-3 sm:py-1 sm:text-label-sm">
                     {called.length} / {TOMBALA_TOTAL}
                 </span>
             </div>
             <div
-                className={cn(styles.board, "grid grid-cols-10 gap-1 p-1.5 sm:gap-1.5 sm:p-2.5")}
+                className={cn(styles.board, "grid grid-cols-10 gap-[3px] p-1 sm:gap-1.5 sm:p-2.5")}
                 role="list"
                 aria-label="1'den 90'a çekilen sayılar"
             >
@@ -184,7 +198,7 @@ export function CalledNumberBoard({ called, lastNumber }: { called: number[]; la
                             role="listitem"
                             aria-label={`${num}${isCalled ? " çekildi" : ""}`}
                             className={cn(
-                                "relative flex h-7 items-center justify-center rounded-lg text-[11px] font-bold tabular-nums transition-all sm:h-8 sm:text-xs",
+                                "relative flex h-[17px] items-center justify-center rounded-[5px] text-[9px] font-bold tabular-nums transition-all sm:h-8 sm:rounded-lg sm:text-xs",
                                 isCalled
                                     ? "bg-gradient-to-br from-[#D62839] to-[#96111D] text-white shadow-[0_4px_10px_-4px_rgba(182,23,34,0.75)]"
                                     : "border border-[var(--border-light)] bg-[var(--card-bg)]/70 text-[var(--text-muted)]/65",
@@ -204,7 +218,7 @@ export function CalledNumberBoard({ called, lastNumber }: { called: number[]; la
                     );
                 })}
             </div>
-            <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[var(--text-muted)]">
+            <p className="mt-2 hidden flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[var(--text-muted)] sm:flex">
                 <span className="inline-flex items-center gap-1.5">
                     <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-br from-[#D62839] to-[#96111D]" aria-hidden="true" />
                     Çekilen sayı
@@ -316,16 +330,16 @@ export function TombalaCardView({
             className={cn(
                 styles.ticket,
                 theme && styles.themedTicket,
-                "p-3.5 sm:p-4",
+                "shrink-0 p-2.5 sm:p-4",
                 isWinner && styles.ticketWinning
             )}
             style={theme ? (cardThemeCssVars(theme) as CSSProperties) : undefined}
         >
-            <header className="relative mb-3 flex items-center justify-between gap-2 border-b border-dashed border-[var(--border-medium)] pb-2.5">
-                <div className="flex min-w-0 items-center gap-2.5">
+            <header className="relative mb-2 flex items-center justify-between gap-2 border-b border-dashed border-[var(--border-medium)] pb-2 sm:mb-3 sm:pb-2.5">
+                <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
                     <span
                         className={cn(
-                            "flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-heading text-sm font-black shadow-[0_6px_14px_-8px_rgba(0,0,0,0.45)] ring-2 ring-[#FFE08A]/60",
+                            "flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-heading text-xs font-black shadow-[0_6px_14px_-8px_rgba(0,0,0,0.45)] ring-2 ring-[#FFE08A]/60 sm:h-9 sm:w-9 sm:text-sm",
                             theme
                                 ? styles.themedAvatar
                                 : isWinner
@@ -337,7 +351,7 @@ export function TombalaCardView({
                         {playerName.trim().slice(0, 1).toLocaleUpperCase("tr-TR") || "?"}
                     </span>
                     <div className="min-w-0">
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
+                        <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)] sm:text-[10px]">
                             Tombala Kartı
                             {theme && (
                                 <>
@@ -346,17 +360,17 @@ export function TombalaCardView({
                                 </>
                             )}
                         </p>
-                        <h3 className="truncate font-heading text-lg font-extrabold leading-tight text-[var(--text-primary)]">
+                        <h3 className="truncate font-heading text-base font-extrabold leading-tight text-[var(--text-primary)] sm:text-lg">
                             {playerName}
                         </h3>
                     </div>
                 </div>
-                <div className="flex shrink-0 flex-col items-end gap-1.5">
+                <div className="flex shrink-0 flex-col items-end gap-1 sm:gap-1.5">
                     <div className="flex items-center gap-1.5">
                         {isWinner && <Trophy className="h-4 w-4 text-[#E09600]" aria-label="Kazanan" />}
                         <span
                             className={cn(
-                                "rounded-full px-2.5 py-1 text-[10px] font-black uppercase tracking-wide",
+                                "rounded-full px-2 py-0.5 text-[9px] font-black uppercase tracking-wide sm:px-2.5 sm:py-1 sm:text-[10px]",
                                 doneRows.length >= CARD_ROWS
                                     ? "bg-gradient-to-r from-[#E09600] to-[#B97A00] text-white shadow-sm"
                                     : doneRows.length > 0
@@ -389,7 +403,7 @@ export function TombalaCardView({
                     </div>
                 </div>
             </header>
-            <div role="group" aria-label={`${playerName} kartı`} className="grid grid-cols-9 gap-1 sm:gap-1.5">
+            <div role="group" aria-label={`${playerName} kartı`} className="grid grid-cols-9 gap-[3px] sm:gap-1.5">
                 {card.flatMap((row, rowIndex) =>
                     row.map((cell, colIndex) => {
                         const rowComplete = doneRows.includes(rowIndex);
@@ -399,7 +413,7 @@ export function TombalaCardView({
                             <div
                                 key={`${rowIndex}-${colIndex}`}
                                 className={cn(
-                                    "relative flex h-9 items-center justify-center rounded-lg text-[12px] font-black tabular-nums transition-all sm:h-10 sm:text-[13px]",
+                                    "relative flex h-[29px] items-center justify-center rounded-md text-[11px] font-black tabular-nums transition-all sm:h-10 sm:rounded-lg sm:text-[13px]",
                                     cell === null &&
                                         (theme
                                             ? styles.themedEmpty

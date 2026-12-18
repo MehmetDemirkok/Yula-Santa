@@ -177,6 +177,16 @@
         var(--shadow-md);
 }
 
+/* Horizontal action rows on small screens: swipeable without a visible scrollbar. */
+.noScrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.noScrollbar::-webkit-scrollbar {
+    display: none;
+}
+
 .ticketWinning {
     border-color: color-mix(in srgb, var(--gold) 74%, transparent);
     box-shadow:
